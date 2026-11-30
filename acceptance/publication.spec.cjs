@@ -1,8 +1,13 @@
+const { readFileSync } = require('node:fs');
+const { join } = require('node:path');
 const { test, expect } = require('@playwright/test');
 
 test('published origin serves assets and direct login route with a root service worker', async ({ page, request, baseURL }) => {
     test.skip(!process.env.ACCEPTANCE_URL, 'Requires the published Pages origin');
     const origin = new URL(baseURL).origin;
+    const bundle = await request.get('/atomic/media-kraken-0.1.0.js');
+    expect(bundle.ok()).toBeTruthy();
+    expect(await bundle.body()).toEqual(readFileSync(join(__dirname, '../atomic/media-kraken-0.1.0.js')));
     await page.goto('/login');
     await expect(page.getByRole('button', { name: 'Connect storage', exact: true })).toBeVisible();
     await expect(page).toHaveURL(origin + '/login');
