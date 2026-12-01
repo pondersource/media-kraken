@@ -6,6 +6,7 @@ on:
   workflow_dispatch:
 permissions:
   contents: read
+# Vue uses Dart Sass. Skip unused legacy native and Cypress installers.
 jobs:
   solid:
     runs-on: ubuntu-22.04
@@ -15,9 +16,7 @@ jobs:
         with:
           node-version-file: '.nvmrc'
           cache: npm
-      - run: npm ci
-        env:
-          CYPRESS_INSTALL_BINARY: '0'
+      - run: npm ci --ignore-scripts
       - name: Run application unit tests
         run: npm test -- --runInBand
 
@@ -34,9 +33,7 @@ jobs:
         with:
           node-version-file: '.nvmrc'
       - run: echo "NODE14_BIN=$(dirname "$(command -v node)")" >> "$GITHUB_ENV"
-      - run: npm ci
-        env:
-          CYPRESS_INSTALL_BINARY: '0'
+      - run: npm ci --ignore-scripts
       - run: npm run build
         env:
           VUE_APP_PUBLIC_PATH: /
@@ -88,6 +85,7 @@ jobs:
         with:
           name: media-kraken-atomic
           path: atomic/media-kraken-0.2.0.js
+          overwrite: true
 
   build:
     needs: [solid, playwright, atomic]
@@ -99,9 +97,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version-file: '.nvmrc'
-      - run: npm ci
-        env:
-          CYPRESS_INSTALL_BINARY: '0'
+      - run: npm ci --ignore-scripts
       - run: npm run build
         env:
           VUE_APP_PUBLIC_PATH: /
@@ -150,9 +146,7 @@ jobs:
         with:
           node-version-file: '.nvmrc'
       - run: echo "NODE14_BIN=$(dirname "$(command -v node)")" >> "$GITHUB_ENV"
-      - run: npm ci
-        env:
-          CYPRESS_INSTALL_BINARY: '0'
+      - run: npm ci --ignore-scripts
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
