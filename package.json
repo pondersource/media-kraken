@@ -5,6 +5,7 @@
   "scripts": {
     "serve": "vue-cli-service serve",
     "build": "vue-cli-service build",
+    "build:atomic": "node scripts/build-atomic.js",
     "docs:build": "scripts/compile-docs.sh",
     "lint": "vue-cli-service lint && tsc --noEmit",
     "diagnostics": "vti diagnostics",

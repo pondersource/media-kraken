@@ -1,4 +1,5 @@
 import Time from '@/utils/Time';
+import { atomicBuild, getAtomicStore } from '@/atomic/host';
 
 export const enum Format {
     Raw = 'raw',
@@ -66,7 +67,13 @@ class Files {
     }
 
     public download(filename: string, content: string, mediaType: MediaType = MediaType.JSON) {
-        const url = window.URL.createObjectURL(new Blob([content], {type: mediaType}));
+        const blob = new Blob([content], { type: mediaType });
+        const ui = atomicBuild ? getAtomicStore().ui : undefined;
+        if (ui?.download) {
+            ui.download(blob, filename).catch(error => window.dispatchEvent(new ErrorEvent('error', { error })));
+            return;
+        }
+        const url = window.URL.createObjectURL(blob);
         const anchor = document.createElement('a');
 
         anchor.style.display = 'none';

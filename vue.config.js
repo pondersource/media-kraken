@@ -1,5 +1,6 @@
 /* eslint-disable @typescript-eslint/no-var-requires */
 const WorkerPlugin = require('worker-plugin');
+const { optimize } = require('webpack');
 
 const { execSync } = require('child_process');
 const path = require('path');
@@ -8,6 +9,7 @@ const isProduction = process.env.NODE_ENV === 'production';
 const sourceCommitHash = execSync('git rev-parse HEAD').toString();
 const versionName = 'v' + version + (isProduction ? '' : ('-next-' + sourceCommitHash));
 const isTesting = process.env.NODE_ENV === 'testing';
+const atomicBuild = process.env.VUE_APP_ATOMIC_BUILD === 'true';
 const publicPath = process.env.VUE_APP_PUBLIC_PATH || (isProduction ? '/media-kraken/' : '/');
 const title = 'Media Kraken';
 const description = 'Track your movies with Media Kraken and never miss a beat!';
@@ -23,9 +25,11 @@ process.env.VUE_APP_RELEASE_NOTES_URL = releaseNotesUrl;
 process.env.VUE_APP_PUBLIC_PATH = publicPath;
 
 module.exports = {
-    css: { loaderOptions: { sass: { implementation: require('sass') } } },
+    css: { ...(atomicBuild ? { extract: false } : {}), loaderOptions: { sass: { implementation: require('sass') } } },
     publicPath,
-    pages: {
+    outputDir: atomicBuild ? '.atomic-build' : 'dist',
+    productionSourceMap: !atomicBuild,
+    pages: atomicBuild ? undefined : {
         'index': {
             title,
             description,
@@ -50,7 +54,7 @@ module.exports = {
         },
     },
     configureWebpack: {
-        devtool: 'source-map',
+        devtool: atomicBuild ? false : 'source-map',
         externals: {
             'node-fetch': 'fetch',
             'text-encoding': 'TextEncoder',
@@ -67,11 +71,20 @@ module.exports = {
                 }
                 : {},
         },
-        plugins: [
-            new WorkerPlugin(),
-        ],
+        plugins: atomicBuild ? [new optimize.LimitChunkCountPlugin({ maxChunks: 1 })] : [new WorkerPlugin()],
     },
     chainWebpack: (config) => {
+        if (atomicBuild) {
+            config.entry('app').clear().add('./src/atomic/index.ts');
+            config.output.filename('media-kraken.js').chunkFilename('media-kraken-chunk.js').libraryTarget('commonjs2');
+            config.optimization.delete('splitChunks');
+            config.optimization.runtimeChunk(false);
+            for (const plugin of ['html', 'preload', 'prefetch', 'workbox', 'pwa']) config.plugins.delete(plugin);
+            for (const rule of ['images', 'fonts']) {
+                config.module.rule(rule).use('url-loader').tap(options => ({ ...options, limit: 2 * 1024 * 1024 }));
+            }
+        }
+
         // This is necessary to use npm link for development:
         // https://cli.vuejs.org/guide/troubleshooting.html#symbolic-links-in-node-modules
         if (process.env.NODE_ENV !== 'production') {

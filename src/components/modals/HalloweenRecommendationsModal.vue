@@ -11,7 +11,7 @@
                     :title="movie.title"
                     @click="inspect(movie)"
                 >
-                    <MoviePoster :url="movie.posterUrl" />
+                    <MoviePoster :url="movie.posterImageUrl" />
                     <div class="absolute inset-0 bg-black opacity-0 group-hover:opacity-25" />
                 </button>
                 <component
@@ -104,7 +104,7 @@ export default Modal.extend({
                         }
 
                         await movie.fetchMissingAttributes();
-                        await this.$media.moviesContainer!.relatedMovies.save(movie);
+                        await this.$media.addMovie(movie);
                     }));
 
                     await ModelsCache.forgetDocument(this.$media.moviesContainer!.url);
@@ -128,7 +128,7 @@ export default Modal.extend({
             await this.$ui.loading(
                 async () => {
                     await movie.fetchMissingAttributes();
-                    await this.$media.moviesContainer!.relatedMovies.save(movie);
+                    await this.$media.addMovie(movie);
                     await ModelsCache.forgetDocument(this.$media.moviesContainer!.url);
                 },
                 `Adding **${movie.title}** to your collection...`,

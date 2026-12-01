@@ -41,6 +41,7 @@ jobs:
         env:
           VUE_APP_PUBLIC_PATH: /
           VUE_APP_BASE_URL: http://localhost:8080
+      - run: npm run build:atomic
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
@@ -81,6 +82,7 @@ jobs:
         env:
           VUE_APP_PUBLIC_PATH: /
           VUE_APP_BASE_URL: https://media-kraken.pondersource.com
+      - run: npm run build:atomic
       - run: |
           printf '%s\n' media-kraken.pondersource.com > dist/CNAME
           cp -R atomic dist/

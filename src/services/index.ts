@@ -3,6 +3,7 @@ import Vue from 'vue';
 import VueRouter, { Route } from 'vue-router';
 
 import App from '@/services/App';
+import { atomicBuild } from '@/atomic/host';
 import Auth from '@/services/Auth';
 import Browser from '@/services/Browser';
 import Media from '@/services/Media';
@@ -28,7 +29,7 @@ const Services = {} as Services;
 
 export async function bootServices(app: Vue): Promise<void> {
     const appServices: Record<string, Service<any, any>> = {
-        $app: new App(),
+        $app: new App(!atomicBuild),
         $auth: new Auth(),
         $browser: new Browser(),
         $media: new Media(),

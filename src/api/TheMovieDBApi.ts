@@ -1,3 +1,5 @@
+import { atomicBuild, getAtomicStore } from '@/atomic/host';
+
 type GetMovieResponse = TMDBMovie;
 
 interface FindResponse {
@@ -34,11 +36,15 @@ export interface TMDBPerson {
 
 class TheMovieDBApi {
 
+    public get canLookup(): boolean {
+        return !atomicBuild || typeof getAtomicStore().ui?.lookupMovieDatabase === 'function';
+    }
+
     public getMovie(id: number): Promise<GetMovieResponse> {
         return this.request(`movie/${id}`);
     }
 
-    public find(externalId: string, options: object = {}): Promise<FindResponse> {
+    public find(externalId: string, options: Record<string, string> = {}): Promise<FindResponse> {
         return this.request(`find/${externalId}`, options);
     }
 
@@ -50,7 +56,13 @@ class TheMovieDBApi {
         return 'release_date' in model;
     }
 
-    private async request<Response=any>(path: string, parameters: object = {}): Promise<Response> {
+    private async request<Response=any>(path: string, parameters: Record<string, string> = {}): Promise<Response> {
+        if (atomicBuild) {
+            const ui = getAtomicStore().ui;
+            if (!ui?.lookupMovieDatabase) throw new Error('Movie database lookup is unavailable in this Atomic host.');
+            return await ui.lookupMovieDatabase(path, parameters) as Response;
+        }
+
         const url = new URL('https://api.themoviedb.org/3/' + path);
 
         Object

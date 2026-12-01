@@ -207,6 +207,11 @@ export default class Search extends Service<State> {
                     .map(entry => entry.movie);
             }
 
+            if (!TheMovieDBApi.canLookup) {
+                const title = query.toLowerCase();
+                return Services.$media.movies.filter(movie => movie.title.toLowerCase().includes(title));
+            }
+
             const response = await TheMovieDBApi.searchMovies(query.trim());
             const promisedResults = response.results.map(async data => {
                 const movie = await TMDBMoviesParser.parse(data);

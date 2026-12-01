@@ -1,7 +1,7 @@
 <template>
     <AppModal :id="id" :options="options" :fullscreen="$ui.mobile">
         <div class="flex flex-col flex-grow desktop:flex-row">
-            <div v-if="movie.posterUrl" class="relative -mx-4 -mt-4 mb-2 p-4 desktop:m-0 desktop:p-0">
+            <div v-if="movie.posterImageUrl" class="relative -mx-4 -mt-4 mb-2 p-4 desktop:m-0 desktop:p-0">
                 <template v-if="$ui.mobile">
                     <button
                         type="button"
@@ -16,14 +16,14 @@
                             class="absolute inset-0 opacity-75 bg-cover"
                             :style="{
                                 filter: 'blur(.5px)',
-                                backgroundImage: `url('${movie.posterUrl}')`,
+                                backgroundImage: `url('${movie.posterImageUrl}')`,
                             }"
                         />
                     </div>
                 </template>
                 <MoviePoster
                     class="w-24 rounded shadow flex-shrink-0 mr-4 desktop:w-64"
-                    :url="movie.posterUrl"
+                    :url="movie.posterImageUrl"
                 />
             </div>
             <div class="flex flex-col flex-grow max-h-full">
@@ -36,7 +36,7 @@
                     </h2>
                     <div class="flex-grow" />
                     <button
-                        v-if="$ui.desktop || !movie.posterUrl"
+                        v-if="$ui.desktop || !movie.posterImageUrl"
                         type="button"
                         class="p-2 rounded-lg self-start hover:bg-gray-300 desktop:self-center"
                         @click="close"
@@ -146,7 +146,7 @@ export default Modal.extend({
                         await movie.watch();
 
                     await movie.fetchMissingAttributes();
-                    await this.$media.moviesContainer!.relatedMovies.save(movie);
+                    await this.$media.addMovie(movie);
                     await ModelsCache.forgetDocument(this.$media.moviesContainer!.url);
                 },
                 `Adding **${movie.title}** to your collection...`,

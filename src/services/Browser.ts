@@ -1,4 +1,5 @@
 import Service from '@/services/Service';
+import { atomicBuild } from '@/atomic/host';
 
 import ModelsCache from '@/models/ModelsCache';
 
@@ -18,6 +19,11 @@ export default class Browser extends Service {
 
     protected async boot(): Promise<void> {
         await super.boot();
+
+        if (atomicBuild) {
+            this.capabilities = { supportsIndexedDB: true };
+            return;
+        }
 
         if (!Storage.has('media-kraken-browser-capabilities'))
             Storage.set('media-kraken-browser-capabilities', {

@@ -1,6 +1,7 @@
 import Vue from 'vue';
 
 import App from '@/App.vue';
+import { atomicBuild } from '@/atomic/host';
 
 import { setUpPolyfills } from '@/utils/polyfills';
 import Errors from '@/utils/Errors';
@@ -51,7 +52,7 @@ export async function removeBootupOverlay() {
     document.getElementById('bootup-overlay')?.remove();
 }
 
-export async function start(): Promise<void> {
+export async function start(mount: string | HTMLElement = '#app'): Promise<void> {
     Errors.init();
     setErrorHandler(error => Errors.handle(error));
 
@@ -61,13 +62,14 @@ export async function start(): Promise<void> {
         Services.$app.setCrashReport(error);
     });
 
-    Vue.instance.$mount('#app');
+    Vue.instance.$mount(mount);
 
     await servicesBooted;
 
     setErrorHandler(error => Services.$ui.showError(error));
-    prepareInitialRoute();
+    if (atomicBuild) await Vue.instance.$router.replace({ name: 'home' });
+    else prepareInitialRoute();
     EventBus.emit('application-ready');
 
-    removeBootupOverlay();
+    if (!atomicBuild) removeBootupOverlay();
 }

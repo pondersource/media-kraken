@@ -3,6 +3,9 @@ import { urlRoute } from '@noeldemartin/utils';
 import Soukai, { FieldType, MultiModelRelation } from 'soukai';
 
 import Str from '@/utils/Str';
+import { atomicBuild } from '@/atomic/host';
+import { posterImage } from '@/atomic/posters';
+import Services from '@/services';
 import TMDBMoviesParser from '@/utils/parsers/TMDBMoviesParser';
 import TMDBResolver from '@/utils/media/TMDBResolver';
 import Url from '@/utils/Url';
@@ -55,6 +58,10 @@ export default class Movie extends SolidModel {
 
     public actions?: WatchAction[];
     public relatedActions!: SolidHasManyRelation<Movie, WatchAction, typeof WatchAction>;
+
+    public get posterImageUrl(): string | undefined {
+        return atomicBuild ? posterImage(this.posterUrl) : this.posterUrl;
+    }
 
     public get watched(): boolean {
         return !!this.actions && this.actions.length > 0;
@@ -132,7 +139,7 @@ export default class Movie extends SolidModel {
     }
 
     public async fetchMissingAttributes(): Promise<void> {
-        if (this.imdbId && this.tmdbId)
+        if (!TheMovieDBApi.canLookup || (this.imdbId && this.tmdbId))
             return;
 
         const tmdbMovie = await this.resolveTMDBMovie();
@@ -148,6 +155,8 @@ export default class Movie extends SolidModel {
 
     public async watch(date?: Date): Promise<WatchAction> {
         date = date || new Date();
+
+        if (atomicBuild) return Services.$media.watchInAtomic(this, date);
 
         return this.relatedActions.create({ startTime: date, endTime: date });
     }
