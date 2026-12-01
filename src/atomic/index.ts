@@ -1,9 +1,10 @@
 import { AtomicStore, setAtomicStore } from './host';
+import { posterImage } from './posters';
 import Storage from '@/utils/Storage';
 import { start } from '@/bootstrap';
 
 export async function view({ root, store }: { root: HTMLElement; store: AtomicStore }): Promise<void> {
-    setAtomicStore(store);
+    setAtomicStore(store, posterImage);
     await Storage.loadAtomicPreferences();
     const mount = document.createElement('div');
     root.textContent = '';

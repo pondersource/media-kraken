@@ -3,8 +3,7 @@ import { urlRoute } from '@noeldemartin/utils';
 import Soukai, { FieldType, MultiModelRelation } from 'soukai';
 
 import Str from '@/utils/Str';
-import { atomicBuild, watchMovieInAtomic } from '@/atomic/host';
-import { posterImage } from '@/atomic/posters';
+import { atomicBuild, displayPoster, watchMovieInAtomic } from '@/atomic/host';
 import TMDBMoviesParser from '@/utils/parsers/TMDBMoviesParser';
 import TMDBResolver from '@/utils/media/TMDBResolver';
 import Url from '@/utils/Url';
@@ -59,7 +58,7 @@ export default class Movie extends SolidModel {
     public relatedActions!: SolidHasManyRelation<Movie, WatchAction, typeof WatchAction>;
 
     public get posterImageUrl(): string | undefined {
-        return atomicBuild ? posterImage(this.posterUrl) : this.posterUrl;
+        return displayPoster(this.posterUrl);
     }
 
     public get watched(): boolean {

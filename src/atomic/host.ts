@@ -29,9 +29,15 @@ export interface AtomicStore {
 }
 
 let hostStore: AtomicStore;
+let resolvePoster = (url?: string): string | undefined => url;
 
-export function setAtomicStore(store: AtomicStore): void {
+export function setAtomicStore(store: AtomicStore, posterResolver: typeof resolvePoster): void {
     hostStore = store;
+    resolvePoster = posterResolver;
+}
+
+export function displayPoster(url?: string): string | undefined {
+    return resolvePoster(url);
 }
 
 export function getAtomicStore(): AtomicStore {
