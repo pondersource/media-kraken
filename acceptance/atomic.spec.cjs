@@ -53,9 +53,16 @@ function run(source, exact = false) {
             for (const [key, value] of data) rows.set(key, value);
             next = rows.size;
             const url = URL.createObjectURL(new Blob([source], {type: 'text/javascript'}));
-            const {view} = await import(url);
-            URL.revokeObjectURL(url);
-            await view({root: document.getElementById('root'), store});
+            try {
+                const { view } = await import(url);
+                await view({ root: document.getElementById('root'), store });
+                if (exact) window.parent.postMessage({ type: 'boot' }, '*');
+            } catch (error) {
+                if (!exact) throw error;
+                window.parent.postMessage({ type: 'boot', error: error.stack || String(error) }, '*');
+            } finally {
+                URL.revokeObjectURL(url);
+            }
         }
     });
 }
@@ -109,7 +116,11 @@ test('original Vue app opens inside Atomic and retains existing movies and watch
     const srcdoc = `<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'nonce-demo' blob:; style-src 'unsafe-inline'; font-src data:; img-src data: blob:; connect-src 'none'; base-uri 'none'">
 <div id="root"></div><script type="module" nonce="demo">(${run})(${payload}, true)</script>`;
     const errors = [];
-    page.on('pageerror', error => errors.push(error.message));
+    page.on('pageerror', error => errors.push(error.stack || error.message));
+    const browserConsole = [];
+    page.on('console', message => {
+        if (['error', 'warning'].includes(message.type())) browserConsole.push(message.text().slice(0, 1000));
+    });
     await page.setContent('<iframe id="app" width="1000" height="640" sandbox="allow-scripts allow-modals"></iframe>');
     const iframe = page.locator('#app');
     const frame = page.frameLocator('#app');
@@ -123,14 +134,25 @@ test('original Vue app opens inside Atomic and retains existing movies and watch
     }]];
 
     async function open(rows) {
-        await iframe.evaluate((element, args) => new Promise(resolve => {
-            element.addEventListener('load', () => {
-                element.contentWindow.postMessage(args.rows, '*');
-                resolve();
-            }, { once: true });
+        const boot = await iframe.evaluate((element, args) => new Promise(resolve => {
+            const finish = result => {
+                clearTimeout(timeout);
+                window.removeEventListener('message', receive);
+                resolve(result);
+            };
+            const receive = event => {
+                if (event.source === element.contentWindow && event.data?.type === 'boot') finish(event.data);
+            };
+            const timeout = setTimeout(() => finish({error: 'No boot message from the frame'}), 7000);
+            window.addEventListener('message', receive);
+            element.addEventListener('load', () => element.contentWindow.postMessage(args.rows, '*'), { once: true });
             element.srcdoc = args.srcdoc;
         }), { srcdoc, rows });
-        await expect(frame.getByRole('link', { name: 'My Collection' })).toBeVisible();
+        expect(boot.error, JSON.stringify({ errors, browserConsole }, null, 2)).toBeUndefined();
+        const collection = frame.getByRole('link', { name: 'My Collection' });
+        await expect(collection, JSON.stringify({
+            errors, browserConsole, body: await frame.locator('body').innerText(),
+        }, null, 2)).toBeVisible();
         await expect(frame.getByRole('button', { name: 'Connect storage' })).toHaveCount(0);
     }
 
