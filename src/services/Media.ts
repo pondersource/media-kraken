@@ -2,7 +2,7 @@ import { MalformedDocumentError } from 'soukai-solid';
 import { UnauthorizedError } from '@noeldemartin/solid-utils';
 
 import { MediaParser } from '@/utils/parsers';
-import { atomicBuild } from '@/atomic/host';
+import { atomicBuild, setAtomicWatchHandler } from '@/atomic/host';
 import { AtomicCollection } from '@/atomic/collection';
 import WatchAction from '@/models/soukai/WatchAction';
 import Arr from '@/utils/Arr';
@@ -215,7 +215,7 @@ export default class Media extends Service<State, ComputedState> {
         else await this.moviesContainer!.relatedMovies.save(movie);
     }
 
-    public async watchInAtomic(movie: Movie, when: Date): Promise<WatchAction> {
+    private async watchInAtomic(movie: Movie, when: Date): Promise<WatchAction> {
         const action = AtomicCollection.watchAction(movie, when);
         const actions = [...(movie.actions || []), action];
 
@@ -277,6 +277,7 @@ export default class Media extends Service<State, ComputedState> {
 
         if (atomicBuild) {
             this.atomicCollection = await AtomicCollection.open();
+            setAtomicWatchHandler(this.watchInAtomic.bind(this));
             Movie.collection = this.atomicCollection.container.url;
             this.setState({ moviesContainer: this.atomicCollection.container });
             EventBus.emit('media-loaded');

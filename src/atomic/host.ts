@@ -1,3 +1,6 @@
+import type Movie from '@/models/soukai/Movie';
+import type WatchAction from '@/models/soukai/WatchAction';
+
 export const atomicBuild = process.env.VUE_APP_ATOMIC_BUILD === 'true';
 
 export interface AtomicRow {
@@ -33,4 +36,18 @@ export function setAtomicStore(store: AtomicStore): void {
 
 export function getAtomicStore(): AtomicStore {
     return hostStore;
+}
+
+// The Atomic view installs its data handler before mounting the original UI.
+// Movie also runs in the standalone app's worker, which has no Vue services.
+type WatchMovie = (movie: Movie, when: Date) => Promise<WatchAction>;
+
+let watchMovie: WatchMovie;
+
+export function setAtomicWatchHandler(handler: WatchMovie): void {
+    watchMovie = handler;
+}
+
+export function watchMovieInAtomic(movie: Movie, when: Date): Promise<WatchAction> {
+    return watchMovie(movie, when);
 }
