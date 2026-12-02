@@ -5,11 +5,11 @@
                 <div class="absolute inset-0 opacity-gradient-top desktop:hidden">
                     <div class="absolute inset-0 bg-gray-300" />
                     <div
-                        v-if="movie.posterUrl"
+                        v-if="movie.posterImageUrl"
                         class="absolute inset-0 opacity-75 bg-cover"
                         :style="{
                             filter: 'blur(.5px)',
-                            backgroundImage: `url('${movie.posterUrl}')`,
+                            backgroundImage: `url('${movie.posterImageUrl}')`,
                         }"
                     />
                     <BaseIcon
@@ -23,8 +23,8 @@
                 </div>
                 <MoviePoster
                     class="w-24 rounded shadow flex-shrink-0 mr-4 desktop:w-64"
-                    :class="{ 'opacity-0 desktop:opacity-100': !movie.posterUrl }"
-                    :url="movie.posterUrl"
+                    :class="{ 'opacity-0 desktop:opacity-100': !movie.posterImageUrl }"
+                    :url="movie.posterImageUrl"
                 />
             </div>
             <div class="flex flex-col flex-grow">
@@ -173,10 +173,7 @@ export default Vue.extend({
 
             await this.$ui.loading(
                 async () => {
-                    await this.movie!.loadRelationIfUnloaded('actions');
-                    await Promise.all(this.movie!.actions!.map(action => action.delete()));
-
-                    this.movie!.setRelationModels('actions', []);
+                    await this.$media.markWatchLater(this.movie!);
                 },
                 `Marking **${this.movie.title}** to watch later`,
             );
@@ -192,8 +189,7 @@ export default Vue.extend({
 
             await this.$ui.loading(
                 async () => {
-                    await this.$media.removeMovie(this.movie!);
-                    await this.movie!.delete();
+                    await this.$media.deleteMovie(this.movie!);
                 },
                 `Deleting **${this.movie.title}**...`,
             );

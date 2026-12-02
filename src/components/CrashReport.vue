@@ -49,7 +49,7 @@ export default Vue.extend({
                 },
             ];
 
-            if (this.$auth.loggedIn) {
+            if (this.$auth.loggedIn && !this.$auth.inAtomicDrive) {
                 actions.push({
                     label: 'Logout',
                     priority: 1,

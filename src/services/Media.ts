@@ -2,6 +2,9 @@ import { MalformedDocumentError } from 'soukai-solid';
 import { UnauthorizedError } from '@noeldemartin/solid-utils';
 
 import { MediaParser } from '@/utils/parsers';
+import { atomicBuild, setAtomicWatchHandler } from '@/atomic/host';
+import { AtomicCollection } from '@/atomic/collection';
+import WatchAction from '@/models/soukai/WatchAction';
 import Arr from '@/utils/Arr';
 import EventBus from '@/utils/EventBus';
 import Files from '@/utils/Files';
@@ -82,6 +85,8 @@ export enum MediaSource {
 export default class Media extends Service<State, ComputedState> {
 
     protected readonly storeNamespace: string = 'media';
+
+    private atomicCollection?: AtomicCollection;
 
     public get movies(): Movie[] {
         if (!this.state.moviesContainer)
@@ -182,7 +187,7 @@ export default class Media extends Service<State, ComputedState> {
                 }
 
                 await movie.fetchMissingAttributes();
-                await this.moviesContainer!.relatedMovies.save(movie);
+                await this.addMovie(movie);
 
                 log.added.push(movie);
             } catch (error) {
@@ -205,7 +210,43 @@ export default class Media extends Service<State, ComputedState> {
         });
     }
 
-    public async removeMovie(movie: Movie): Promise<void> {
+    public async addMovie(movie: Movie): Promise<void> {
+        if (this.atomicCollection) await this.atomicCollection.add(movie);
+        else await this.moviesContainer!.relatedMovies.save(movie);
+    }
+
+    private async watchInAtomic(movie: Movie, when: Date): Promise<WatchAction> {
+        const action = AtomicCollection.watchAction(movie, when);
+        const actions = [...(movie.actions || []), action];
+
+        if (movie.exists()) await this.atomicCollection!.setActions(movie, actions);
+        else movie.setRelationModels('actions', actions);
+
+        return action;
+    }
+
+    public async markWatchLater(movie: Movie): Promise<void> {
+        if (this.atomicCollection) {
+            await this.atomicCollection.setActions(movie, []);
+            return;
+        }
+
+        await movie.loadRelationIfUnloaded('actions');
+        await Promise.all(movie.actions!.map(action => action.delete()));
+        movie.setRelationModels('actions', []);
+    }
+
+    public async deleteMovie(movie: Movie): Promise<void> {
+        if (this.atomicCollection) {
+            await this.atomicCollection.remove(movie);
+            return;
+        }
+
+        await this.removeMovie(movie);
+        await movie.delete();
+    }
+
+    private async removeMovie(movie: Movie): Promise<void> {
         if (!this.loaded)
             return;
 
@@ -234,6 +275,15 @@ export default class Media extends Service<State, ComputedState> {
         await Services.$app.ready;
         await Services.$auth.ready;
 
+        if (atomicBuild) {
+            this.atomicCollection = await AtomicCollection.open();
+            setAtomicWatchHandler(this.watchInAtomic.bind(this));
+            Movie.collection = this.atomicCollection.container.url;
+            this.setState({ moviesContainer: this.atomicCollection.container });
+            EventBus.emit('media-loaded');
+            return;
+        }
+
         EventBus.on('logout', this.unload.bind(this));
         EventBus.on('login', this.load.bind(this));
 
@@ -259,7 +309,10 @@ export default class Media extends Service<State, ComputedState> {
                 return movies
                     .slice(0)
                     .sort((a, b) => b.createdAt.getTime() - a.createdAt.getTime())
-                    .map(movie => ({ movie, searchableText: movie.uuid!.replace(/-/g, '') }));
+                    .map(movie => ({
+                        movie,
+                        searchableText: (atomicBuild ? movie.slug : movie.uuid!).replace(/-/g, ''),
+                    }));
             },
         };
     }

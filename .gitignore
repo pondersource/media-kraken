@@ -22,3 +22,6 @@ yarn-error.log*
 # Test generated files
 cypress/screenshots
 cypress/downloads
+
+/.atomic-build/
+/atomic/media-kraken-0.2.0.js

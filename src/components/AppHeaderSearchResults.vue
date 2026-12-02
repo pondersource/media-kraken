@@ -27,9 +27,9 @@
                     >
                         <BaseIcon name="photo" class="w-5 h-5 text-gray-600" />
                         <div
-                            v-if="result.posterUrl"
+                            v-if="result.posterImageUrl"
                             class="bg-cover bg-center absolute inset-0 w-full h-full"
-                            :style="{ backgroundImage: `url('${result.posterUrl}')` }"
+                            :style="{ backgroundImage: `url('${result.posterImageUrl}')` }"
                         />
                     </div>
                     <div class="flex flex-col items-start overflow-hidden">

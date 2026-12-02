@@ -6,6 +6,7 @@ on:
   workflow_dispatch:
 permissions:
   contents: read
+# Vue uses Dart Sass. Skip unused legacy native and Cypress installers.
 jobs:
   solid:
     runs-on: ubuntu-22.04
@@ -15,9 +16,7 @@ jobs:
         with:
           node-version-file: '.nvmrc'
           cache: npm
-      - run: npm ci
-        env:
-          CYPRESS_INSTALL_BINARY: '0'
+      - run: npm ci --ignore-scripts
       - name: Run application unit tests
         run: npm test -- --runInBand
 
@@ -34,9 +33,7 @@ jobs:
         with:
           node-version-file: '.nvmrc'
       - run: echo "NODE14_BIN=$(dirname "$(command -v node)")" >> "$GITHUB_ENV"
-      - run: npm ci
-        env:
-          CYPRESS_INSTALL_BINARY: '0'
+      - run: npm ci --ignore-scripts
       - run: npm run build
         env:
           VUE_APP_PUBLIC_PATH: /
@@ -64,8 +61,42 @@ jobs:
           name: playwright-results
           path: acceptance/test-results/
 
+  atomic:
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.23.3'
+          cache: npm
+      - run: npm ci --ignore-scripts
+      - run: npm run build:atomic
+        env:
+          NODE_OPTIONS: --openssl-legacy-provider
+      - run: npm install --prefix acceptance --no-package-lock --ignore-scripts
+      - run: npx --prefix acceptance playwright install --with-deps chromium
+      - run: npm --prefix acceptance test -- --config playwright.atomic.config.cjs
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: playwright-atomic-results
+          path: acceptance/test-results/
+      - uses: actions/upload-artifact@v4
+        with:
+          name: media-kraken-atomic
+          path: atomic/media-kraken-0.2.0.js
+          overwrite: true
+
+  real-atomic-host:
+    needs: atomic
+    uses: pondersource/unhosted-app-test-suite/.github/workflows/atomic.yml@588cdc57fb431d5add91e5f2ba7cfb447f5467d3
+    with:
+      artifact: media-kraken-atomic
+      bundle: media-kraken-0.2.0.js
+      spec: acceptance/atomic-real-host.spec.ts
+
   build:
-    needs: [solid, playwright]
+    needs: [solid, playwright, atomic]
     runs-on: ubuntu-22.04
     outputs:
       artifact_name: github-pages-${{ github.run_id }}-${{ github.run_attempt }}
@@ -74,13 +105,15 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version-file: '.nvmrc'
-      - run: npm ci
-        env:
-          CYPRESS_INSTALL_BINARY: '0'
+      - run: npm ci --ignore-scripts
       - run: npm run build
         env:
           VUE_APP_PUBLIC_PATH: /
           VUE_APP_BASE_URL: https://media-kraken.pondersource.com
+      - uses: actions/download-artifact@v4
+        with:
+          name: media-kraken-atomic
+          path: atomic
       - run: |
           printf '%s\n' media-kraken.pondersource.com > dist/CNAME
           cp -R atomic dist/
@@ -121,9 +154,7 @@ jobs:
         with:
           node-version-file: '.nvmrc'
       - run: echo "NODE14_BIN=$(dirname "$(command -v node)")" >> "$GITHUB_ENV"
-      - run: npm ci
-        env:
-          CYPRESS_INSTALL_BINARY: '0'
+      - run: npm ci --ignore-scripts
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
@@ -144,6 +175,10 @@ jobs:
         run: curl --fail --retry 12 --retry-all-errors --retry-delay 10 https://media-kraken.pondersource.com/
       - name: Verify live login, private persistence and published routes
         run: npm --prefix acceptance test
+        env:
+          ACCEPTANCE_URL: https://media-kraken.pondersource.com
+      - name: Verify the published Atomic bundles
+        run: npm --prefix acceptance test -- --config playwright.atomic.config.cjs
         env:
           ACCEPTANCE_URL: https://media-kraken.pondersource.com
       - uses: actions/upload-artifact@v4

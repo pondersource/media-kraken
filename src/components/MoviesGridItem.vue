@@ -6,7 +6,7 @@
             class="block w-full h-auto group"
             @click="$viewer.setMovie(movie)"
         >
-            <MoviePoster :url="movie.posterUrl" :title="movie.title" />
+            <MoviePoster :url="movie.posterImageUrl" :title="movie.title" />
             <div class="absolute inset-0 bg-black opacity-0 group-hover:opacity-25" />
         </button>
         <template v-else>
@@ -16,7 +16,7 @@
                 :aria-label="linkTitle"
                 class="block group"
             >
-                <MoviePoster :url="movie.posterUrl" :title="movie.title" />
+                <MoviePoster :url="movie.posterImageUrl" :title="movie.title" />
                 <div class="absolute inset-0 bg-black opacity-0 group-hover:opacity-25" />
             </router-link>
             <component

@@ -186,8 +186,11 @@ export default Vue.extend({
 
             const options: MenuOption[] = [
                 { name: 'Settings', icon: 'wrench', handler: optionHandler(() => this.$ui.openModal(SettingsModal)) },
-                { name: 'Log out', icon: 'logout', handler: optionHandler(() => this.$auth.logout()) },
             ];
+
+            if (!this.$auth.inAtomicDrive) {
+                options.push({ name: 'Log out', icon: 'logout', handler: optionHandler(() => this.$auth.logout()) });
+            }
 
             if (this.$app.isHalloween) {
                 options.unshift({

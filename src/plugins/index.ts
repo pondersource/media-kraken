@@ -1,4 +1,6 @@
-import '@/plugins/registerServiceWorker';
+import { atomicBuild } from '@/atomic/host';
+
+if (!atomicBuild) require('@/plugins/registerServiceWorker');
 import '@/plugins/soukai';
 
 import router from '@/plugins/router';

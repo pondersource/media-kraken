@@ -1,4 +1,5 @@
 import Soukai, { Attributes } from 'soukai';
+import { atomicBuild } from '@/atomic/host';
 import { openDB, IDBPDatabase, DBSchema, deleteDB } from 'idb';
 import { SolidModel, SolidDocument } from 'soukai-solid';
 
@@ -64,7 +65,7 @@ class ModelsCache {
     }
 
     public async forgetDocument(url: string): Promise<void> {
-        await this.deleteDocumentData(url);
+        if (!atomicBuild) await this.deleteDocumentData(url);
     }
 
     public async clear(): Promise<void> {

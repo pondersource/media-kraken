@@ -2,6 +2,8 @@ import { Dictionary } from 'vue-router/types/router';
 import { NetworkRequestError, UnauthorizedError } from '@noeldemartin/solid-utils';
 
 import Service from '@/services/Service';
+import { atomicBuild } from '@/atomic/host';
+import AtomicUser from '@/atomic/AtomicUser';
 import Services from '@/services';
 
 import ModelsCache from '@/models/ModelsCache';
@@ -31,6 +33,10 @@ interface HasUser {
 export default class Auth extends Service<State> {
 
     protected readonly storeNamespace: string = 'auth';
+
+    public get inAtomicDrive(): boolean {
+        return atomicBuild;
+    }
 
     public get loggedIn(): boolean {
         return !!this.state.user;
@@ -112,6 +118,11 @@ export default class Auth extends Service<State> {
     protected async boot(): Promise<void> {
         await super.boot();
         await Services.$app.ready;
+        if (atomicBuild) {
+            this.setState({ user: new AtomicUser() });
+            return;
+        }
+
         await SolidAuth.boot({
             onUserUpdated: (solidUser: SolidUser | null) => {
                 if (!!this.user && !(this.user instanceof SolidUser)) {
