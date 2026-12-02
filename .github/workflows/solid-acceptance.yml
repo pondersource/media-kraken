@@ -87,6 +87,14 @@ jobs:
           path: atomic/media-kraken-0.2.0.js
           overwrite: true
 
+  real-atomic-host:
+    needs: atomic
+    uses: pondersource/unhosted-app-test-suite/.github/workflows/atomic.yml@588cdc57fb431d5add91e5f2ba7cfb447f5467d3
+    with:
+      artifact: media-kraken-atomic
+      bundle: media-kraken-0.2.0.js
+      spec: acceptance/atomic-real-host.spec.ts
+
   build:
     needs: [solid, playwright, atomic]
     runs-on: ubuntu-22.04
