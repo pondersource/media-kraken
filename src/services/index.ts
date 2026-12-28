@@ -5,6 +5,7 @@ import VueRouter, { Route } from 'vue-router';
 import App from '@/services/App';
 import Auth from '@/services/Auth';
 import Browser from '@/services/Browser';
+import Conflicts from '@/services/Conflicts';
 import Media from '@/services/Media';
 import Search from '@/services/Search';
 import Service from '@/services/Service';
@@ -15,6 +16,7 @@ export interface Services {
     $app: App;
     $auth: Auth;
     $browser: Browser;
+    $conflicts: Conflicts;
     $media: Media;
     $route: Route;
     $router: VueRouter;
@@ -31,6 +33,7 @@ export async function bootServices(app: Vue): Promise<void> {
         $app: new App(),
         $auth: new Auth(),
         $browser: new Browser(),
+        $conflicts: new Conflicts(),
         $media: new Media(),
         $search: new Search(),
         $ui: new UI(),

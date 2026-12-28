@@ -78,6 +78,7 @@ export interface SnackbarOptions {
     transient: boolean;
     action?: SnackbarAction;
     lifetime?: number;
+    onDismiss?: () => void;
 }
 
 export interface SnackbarAction {

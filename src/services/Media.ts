@@ -22,6 +22,8 @@ import ModelsCache from '@/models/ModelsCache';
 import Movie from '@/models/soukai/Movie';
 import User from '@/models/users/User';
 
+import SolidAuth from '@/authentication/SolidAuth';
+
 import { loadMedia } from '@/workers';
 import Service, { ComputedStateDefinitions } from '@/services/Service';
 import Services from '@/services';
@@ -213,6 +215,33 @@ export default class Media extends Service<State, ComputedState> {
 
         await ModelsCache.forgetDocument(this.moviesContainer!.url);
         await ModelsCache.forgetDocument(movie.url);
+    }
+
+    public isMovieDocument(url: string): boolean {
+        return this.loaded && url.startsWith(this.moviesContainer!.url) && !url.endsWith('/');
+    }
+
+    /** Shows what a document holds now, after it changed outside of this service. */
+    public async refreshDocument(url: string): Promise<void> {
+        const container = this.moviesContainer!;
+
+        await ModelsCache.forgetDocument(container.url);
+        await ModelsCache.forgetDocument(url);
+
+        const { status } = await SolidAuth.fetch(url);
+        const movies = status === 404
+            ? []
+            : await Movie.from(container.url).all<Movie>({ $in: [url] });
+
+        await Promise.all(movies.map(movie => movie.loadRelationIfUnloaded('actions')));
+
+        const previousMovies = container.movies!.filter(movie => movie.getDocumentUrl() === url);
+        const index = previousMovies.length > 0
+            ? container.movies!.indexOf(previousMovies[0])
+            : container.movies!.length;
+
+        previousMovies.forEach(movie => Arr.removeItem(container.movies!, movie));
+        container.movies!.splice(index, 0, ...movies);
     }
 
     public cancelImport(): void {
