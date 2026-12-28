@@ -23,9 +23,10 @@ runs:
           shell: bash
         - run: npx --prefix acceptance playwright install --with-deps chromium
           shell: bash
+        # Without --ignore-workspace, pnpm reads the workspace settings of the app around this checkout.
         - run: |
-              pnpm install --frozen-lockfile --ignore-scripts
-              pnpm exec tsc -p tsconfig.json --typeRoots ./node_modules/@types
+              pnpm install --ignore-workspace --frozen-lockfile --ignore-scripts
+              pnpm --ignore-workspace exec tsc -p tsconfig.json --typeRoots ./node_modules/@types
           shell: bash
           working-directory: shared-data-modules/movies/vanilla
         - run: npm --prefix acceptance test
