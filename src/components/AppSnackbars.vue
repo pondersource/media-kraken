@@ -1,12 +1,14 @@
 <template>
+    <!-- The storage widget has z-index 1000, and on a phone it is in the same place. -->
     <BaseTransitionGroup
         tag="aside"
         animations="slide-up fade"
         class="
             fixed bottom-0 inset-x-0 p-4
             flex flex-col items-end justify-center
-            pointer-events-none z-50
+            pointer-events-none
         "
+        style="z-index:1001"
     >
         <AppSnackbar
             v-for="snackbar of $ui.snackbars"

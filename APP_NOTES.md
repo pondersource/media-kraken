@@ -14,4 +14,12 @@ The app itself needs Node.js 14 (`.nvmrc`). The acceptance tests need Node.js
 
 - `npm test -- --runInBand`
 - `npm run build`
-- `npm --prefix acceptance test` for syncing and the Atomic version
+- `npm --prefix acceptance test` for syncing and the Atomic version. It includes
+  `conflicts.spec.cjs`, which replaces rs.js with
+  [acceptance/rs-stub](acceptance/rs-stub/README.md) and needs no storage server
+
+## Changes from other devices
+
+`src/services/Conflicts.ts` follows the change events of rs.js. A movie that
+changed elsewhere is read again, and a notice offers to put back an edit that
+was lost to it.

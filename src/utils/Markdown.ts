@@ -21,6 +21,10 @@ class Markdown {
         return marked(markdown, { renderer: this.renderer });
     }
 
+    public escape(text: string): string {
+        return text.replace(/[!-/:-@[-`{-~]/g, '\\$&');
+    }
+
     public codeBlock(code: string): string {
         return `${CODE_BLOCK}\n${code}\n${CODE_BLOCK}`;
     }

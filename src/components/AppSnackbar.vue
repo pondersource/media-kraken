@@ -23,6 +23,16 @@
             <div class="absolute inset-0 opacity-15 bg-black group-hover:opacity-30" />
             <span class="z-10">{{ options.action.text }}</span>
         </button>
+        <button
+            v-if="options.onDismiss"
+            type="button"
+            title="Dismiss"
+            aria-label="Dismiss"
+            class="flex p-4 self-stretch items-center hover:bg-black-overlay"
+            @click="options.onDismiss()"
+        >
+            <BaseIcon name="close" class="w-4 h-4" />
+        </button>
     </div>
 </template>
 
