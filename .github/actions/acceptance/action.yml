@@ -1,0 +1,39 @@
+name: Browser acceptance tests
+description: Runs the tests in the acceptance folder against the build in dist, or against a published site.
+inputs:
+    url:
+        description: The published site to test. Leave it out to test the build in dist.
+        default: ''
+runs:
+    using: composite
+    steps:
+        - uses: actions/checkout@v7
+          with:
+              repository: pondersource/data-modules
+              ref: 49bbc7fb230936ec198a6cd19ca30566ed755809
+              path: shared-data-modules
+        - uses: actions/setup-node@v4
+          with:
+              node-version: '22'
+        - uses: pnpm/action-setup@v4
+          with:
+              version: 9.15.9
+              package_json_file: shared-data-modules/movies/vanilla/package.json
+        - run: npm install --prefix acceptance --no-package-lock --ignore-scripts
+          shell: bash
+        - run: npx --prefix acceptance playwright install --with-deps chromium
+          shell: bash
+        - run: |
+              pnpm install --frozen-lockfile --ignore-scripts
+              pnpm exec tsc -p tsconfig.json --typeRoots ./node_modules/@types
+          shell: bash
+          working-directory: shared-data-modules/movies/vanilla
+        - run: npm --prefix acceptance test
+          shell: bash
+          env:
+              ACCEPTANCE_URL: ${{ inputs.url }}
+        - uses: actions/upload-artifact@v7
+          if: failure()
+          with:
+              name: playwright-${{ inputs.url && 'live' || 'build' }}
+              path: acceptance/test-results/

@@ -1,110 +1,167 @@
 const { test, expect } = require('@playwright/test');
 const { Parser } = require('n3');
-const fs = require('node:fs');
-const path = require('node:path');
-const pod = 'http://localhost:4000/alice/';
+const { acknowledgeBeta, connectPod, open, openWidget } = require('./app.cjs');
+const browserData = require('./fixtures/v0.1-browser.json');
+const storageData = require('./fixtures/v0.1-storage.json');
 const schema = 'https://schema.org/';
 const rdfType = 'http://www.w3.org/1999/02/22-rdf-syntax-ns#type';
 
-async function connect(page) {
-    if (process.env.ACCEPTANCE_URL) {
-        // Allow this public test origin to reach the disposable localhost Pod.
-        await page.context().grantPermissions(['local-network-access'], { origin: process.env.ACCEPTANCE_URL });
-    }
-    await page.goto('/');
-    await page.locator('.rs-choose-solid').click();
-    await page.locator('[name=rs-provider-address]').fill('http://localhost:4000');
-    await page.locator('.rs-solid-connect').click();
-    await page.locator('#email').fill('alice@example.com');
-    await page.locator('#password').fill('storage-test-password');
-    await page.getByRole('button', { name: 'Log in', exact: true }).click();
-    await page.getByRole('button', { name: /consent|authorize/i }).click();
-    await expect(page).toHaveURL(url => url.origin === new URL(process.env.ACCEPTANCE_URL || 'http://localhost:8080').origin);
+/** Fills the databases that version 0.1 of the app left in this browser. */
+async function restoreOldBrowserData(page) {
+    await page.route('**/empty-page', route => route.fulfill({ contentType: 'text/html', body: '<html></html>' }));
+    await page.goto('/empty-page');
+    await page.evaluate(async data => {
+        const create = (name, stores) => new Promise((resolve, reject) => {
+            const request = indexedDB.open(name, Math.max(1, Object.keys(stores).length));
+            request.onupgradeneeded = () => {
+                for (const [store, { keys, vals }] of Object.entries(stores)) {
+                    const objectStore = request.result.createObjectStore(store);
+                    keys.forEach((key, index) => objectStore.add(vals[index], key));
+                }
+            };
+            request.onsuccess = () => { request.result.close(); resolve(); };
+            request.onerror = () => reject(request.error);
+        });
+        await create('soukai-media-kraken', data);
+        await create('media-kraken', { 'models-cache': { keys: [], vals: [] } });
+        localStorage.setItem('media-kraken-offline-user', 'true');
+    }, browserData);
 }
 
-test('production app imports private movies and reads watched state from a fresh browser', async ({ page, browser, request, baseURL }) => {
-    await connect(page);
-    await expect(page.getByText('Welcome to Media Kraken!')).toBeVisible({ timeout: 20_000 });
+/** Fills a Pod with what version 0.1 of the app stored in it, before the app can touch it. */
+async function restoreOldStorageData(page, name) {
+    await page.route('**/assets/index-*.js', route => route.abort());
+    await open(page);
+    await page.evaluate(() => { document.getElementById('splash').remove(); window.ponderStorage.open(); });
+    await connectPod(page, name);
+    await page.evaluate(async data => {
+        const storage = window.ponderStorage;
+        if (!await storage.restore()) {
+            await new Promise(resolve => storage.onUser(user => user && resolve()));
+            await storage.restore();
+        }
+        for (const [url, resource] of Object.entries(data)) await storage.api.resources.set(url, resource);
+        await storage.rs.startSync();
+    }, storageData);
+}
+
+async function storedQuads(page) {
+    const documents = await page.evaluate(async () => {
+        const { resources } = window.ponderStorage.api;
+        const documents = [];
+        for (const url of await resources.urls()) {
+            const resource = await resources.get(url);
+            if (resource.kind === 'rdf') documents.push({ url, body: resource.triples.join('\n') });
+        }
+        return documents;
+    });
+    return documents.flatMap(({ body, url }) => new Parser({ baseIRI: url }).parse(body));
+}
+
+function expandedJsonLd(quads) {
+    const nodes = new Map();
+    for (const quad of quads) {
+        const id = quad.subject.value;
+        const node = nodes.get(id) || { '@id': id };
+        nodes.set(id, node);
+        if (quad.predicate.value === rdfType && quad.object.termType === 'NamedNode') {
+            (node['@type'] ||= []).push(quad.object.value);
+            continue;
+        }
+        const value = quad.object.termType === 'NamedNode'
+            ? { '@id': quad.object.value }
+            : { '@value': quad.object.value, ...(quad.object.datatype ? { '@type': quad.object.datatype.value } : {}) };
+        (node[quad.predicate.value] ||= []).push(value);
+    }
+    return [...nodes.values()];
+}
+
+const movie = (page, name) => page.getByRole('link', { name });
+
+test('keeps the storage widget small until somebody logs in', async ({ page }) => {
+    const widget = page.locator('.rs-widget');
+    await open(page);
+    await acknowledgeBeta(page);
+    await expect(widget).toHaveClass(/rs-state-initial/);
+    await page.getByRole('button', { name: 'Log in' }).click();
+    await expect(widget).toHaveClass(/rs-state-choose/);
+    await page.getByRole('heading', { name: 'Welcome to Media Kraken!' }).click();
+    await expect(widget).toHaveClass(/rs-state-initial/);
+});
+
+test('movies that version 0.1 kept in the browser move to a private Pod and to another browser', async ({ page, browser, request, baseURL }) => {
+    const pod = 'http://localhost:4000/alice/';
+    await restoreOldBrowserData(page);
+    await open(page);
+    await acknowledgeBeta(page);
+    await page.goto('/collection');
+    await expect(page).toHaveURL(url => url.pathname === '/movies');
+    await expect(movie(page, 'Symbol (Watched)')).toBeVisible();
+    await expect(movie(page, 'Jaws (Pending)')).toBeVisible();
+
     const writes = new Set();
     page.on('response', response => {
         if (response.ok() && response.url().startsWith(pod + 'movies/_rs/resources/') &&
-            ['PUT', 'PATCH', 'POST'].includes(response.request().method()) &&
-            (response.request().postData() || '').includes(schema + 'Movie')) {
-            writes.add(new URL(response.headers().location || response.url(), response.url()).href);
+            response.request().method() === 'PUT' && (response.request().postData() || '').includes(schema + 'Movie')) {
+            writes.add(response.url());
         }
     });
-    await page.getByText("Yes, I have some movies I'd like to import", { exact: true }).click();
-    await page.getByRole('button', { name: 'Import from JSON-LD', exact: true }).click();
-    await page.locator('#file-picker').setInputFiles({
-        name: 'collection.json', mimeType: 'application/ld+json',
-        buffer: fs.readFileSync(path.join(__dirname, '../cypress/fixtures/collection.json')),
-    });
-    await expect(page.getByText('1 movies have been added to your collection to watch later', { exact: false })).toBeVisible();
-    await expect(page.getByText('1 watched movies have been added to your collection', { exact: false })).toBeVisible();
-    await page.getByText('OK', { exact: true }).click();
-    await page.getByText('My Collection', { exact: true }).click();
-    await expect(page.getByRole('link', { name: 'Symbol (Watched)', exact: true })).toBeVisible();
-    await expect(page.getByRole('link', { name: 'Jaws (Watch later)', exact: true })).toBeVisible();
-    await expect.poll(() => writes.size).toBeGreaterThanOrEqual(2);
-    for (const url of writes) {
-        expect(url).not.toBe(pod + 'movies/_rs/resources/');
-        expect([401, 403, 404]).toContain((await request.get(url)).status());
-    }
+    await openWidget(page);
+    await connectPod(page, 'alice');
+    await page.getByRole('button', { name: 'Back up now' }).click();
+    await expect.poll(() => writes.size, { timeout: 30_000 }).toBeGreaterThanOrEqual(2);
+    for (const url of writes) expect([401, 403, 404]).toContain((await request.get(url)).status());
 
     const fresh = await browser.newContext({ baseURL });
     try {
         const freshPage = await fresh.newPage();
-        const remoteReads = [];
-        freshPage.on('response', response => {
-            if (response.ok() && response.request().method() === 'GET' && response.url().startsWith(pod + 'movies/_rs/resources/')) {
-                remoteReads.push(response.url());
-            }
-        });
-        await connect(freshPage);
-        await freshPage.getByText('My Collection', { exact: true }).click();
-        await expect(freshPage.getByRole('link', { name: 'Symbol (Watched)', exact: true })).toBeVisible();
-        await expect(freshPage.getByRole('link', { name: 'Jaws (Watch later)', exact: true })).toBeVisible();
-        expect(remoteReads).toEqual(expect.arrayContaining([...writes]));
-        // The new browser has no cached app data; the module read above came from the pod.
-        const documents = await freshPage.evaluate(async () => {
-            const module = window.ponderStorage.api;
-            const documents = [];
-            for (const url of await module.resources.urls()) {
-                const resource = await module.resources.get(url);
-                if (resource.kind === 'rdf') documents.push({ url, body: resource.triples.join('\n') });
-            }
-            return documents;
-        });
-        const quads = documents.flatMap(({ body, url }) => new Parser({ baseIRI: url }).parse(body));
-        const symbol = quads.find(q => q.predicate.value === schema + 'name' && q.object.value === 'Symbol').subject;
-        const action = quads.find(q => q.predicate.value === rdfType && q.object.value === schema + 'WatchAction').subject;
-        expect(quads.some(q => q.subject.equals(action) && q.predicate.value === schema + 'object' && q.object.equals(symbol))).toBeTruthy();
-
-        const expanded = new Map();
-        for (const quad of quads) {
-            const id = quad.subject.value;
-            const node = expanded.get(id) || { '@id': id };
-            expanded.set(id, node);
-            if (quad.predicate.value === rdfType && quad.object.termType === 'NamedNode') {
-                (node['@type'] ||= []).push(quad.object.value);
-                continue;
-            }
-            const value = quad.object.termType === 'NamedNode'
-                ? { '@id': quad.object.value }
-                : { '@value': quad.object.value, ...(quad.object.datatype ? { '@type': quad.object.datatype.value } : {}) };
-            (node[quad.predicate.value] ||= []).push(value);
-        }
+        await open(freshPage);
+        await acknowledgeBeta(freshPage);
+        await openWidget(freshPage);
+        await connectPod(freshPage, 'alice');
+        await expect(freshPage.getByRole('button', { name: 'Mark Jaws as watched' })).toBeVisible({ timeout: 30_000 });
+        const quads = await storedQuads(freshPage);
         const { parseMovies } = await import('../shared-data-modules/movies/vanilla/build/src/main.js');
-        const interpreted = parseMovies([...expanded.values()]);
+        const interpreted = parseMovies(expandedJsonLd(quads));
+        const symbol = quads.find(quad => quad.predicate.value === schema + 'name' && quad.object.value === 'Symbol').subject;
         expect(interpreted.listings.map(listing => listing.movie.name).sort()).toEqual(['Jaws', 'Symbol']);
         expect(interpreted.watchActions.some(viewing => viewing.listingId === symbol.value)).toBeTruthy();
-        const collectionRoute=freshPage.url();
+
+        // Changes reach the storage, and both survive a reload.
+        await freshPage.getByRole('button', { name: 'Mark Jaws as watched' }).click();
+        await expect.poll(async () => parseMovies(expandedJsonLd(await storedQuads(freshPage))).watchActions.length, { timeout: 30_000 }).toBe(2);
+        await freshPage.goto('/movies');
         await freshPage.reload();
-        await expect(freshPage).toHaveURL(collectionRoute);
-        await expect(freshPage.getByRole('link', {name: 'Symbol (Watched)', exact:true})).toBeVisible();
-        if (!await freshPage.locator('.rs-box-connected .rs-disconnect').isVisible()) await freshPage.locator('.rs-widget-icon').click();
-        await freshPage.locator('.rs-box-connected .rs-disconnect').click();
-        await expect(freshPage.getByText('Symbol', {exact:true})).toHaveCount(0);
+        await expect(movie(freshPage, 'Jaws (Watched)')).toBeVisible();
+        await expect(freshPage).toHaveURL(url => url.pathname === '/movies');
+
+        // Disconnecting removes the data from this browser.
+        const disconnect = freshPage.locator('.rs-box-connected .rs-disconnect');
+        await expect(freshPage.getByRole('button', { name: 'Open account' })).toBeVisible();
+        await expect.poll(() => freshPage.evaluate(() => window.ponderStorage.rs.connected)).toBe(true);
+        if (!await disconnect.isVisible()) await freshPage.locator('.rs-widget-icon').click();
+        await disconnect.click();
+        await acknowledgeBeta(freshPage);
+        await expect(freshPage.getByRole('button', { name: 'Configuration', exact: true })).toBeVisible();
+        await expect(movie(freshPage, /Symbol|Jaws/)).toHaveCount(0);
+    } finally {
+        await fresh.close();
+    }
+});
+
+test('movies that version 0.1 stored in a Pod open', async ({ browser, page, baseURL }) => {
+    await restoreOldStorageData(page, 'bob');
+    const fresh = await browser.newContext({ baseURL });
+    try {
+        const freshPage = await fresh.newPage();
+        await open(freshPage);
+        await acknowledgeBeta(freshPage);
+        await openWidget(freshPage);
+        await connectPod(freshPage, 'bob');
+        await expect(freshPage.getByRole('button', { name: 'Open account' })).toBeVisible({ timeout: 30_000 });
+        await freshPage.goto('/movies');
+        await expect(movie(freshPage, 'Symbol (Watched)')).toBeVisible({ timeout: 30_000 });
+        await expect(movie(freshPage, 'Jaws (Pending)')).toBeVisible();
     } finally {
         await fresh.close();
     }

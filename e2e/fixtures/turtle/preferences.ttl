@@ -1,0 +1,5 @@
+<> a <http://www.w3.org/ns/pim/space#ConfigurationFile> .
+
+<../profile/card#me>
+    <http://www.w3.org/ns/solid/terms#privateTypeIndex>
+    <privateTypeIndex> .

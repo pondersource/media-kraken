@@ -1,0 +1,89 @@
+{
+  "https://movies.storage.pondersource.invalid/": {
+    "kind": "container",
+    "etag": "\"ce90a62c-2724-46ed-a627-a6b2d4590936\""
+  },
+  "https://movies.storage.pondersource.invalid/settings/": {
+    "kind": "container",
+    "etag": "\"87811e45-ece5-46d0-9fd2-c6422df6cb63\""
+  },
+  "https://movies.storage.pondersource.invalid/settings/privateTypeIndex": {
+    "kind": "rdf",
+    "etag": "\"35e0cf13-9d60-4b88-b3f0-3ca20ab98d41\"",
+    "triples": [
+      "<https://movies.storage.pondersource.invalid/settings/privateTypeIndex> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/solid/terms#TypeIndex> .",
+      "<https://movies.storage.pondersource.invalid/settings/privateTypeIndex> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/solid/terms#UnlistedDocument> .",
+      "<https://movies.storage.pondersource.invalid/settings/privateTypeIndex#e5303caa-8a58-4f75-adef-da6d6461602e> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/solid/terms#TypeRegistration> .",
+      "<https://movies.storage.pondersource.invalid/settings/privateTypeIndex#e5303caa-8a58-4f75-adef-da6d6461602e> <http://www.w3.org/ns/solid/terms#forClass> <https://schema.org/Movie> .",
+      "<https://movies.storage.pondersource.invalid/settings/privateTypeIndex#e5303caa-8a58-4f75-adef-da6d6461602e> <http://www.w3.org/ns/solid/terms#instanceContainer> <https://movies.storage.pondersource.invalid/movies/> .",
+      "<https://movies.storage.pondersource.invalid/settings/privateTypeIndex#8f22a915-b584-43e4-ad56-55fe31b9e77d> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/solid/terms#TypeRegistration> .",
+      "<https://movies.storage.pondersource.invalid/settings/privateTypeIndex#8f22a915-b584-43e4-ad56-55fe31b9e77d> <http://www.w3.org/ns/solid/terms#forClass> <https://schema.org/WatchAction> .",
+      "<https://movies.storage.pondersource.invalid/settings/privateTypeIndex#8f22a915-b584-43e4-ad56-55fe31b9e77d> <http://www.w3.org/ns/solid/terms#instanceContainer> <https://movies.storage.pondersource.invalid/movies/> ."
+    ]
+  },
+  "https://movies.storage.pondersource.invalid/settings/preferences": {
+    "kind": "rdf",
+    "etag": "\"5f2a945d-e972-4717-bdca-a8ac6c580364\"",
+    "triples": [
+      "<https://movies.storage.pondersource.invalid/profile/card#me> <http://www.w3.org/ns/solid/terms#privateTypeIndex> <https://movies.storage.pondersource.invalid/settings/privateTypeIndex> ."
+    ]
+  },
+  "https://movies.storage.pondersource.invalid/profile/": {
+    "kind": "container",
+    "etag": "\"91632ee2-2f95-41ff-8c3b-acbeb3a173e3\""
+  },
+  "https://movies.storage.pondersource.invalid/profile/card": {
+    "kind": "rdf",
+    "etag": "\"27122be2-2522-4289-afe4-c1124c0b5c74\"",
+    "triples": [
+      "<https://movies.storage.pondersource.invalid/profile/card#me> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://xmlns.com/foaf/0.1/Person> .",
+      "<https://movies.storage.pondersource.invalid/profile/card#me> <http://xmlns.com/foaf/0.1/name> \"My storage\" .",
+      "<https://movies.storage.pondersource.invalid/profile/card#me> <http://www.w3.org/ns/pim/space#storage> <https://movies.storage.pondersource.invalid/> .",
+      "<https://movies.storage.pondersource.invalid/profile/card#me> <http://www.w3.org/ns/pim/space#preferencesFile> <https://movies.storage.pondersource.invalid/settings/preferences> .",
+      "<https://movies.storage.pondersource.invalid/profile/card#me> <http://www.w3.org/ns/solid/terms#privateTypeIndex> <https://movies.storage.pondersource.invalid/settings/privateTypeIndex> ."
+    ]
+  },
+  "https://movies.storage.pondersource.invalid/movies/": {
+    "kind": "container",
+    "etag": "\"6f43d8e9-5a67-468a-98d9-23d7addd74de\"",
+    "triples": [
+      "<https://movies.storage.pondersource.invalid/movies/> <http://www.w3.org/2000/01/rdf-schema#label> \"Movies\" .",
+      "<https://movies.storage.pondersource.invalid/movies/> <http://purl.org/dc/terms/created> \"2026-12-28T10:27:34Z\"^^<http://www.w3.org/2001/XMLSchema#dateTime> ."
+    ]
+  },
+  "https://movies.storage.pondersource.invalid/movies/symbol-2009": {
+    "kind": "rdf",
+    "etag": "\"1ee00521-3143-4769-a719-c1b61aafd0c5\"",
+    "triples": [
+      "<https://movies.storage.pondersource.invalid/movies/symbol-2009#it> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://schema.org/Movie> .",
+      "<https://movies.storage.pondersource.invalid/movies/symbol-2009#it> <http://purl.org/dc/terms/created> \"2020-07-03T11:30:09Z\"^^<http://www.w3.org/2001/XMLSchema#dateTime> .",
+      "<https://movies.storage.pondersource.invalid/movies/symbol-2009#it> <http://purl.org/dc/terms/modified> \"2026-12-28T10:27:35Z\"^^<http://www.w3.org/2001/XMLSchema#dateTime> .",
+      "<https://movies.storage.pondersource.invalid/movies/symbol-2009#it> <https://schema.org/name> \"Symbol\" .",
+      "<https://movies.storage.pondersource.invalid/movies/symbol-2009#it> <https://schema.org/description> \"A Japanese man wakes up alone in a brightly illuminated white room with no windows or doors. When he presses a mysteriously phallic protuberance that appears on one wall, a pink toothbrush materializes from nowhere, clattering to the floor and setting in motion a genuinely bizarre chain of events. Soon the imprisoned man is engaged in absurd and hilarious attempts to escape the gleaming room, releasing random objects from the walls, creating a life sized mouse trap game in which a rope, a toilet plunger and an earthenware jug full of sushi might just be the keys to his escape. Meanwhile, in a dusty town, a green masked Mexican wrestler known as Escargot Man prepares for an important match.\" .",
+      "<https://movies.storage.pondersource.invalid/movies/symbol-2009#it> <https://schema.org/datePublished> \"2009-09-12T00:00:00Z\"^^<http://www.w3.org/2001/XMLSchema#dateTime> .",
+      "<https://movies.storage.pondersource.invalid/movies/symbol-2009#it> <https://schema.org/image> <https://image.tmdb.org/t/p/w500/3hWWrQ86GJMb0JQEY6JhHPnveW4.jpg> .",
+      "<https://movies.storage.pondersource.invalid/movies/symbol-2009#it> <https://schema.org/sameAs> <https://www.themoviedb.org/movie/42430> .",
+      "<https://movies.storage.pondersource.invalid/movies/symbol-2009#it> <https://schema.org/sameAs> <https://www.imdb.com/title/tt1410261> .",
+      "<https://movies.storage.pondersource.invalid/movies/symbol-2009#6ffc4f54-b651-44a8-b669-2b518284be49> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://schema.org/WatchAction> .",
+      "<https://movies.storage.pondersource.invalid/movies/symbol-2009#6ffc4f54-b651-44a8-b669-2b518284be49> <http://purl.org/dc/terms/created> \"2020-07-03T11:30:09Z\"^^<http://www.w3.org/2001/XMLSchema#dateTime> .",
+      "<https://movies.storage.pondersource.invalid/movies/symbol-2009#6ffc4f54-b651-44a8-b669-2b518284be49> <https://schema.org/object> <https://movies.storage.pondersource.invalid/movies/symbol-2009#it> .",
+      "<https://movies.storage.pondersource.invalid/movies/symbol-2009#6ffc4f54-b651-44a8-b669-2b518284be49> <https://schema.org/startTime> \"2020-07-03T11:30:09Z\"^^<http://www.w3.org/2001/XMLSchema#dateTime> .",
+      "<https://movies.storage.pondersource.invalid/movies/symbol-2009#6ffc4f54-b651-44a8-b669-2b518284be49> <https://schema.org/endTime> \"2020-07-03T11:30:09Z\"^^<http://www.w3.org/2001/XMLSchema#dateTime> ."
+    ]
+  },
+  "https://movies.storage.pondersource.invalid/movies/jaws-1975": {
+    "kind": "rdf",
+    "etag": "\"a7bb90e8-097b-490b-82ad-a942c8f362f5\"",
+    "triples": [
+      "<https://movies.storage.pondersource.invalid/movies/jaws-1975#it> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://schema.org/Movie> .",
+      "<https://movies.storage.pondersource.invalid/movies/jaws-1975#it> <http://purl.org/dc/terms/created> \"2020-07-03T11:30:17Z\"^^<http://www.w3.org/2001/XMLSchema#dateTime> .",
+      "<https://movies.storage.pondersource.invalid/movies/jaws-1975#it> <http://purl.org/dc/terms/modified> \"2026-12-28T10:27:36Z\"^^<http://www.w3.org/2001/XMLSchema#dateTime> .",
+      "<https://movies.storage.pondersource.invalid/movies/jaws-1975#it> <https://schema.org/name> \"Jaws\" .",
+      "<https://movies.storage.pondersource.invalid/movies/jaws-1975#it> <https://schema.org/description> \"When an insatiable great white shark terrorizes the townspeople of Amity Island, the police chief, an oceanographer and a grizzled shark hunter seek to destroy the blood-thirsty beast.\" .",
+      "<https://movies.storage.pondersource.invalid/movies/jaws-1975#it> <https://schema.org/datePublished> \"1975-06-18T00:00:00Z\"^^<http://www.w3.org/2001/XMLSchema#dateTime> .",
+      "<https://movies.storage.pondersource.invalid/movies/jaws-1975#it> <https://schema.org/image> <https://image.tmdb.org/t/p/w500/s2xcqSFfT6F7ZXHxowjxfG0yisT.jpg> .",
+      "<https://movies.storage.pondersource.invalid/movies/jaws-1975#it> <https://schema.org/sameAs> <https://www.themoviedb.org/movie/578> .",
+      "<https://movies.storage.pondersource.invalid/movies/jaws-1975#it> <https://schema.org/sameAs> <https://www.imdb.com/title/tt0073195> ."
+    ]
+  }
+}

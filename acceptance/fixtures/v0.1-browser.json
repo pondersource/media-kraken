@@ -1,0 +1,149 @@
+{
+  "browser-storage://": {
+    "keys": [
+      "browser-storage://movies/"
+    ],
+    "vals": [
+      {
+        "@graph": [
+          {
+            "@context": {
+              "@vocab": "http://www.w3.org/ns/solid/terms#",
+              "rdfs": "http://www.w3.org/2000/01/rdf-schema#",
+              "ldp": "http://www.w3.org/ns/ldp#",
+              "purl": "http://purl.org/dc/terms/"
+            },
+            "@type": "ldp:Container",
+            "rdfs:label": "Movies",
+            "purl:created": {
+              "@type": "http://www.w3.org/2001/XMLSchema#dateTime",
+              "@value": "2026-12-28T10:31:46.533Z"
+            },
+            "purl:modified": {
+              "@type": "http://www.w3.org/2001/XMLSchema#dateTime",
+              "@value": "2026-12-28T10:31:46.534Z"
+            },
+            "@id": "browser-storage://movies/",
+            "http://www.w3.org/ns/ldp#contains": [
+              {
+                "@id": "browser-storage://movies/symbol-2009"
+              },
+              {
+                "@id": "browser-storage://movies/jaws-1975"
+              }
+            ],
+            "http://purl.org/dc/terms/modified": {
+              "@type": "http://www.w3.org/2001/XMLSchema#dateTime",
+              "@value": "2026-12-28T10:31:47.170Z"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "browser-storage://movies/": {
+    "keys": [
+      "browser-storage://movies/jaws-1975",
+      "browser-storage://movies/symbol-2009"
+    ],
+    "vals": [
+      {
+        "@graph": [
+          {
+            "@context": {
+              "@vocab": "https://schema.org/",
+              "purl": "http://purl.org/dc/terms/"
+            },
+            "@type": "Movie",
+            "purl:created": {
+              "@type": "http://www.w3.org/2001/XMLSchema#dateTime",
+              "@value": "2020-07-03T11:30:17.479Z"
+            },
+            "purl:modified": {
+              "@type": "http://www.w3.org/2001/XMLSchema#dateTime",
+              "@value": "2026-12-28T10:31:47.167Z"
+            },
+            "name": "Jaws",
+            "description": "When an insatiable great white shark terrorizes the townspeople of Amity Island, the police chief, an oceanographer and a grizzled shark hunter seek to destroy the blood-thirsty beast.",
+            "datePublished": {
+              "@type": "http://www.w3.org/2001/XMLSchema#dateTime",
+              "@value": "1975-06-18T00:00:00.000Z"
+            },
+            "image": {
+              "@id": "https://image.tmdb.org/t/p/w500/s2xcqSFfT6F7ZXHxowjxfG0yisT.jpg"
+            },
+            "sameAs": [
+              {
+                "@id": "https://www.themoviedb.org/movie/578"
+              },
+              {
+                "@id": "https://www.imdb.com/title/tt0073195"
+              }
+            ],
+            "@id": "browser-storage://movies/jaws-1975#it"
+          }
+        ]
+      },
+      {
+        "@graph": [
+          {
+            "@context": {
+              "@vocab": "https://schema.org/",
+              "purl": "http://purl.org/dc/terms/"
+            },
+            "@type": "Movie",
+            "purl:created": {
+              "@type": "http://www.w3.org/2001/XMLSchema#dateTime",
+              "@value": "2020-07-03T11:30:09.864Z"
+            },
+            "purl:modified": {
+              "@type": "http://www.w3.org/2001/XMLSchema#dateTime",
+              "@value": "2026-12-28T10:31:47.144Z"
+            },
+            "name": "Symbol",
+            "description": "A Japanese man wakes up alone in a brightly illuminated white room with no windows or doors. When he presses a mysteriously phallic protuberance that appears on one wall, a pink toothbrush materializes from nowhere, clattering to the floor and setting in motion a genuinely bizarre chain of events. Soon the imprisoned man is engaged in absurd and hilarious attempts to escape the gleaming room, releasing random objects from the walls, creating a life sized mouse trap game in which a rope, a toilet plunger and an earthenware jug full of sushi might just be the keys to his escape. Meanwhile, in a dusty town, a green masked Mexican wrestler known as Escargot Man prepares for an important match.",
+            "datePublished": {
+              "@type": "http://www.w3.org/2001/XMLSchema#dateTime",
+              "@value": "2009-09-12T00:00:00.000Z"
+            },
+            "image": {
+              "@id": "https://image.tmdb.org/t/p/w500/3hWWrQ86GJMb0JQEY6JhHPnveW4.jpg"
+            },
+            "sameAs": [
+              {
+                "@id": "https://www.themoviedb.org/movie/42430"
+              },
+              {
+                "@id": "https://www.imdb.com/title/tt1410261"
+              }
+            ],
+            "@id": "browser-storage://movies/symbol-2009#it"
+          },
+          {
+            "@context": {
+              "@vocab": "https://schema.org/",
+              "purl": "http://purl.org/dc/terms/"
+            },
+            "@type": "WatchAction",
+            "purl:created": {
+              "@type": "http://www.w3.org/2001/XMLSchema#dateTime",
+              "@value": "2020-07-03T11:30:09.636Z"
+            },
+            "object": {
+              "@id": "browser-storage://movies/symbol-2009#it"
+            },
+            "startTime": {
+              "@type": "http://www.w3.org/2001/XMLSchema#dateTime",
+              "@value": "2020-07-03T11:30:09.635Z"
+            },
+            "endTime": {
+              "@type": "http://www.w3.org/2001/XMLSchema#dateTime",
+              "@value": "2020-07-03T11:30:09.635Z"
+            },
+            "@id": "browser-storage://movies/symbol-2009#2538cd4a-495b-426d-90a0-156c4c6098b5"
+          }
+        ]
+      }
+    ]
+  }
+}

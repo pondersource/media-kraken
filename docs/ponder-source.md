@@ -1,9 +1,14 @@
 # Ponder Source distribution
 
-The target hostname is https://media-kraken.pondersource.com. Pages must use Actions and DNS must point to the Ponder Source Pages service. The app must not be listed as live before that deployment is verified.
+The app is published at https://media-kraken.pondersource.com with GitHub Pages. Pages must use Actions and DNS must point to the Ponder Source Pages service.
 
-CI keeps the existing Cypress Solid suite and adds a Playwright test against the production bundle. It registers a disposable CSS account, logs in through the UI, imports the existing JSON-LD movie fixture, checks private resource writes and anonymous denial, and logs in from a clean browser context to recover watched and watch-later state.
+The app keeps a copy of the data in the browser and syncs it with a Solid Pod. In this distribution that Pod comes from the storage widget: the movies data module stores the Pod's documents through remoteStorage.js, in whichever storage the person connected. The app's own Solid login is only used in upstream's browser tests.
 
-The disposable CSS server uses file storage. The test independently parses its stored movie resources and checks Movie/WatchAction relationships through the shared movies module at a pinned revision. This complements successful remote GETs and fresh-browser UI checks; it does not rely on capturing response bodies, which were empty in Chromium's network observations for these cross-origin reads.
+CI runs the acceptance tests against the production build, and again against the published site. They use disposable accounts on a Community Solid Server, and check that:
 
-Runtime still uses Soukai Solid. The shared module remains a reader and does not cover writes, type-index discovery or migration. The rs.js Solid backend cannot by itself replace native RDF serialization. These integrations remain unfinished until they can preserve the existing model.
+- movies that version 0.1 of the app kept in the browser, or stored in a Pod, still open
+- data is private in the Pod, reaches a second browser, and is removed from a browser when the storage is disconnected
+- the shared movies module, at a pinned revision, can read what the app stored
+- the published Atomic bundles are unchanged
+
+Documents of the app are stored inside the module's own folder. Editing the documents that other Solid apps use, in place, is not finished.

@@ -1,7 +1,9 @@
-# Solid acceptance
+# Acceptance tests
 
-The movie scenario uses real Solid login, private Pod writes, independent RDF and shared-reader checks, and recovery in a clean browser context. It imports the existing upstream collection fixture into a disposable file-backed Community Solid Server.
+These tests run the built app with the storage widget, against disposable accounts on a local Community Solid Server. They cover connecting, syncing, a second browser, disconnecting, data from version 0.1, expired sessions, the Atomic bundles and the publication. No personal Pod or account is used, and requests to TMDB are answered by the tests.
 
-Set `ACCEPTANCE_URL=https://media-kraken.pondersource.com` to exercise the deployed application instead of starting the local distribution server. The live publication scenario checks the direct login route, root assets, manifest and service-worker scope. Both scenarios run after deployment.
+Build the app first, and put a compiled checkout of [data-modules](https://github.com/pondersource/data-modules) in `shared-data-modules`. `.github/actions/acceptance/action.yml` has the pinned revision and every step. Ports 8080 and 4000 must be free.
 
-Use Node 14.15 for the legacy application and CSS dependencies, and Node 22 for Playwright and the movies reader. Set `NODE14_BIN` to the Node 14 bin directory when running `npm --prefix acceptance test`; see the workflow for the pinned reader checkout and compilation. Start with an empty `acceptance/.pod` directory. No personal Pod or account is used.
+Set `ACCEPTANCE_URL=https://media-kraken.pondersource.com` to test the published app instead. The workflow does that after each deployment.
+
+`fixtures/` holds data that version 0.1 of the app wrote, taken from a browser and from a Pod.

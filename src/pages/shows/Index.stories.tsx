@@ -1,0 +1,50 @@
+import type { Meta, StoryObj } from '@storybook/vue3-vite';
+import { screen, userEvent } from 'storybook/test';
+
+import { fakeEpisodesSyncToast } from '@/lib/storybook/episodesSync';
+import PageStory from '@/lib/storybook/PageStory.vue';
+
+import ShowsIndex from './Index.vue';
+
+type Story = StoryObj<typeof meta>;
+
+const meta: Meta = {
+    title: 'Pages/ShowsIndex',
+    component: ShowsIndex,
+    tags: ['!autodocs'],
+    parameters: { layout: 'fullscreen' },
+};
+
+export const Grid: Story = {
+    render: () => <PageStory route={{ name: 'shows.index' }} />,
+};
+
+export const Table: Story = {
+    render: () => <PageStory route={{ name: 'shows.index', query: { view: 'table' } }} />,
+};
+
+export const Filtered: Story = {
+    render: () => <PageStory route={{ name: 'shows.index', query: { watchingStatus: 'watching' } }} />,
+};
+
+export const NoResults: Story = {
+    render: () => <PageStory route={{ name: 'shows.index', query: { q: 'not found' } }} />,
+};
+
+export const EmptyCollection: Story = {
+    render: () => <PageStory route={{ name: 'shows.index' }} empty />,
+};
+
+export const ActionsMenu: Story = {
+    ...Grid,
+    async play() {
+        await userEvent.click(await screen.findByRole('button', { name: 'Open actions menu' }, { timeout: 10000 }));
+    },
+};
+
+export const ActionsMenuSynchronizing: Story = {
+    ...ActionsMenu,
+    beforeEach: () => fakeEpisodesSyncToast(),
+};
+
+export default meta;

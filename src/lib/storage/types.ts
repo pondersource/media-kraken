@@ -1,0 +1,27 @@
+import type { Fetch } from '@noeldemartin/solid-utils';
+
+export interface PonderStorageUser {
+    webId: string;
+    name: string;
+}
+
+/**
+ * The connection that `storage/app-connection.js` creates before the app starts. The scripts it uses are built
+ * in the data-modules and remotestorage.js repositories, see `SOURCES.txt` in the same folder.
+ */
+export interface PonderStorage {
+    rs: { connected: boolean; backend?: string };
+    ready: Promise<void>;
+    fetch: Fetch;
+    open(): void;
+    disconnect(): void;
+    restore(): Promise<PonderStorageUser | null>;
+    onUser(listener: (user: PonderStorageUser | null) => unknown): () => void;
+}
+
+declare global {
+    interface Window {
+        /** Missing in unit tests, Storybook and the upstream end-to-end tests. */
+        ponderStorage?: PonderStorage;
+    }
+}

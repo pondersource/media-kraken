@@ -4,6 +4,28 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [v0.2.0-beta.3](https://github.com/NoelDeMartin/media-kraken/releases/tag/v0.2.0-beta.3) - 2026-12-27
+
+Still in beta! Will publish the changelog for the stable `v0.2.0`.
+
+## [v0.2.0-beta.2](https://github.com/NoelDeMartin/media-kraken/releases/tag/v0.2.0-beta.2) - 2026-12-19
+
+Still in beta! Will publish the changelog for the stable `v0.2.0`.
+
+## [v0.2.0-beta.1](https://github.com/NoelDeMartin/media-kraken/releases/tag/v0.2.0-beta.1) - 2026-12-13
+
+Still in beta! Will publish the changelog for the stable `v0.2.0`.
+
+## [v0.2.0-beta.0](https://github.com/NoelDeMartin/media-kraken/releases/tag/v0.2.0-beta.0) - 2026-12-08
+
+Beta release for the upcoming `v0.2.0` release. Full changelog notes will be included in the stable release.
+
+## [v0.1.31](https://github.com/NoelDeMartin/media-kraken/releases/tag/v0.1.31) - 2026-11-21
+
+### Fixed
+
+- Reading [ESS](https://docs.inrupt.com/ess) containers (See [solid-focus#31](https://github.com/NoelDeMartin/solid-focus/issues/31)).
+
 ## [v0.1.30](https://github.com/NoelDeMartin/media-kraken/releases/tag/v0.1.30) - 2026-11-02
 
 ### Changed
