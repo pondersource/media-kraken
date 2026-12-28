@@ -42,7 +42,7 @@ function run(source) {
 }
 
 test('Media Kraken persists watch status in Atomic’s sandbox', async ({ page }) => {
-    const source = readFileSync('../atomic/media-kraken-0.1.0.js', 'utf8');
+    const source = readFileSync('../atomic/media-kraken-0.1.2.js', 'utf8');
     const payload = JSON.stringify(source).replace(/</g, '\\u003c');
     const document = `<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'nonce-demo' blob:; style-src 'unsafe-inline'; font-src data:; img-src data:; connect-src 'none'">
 <div id="root"></div><script type="module" nonce="demo">(${run})(${payload})</script>`;
@@ -79,5 +79,25 @@ test('Media Kraken persists watch status in Atomic’s sandbox', async ({ page }
     await expect(frame.getByRole('button', {name: 'Move to Watch later'})).toBeVisible();
     await frame.getByRole('button', {name: 'Move to Watch later'}).click();
     await expect(frame.getByRole('button', {name: 'Mark watched'})).toBeVisible();
+
+    // Rows typed in the table show, and a damaged one does not hide the rest.
+    const core = 'https://atomicdata.dev/properties/';
+    const table = 'https://example.test/movies';
+    const row = values => ({...values, [core + 'parent']: table, [core + 'isA']: [table + '/movie']});
+    await open([
+        ...rows,
+        ['typed', row({[core + 'name']: 'Typed in the table'})],
+        ['damaged', row({[core + 'name']: 'Damaged', [core + 'description']: 'media-kraken-movie/v1:{oops'})],
+        ['empty', row({})],
+    ]);
+    await expect(frame.getByRole('heading', {level: 3})).toHaveText(['Damaged', 'Typed in the table', 'Metropolis (1927)']);
+    const damaged = frame.getByRole('listitem').filter({hasText: 'The saved data of this movie cannot be read.'});
+    await expect(damaged.getByRole('button')).toHaveText(['Remove']);
+    page.once('dialog', dialog => dialog.accept());
+    await damaged.getByRole('button').click();
+    await expect(damaged).toHaveCount(0);
+    const typed = frame.getByRole('listitem').filter({hasText: 'Typed in the table'});
+    await typed.getByRole('button', {name: 'Mark watched'}).click();
+    await expect(typed.getByText('Watched')).toBeVisible();
     expect(errors).toEqual([]);
 });
