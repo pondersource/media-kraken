@@ -1,14 +1,14 @@
 {
   "status": "experimental fork preview; source and artifact provenance",
   "artifacts": {
-    "rs.js": "3675836f087a8be370acfc69a26760993c505aad58ddc678c964bed57e8ab69e",
-    "remotestorage-all.js.map": "41d87ae9dd251693970210ee1516cc4c116017a7509847a2f5cedf6c0279d691",
+    "rs.js": "433fd697a8339d3407259fc0261d57a280f52af2eaf79f38338a8a0b1d961479",
+    "remotestorage-all.js.map": "17fa197b6d223d1dd105a1f5224eb65112d87dc5ef749b07826a039c1d030c30",
     "widget.js": "40f02559d3be61d1efca9672e28bac906cf7045396e7058b163ac30cd9ad8717",
     "widget.js.map": "97faa031e39030396e32b9e3ec0cae68a58a3dbddbdc01dc0c701c05878ccac0",
     "modules.js": "5e85dc095d2c81adb1bb11ee168f04a7fddcc234d7b5fa3ce7c4134b64c22b63"
   },
   "sourceBases": {
-    "remotestorage.js": "f211bb8600fd03e40f609d4ac15e172aefe4db2b",
+    "remotestorage.js": "e1544b19610031fef3cda26774d9b55e0be090d8",
     "remotestorage-widget": "bce15da652105ddfcface5463b31468559b7c356",
     "data-modules": "76405c535234bb62e77debe85ea7ec2a83b6ab1f"
   },
