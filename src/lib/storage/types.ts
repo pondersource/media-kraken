@@ -11,6 +11,13 @@ export interface PonderStorageUser {
  */
 export interface PonderStorage {
     rs: { connected: boolean; backend?: string };
+    api: {
+        /** Everything the connection can write is under this URL. */
+        root: string;
+        webId: string;
+        /** Whether these are the original documents of a Solid Pod, instead of the module's own copy. */
+        nativeSolidDocuments?: boolean;
+    };
     ready: Promise<void>;
     fetch: Fetch;
     open(): void;

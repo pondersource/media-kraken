@@ -5,7 +5,8 @@ allowBuilds:
 catalog:
     '@noeldemartin/solid-utils': next
     '@noeldemartin/utils': next
-    'soukai-bis': next
+    # Fixed, because patches/soukai-bis.patch was made for this version.
+    'soukai-bis': 0.0.0-next.257182ef55bf6f89777cb11140d30876998f62b7
     vite: npm:@voidzero-dev/vite-plus-core@8.4.4001
     vite-plus: 1.11.1
     vitest: 5.1.2
@@ -22,3 +23,5 @@ minimumReleaseAgeExclude:
     - soukai-bis
     - vite-plugin-multi-root-workspace
     - reka-ui@2.12.0
+patchedDependencies:
+    soukai-bis: patches/soukai-bis.patch

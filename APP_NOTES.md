@@ -17,12 +17,15 @@ What is specific to this app. The rules that all our forks share are in
   built in other repositories (see `SOURCES.txt`). `vite.config.ts` loads them
   before the app. `app-connection.js` and `app-route.js` are written here.
 - `src/lib/storage/`: connects the app to the widget. The data module presents
-  every storage as a Solid Pod, and `StorageAuthenticator` hands that Pod to
-  Aerogel, the framework of the app. `browser-storage.ts` moves movies that
-  version 0.1 kept in the browser.
+  every storage as a Solid Pod. On an actual Pod it gives access to the original
+  documents, unless version 0.1 made a copy there. `StorageAuthenticator` hands
+  that Pod to Aerogel, the framework of the app. `browser-storage.ts` moves
+  movies that version 0.1 kept in the browser.
 - `src/components/Account.vue` replaces Aerogel's component of the same name.
 - `src/assets/public/service-worker.js` removes the service worker of version
   0.1.
+- `patches/soukai-bis.patch` lets the app notice changes that other apps make
+  (see `docs/ponder-source.md`). `pnpm-workspace.yaml` fixes the version it is for.
 - `acceptance/`, `atomic/`, `docs/ponder-source.md` and the published site.
 
 ## Merging from upstream
@@ -30,7 +33,8 @@ What is specific to this app. The rules that all our forks share are in
 Merge with a merge commit, not a squash. In `package.json`, keep the
 `repository` field, and in `vite.config.ts` the base URL and the storage widget.
 After an update of Aerogel, check `session.ts` and `browser-storage.ts`: each
-uses one internal of Aerogel or Soukai, explained in the code.
+uses one internal of Aerogel or Soukai, explained in the code. An update of
+soukai-bis also needs the patch to be made again, or removed if upstream solved it.
 
 ## Checks
 

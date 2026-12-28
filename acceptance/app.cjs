@@ -34,4 +34,13 @@ async function openWidget(page) {
     await page.getByRole('menuitem', { name: 'Connect account' }).click();
 }
 
-module.exports = { acknowledgeBeta, connectPod, open, openWidget };
+/** Calls the Pod with the account's own session, outside the app, as another app would. */
+function podRequest(page, url, options) {
+    return page.evaluate(async ([url, options]) => {
+        const response = await window.ponderStorage.rs.solid.getSession().fetch(url, { cache: 'no-store', ...options });
+
+        return { status: response.status, body: await response.text() };
+    }, [url, options]);
+}
+
+module.exports = { acknowledgeBeta, connectPod, open, openWidget, podRequest };

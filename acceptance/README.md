@@ -1,6 +1,6 @@
 # Acceptance tests
 
-These tests run the built app with the storage widget, against disposable accounts on a local Community Solid Server. They cover connecting, syncing, a second browser, disconnecting, data from version 0.1, expired sessions, the Atomic bundles and the publication. No personal Pod or account is used, and requests to TMDB are answered by the tests.
+These tests run the built app with the storage widget, against disposable accounts on a local Community Solid Server. They cover editing the documents of a Pod in place, a copy that an earlier version made, connecting, syncing, a second browser, disconnecting, data from version 0.1, expired sessions, the Atomic bundles and the publication. No personal Pod or account is used, and requests to TMDB are answered by the tests.
 
 Build the app first, and put a compiled checkout of [data-modules](https://github.com/pondersource/data-modules) in `shared-data-modules`. `.github/actions/acceptance/action.yml` has the pinned revision and every step. Ports 8080 and 4000 must be free.
 

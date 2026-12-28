@@ -16,12 +16,13 @@ The added LWS, OneDrive, AtomicServer and Nextgraph controls belong to the
 Ponder Source fork; they are not supplied by upstream proposal #136.
 
 modules.js fork source: https://github.com/pondersource/data-modules
-commit: 76405c535234bb62e77debe85ea7ec2a83b6ab1f
+commit: 6ecbc1babcfda86236b486312dd23ab615602406
 upstream project: https://github.com/solid-contrib/data-modules
 build in remotestorage/: npm ci && npm run build
 
-The Recipes, Movies and Flashcards modules own scope storage and read-only
-imports of existing Solid data. Internal RDF identifiers are not public links.
+On a Solid Pod, Media Kraken edits the original documents. A Pod that already has
+a copy made by an earlier version keeps using that copy.
+On other storage, the module keeps the records in its own scope. Internal RDF identifiers are not public links.
 Public sharing copies only selected documents; private originals stay private.
 
 Google/Dropbox callback: this app's HTTPS origin without a trailing slash.
@@ -38,7 +39,7 @@ modules.js.LICENSE.txt. Original source and third-party notices are retained.
 SHA-256:
 88de6672376fc2d5a38cdd2ba0320c095e0d7987e35ad5d7e6fbb996a68b3065  rs.js
 75eff3c1342f85ca178d3ff34bcd55c1b10d93826f32ed6f1c2d81fc34726c45  widget.js
-5e85dc095d2c81adb1bb11ee168f04a7fddcc234d7b5fa3ce7c4134b64c22b63  modules.js
+c4dad641278685fd71f5aab3b3d2aabed6cf2acf233025fdef185c8597365960  modules.js
 
 Preview 7 retains NextGraph recovery records in a local IndexedDB journal.
 The native SDK owns encrypted replication; local recovery is not broker receipt.

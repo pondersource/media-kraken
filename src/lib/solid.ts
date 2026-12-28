@@ -2,6 +2,7 @@ import solid from '@aerogel/plugin-solid';
 import { arrayUnique } from '@noeldemartin/utils';
 
 import { storageAuthenticator } from './storage';
+import { limitToConnectedPod } from './storage/profile';
 
 // oxlint-disable-next-line typescript/explicit-module-boundary-types
 export default function () {
@@ -11,6 +12,8 @@ export default function () {
             defaultAuthenticator: 'storage' as const,
         }),
         onUserProfileLoaded(profile, store) {
+            window.ponderStorage && limitToConnectedPod(profile, window.ponderStorage);
+
             profile.knows = arrayUnique(
                 store
                     .statements(profile.webId, 'foaf:knows')
