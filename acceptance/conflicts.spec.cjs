@@ -69,8 +69,11 @@ test('a lost edit is replaced on the screen and can be put back', async ({ page,
     await expect(page.getByRole('heading', { name: 'Jaws *restored*' })).toBeVisible();
     expect(triples(storage, jaws)).not.toContain('WatchAction');
 
-    // The movie page that is open follows as well.
+    // The movie page that is open follows as well. On a phone, the storage widget must not cover the notice.
+    const size = page.viewportSize();
+    await page.setViewportSize({ width: 390, height: 844 });
     await useMine(page).click();
+    await page.setViewportSize(size);
     await expect(page.getByRole('heading', { name: 'Jaws (1975)' })).toBeVisible();
     await expect(useMine(page)).toHaveCount(0);
     await expect.poll(() => triples(storage, jaws)).toContain('WatchAction');

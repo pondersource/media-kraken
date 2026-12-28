@@ -7,10 +7,15 @@ export interface StoredResource {
     triples?: string[];
 }
 
+export interface StoredDocument {
+    url: string;
+    resource: StoredResource;
+}
+
 export interface StorageChange {
     origin: 'window' | 'local' | 'remote' | 'conflict';
-    oldValue?: { url: string; resource: StoredResource };
-    newValue?: { url: string; resource: StoredResource };
+    oldValue?: StoredDocument;
+    newValue?: StoredDocument;
 }
 
 declare global {

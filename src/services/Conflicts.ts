@@ -1,6 +1,6 @@
 import { turtleToQuads } from '@noeldemartin/solid-utils';
 
-import { StorageChange, StoredResource } from '@/types/remote-storage';
+import { StorageChange, StoredDocument, StoredResource } from '@/types/remote-storage';
 
 import Service from '@/services/Service';
 import Services from '@/services';
@@ -10,9 +10,13 @@ import SolidAuth from '@/authentication/SolidAuth';
 import Errors from '@/utils/Errors';
 import EventBus from '@/utils/EventBus';
 import Markdown from '@/utils/Markdown';
+import Time from '@/utils/Time';
 
 const RDF_TYPE = 'http://www.w3.org/1999/02/22-rdf-syntax-ns#type';
 const SCHEMA = 'https://schema.org/';
+
+const CACHE_DELAY = 50;
+const CACHE_ATTEMPTS = 60;
 
 interface MovieVersion {
     resource?: StoredResource;
@@ -24,6 +28,10 @@ interface Conflict {
     url: string;
     mine: MovieVersion;
     theirs: MovieVersion;
+}
+
+function getEtag(document?: StoredDocument): string | null {
+    return document?.resource?.etag ?? null;
 }
 
 /**
@@ -68,6 +76,9 @@ export default class Conflicts extends Service {
 
         const previousTitle = Services.$media.movies.find(movie => movie.getDocumentUrl() === url)?.title;
 
+        if (getEtag(oldValue) !== getEtag(newValue))
+            await this.waitUntilReplaced(url, oldValue);
+
         await Services.$media.refreshDocument(url);
 
         const theirs = await this.parseVersion(newValue && newValue.resource);
@@ -87,6 +98,23 @@ export default class Conflicts extends Service {
             this.conflicts.set(url, { url, mine, theirs });
 
         this.updateNotice();
+    }
+
+    /** rs.js announces changes from other devices shortly before its cache holds them. */
+    private async waitUntilReplaced(url: string, oldValue?: StoredDocument): Promise<void> {
+        for (let attempt = 0; attempt < CACHE_ATTEMPTS; attempt++) {
+            try {
+                const response = await SolidAuth.fetch(url);
+                const etag = response.status === 404 ? null : response.headers.get('ETag');
+
+                if (etag !== getEtag(oldValue))
+                    return;
+            } catch (error) {
+                // Try again, the document is being replaced.
+            }
+
+            await Time.wait(CACHE_DELAY);
+        }
     }
 
     private async parseVersion(resource?: StoredResource): Promise<MovieVersion> {
