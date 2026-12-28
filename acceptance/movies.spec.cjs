@@ -131,6 +131,7 @@ test('movies that version 0.1 kept in the browser move to a private Pod and to a
         await freshPage.getByRole('button', { name: 'Mark Jaws as watched' }).click();
         await expect.poll(async () => parseMovies(expandedJsonLd(await storedQuads(freshPage))).watchActions.length, { timeout: 30_000 }).toBe(2);
         await freshPage.goto('/movies');
+        await expect(movie(freshPage, 'Jaws (Watched)')).toBeVisible();
         await freshPage.reload();
         await expect(movie(freshPage, 'Jaws (Watched)')).toBeVisible();
         await expect(freshPage).toHaveURL(url => url.pathname === '/movies');
