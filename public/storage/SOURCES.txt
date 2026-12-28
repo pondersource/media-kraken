@@ -1,7 +1,7 @@
 Ponder Source storage runtime sources
 
 rs.js fork source: https://github.com/pondersource/remotestorage.js
-commit: 4c1bd158596751ce2335316b345a992761a80cbe
+commit: c21b2c615e6dc6ba5131071b8ae95b734a97253d
 upstream project: https://github.com/remotestorage/remotestorage.js
 build from this source revision: npm ci && npm run build:all
 
@@ -35,7 +35,7 @@ remotestorage-all.js.LICENSE.txt), widget.js.LICENSE.txt and
 modules.js.LICENSE.txt. Original source and third-party notices are retained.
 
 SHA-256:
-2a0fb730cc1a5a042f5d3cff388ffa3f22e8ba36349c2ff04229a1afe256ed15  rs.js
+615ae6b2c06db8e9146d831959bc74a790d686aadad391efae3882d7891efc83  rs.js
 75eff3c1342f85ca178d3ff34bcd55c1b10d93826f32ed6f1c2d81fc34726c45  widget.js
 5e85dc095d2c81adb1bb11ee168f04a7fddcc234d7b5fa3ce7c4134b64c22b63  modules.js
 
