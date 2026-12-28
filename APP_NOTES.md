@@ -40,6 +40,8 @@ The app needs the Node.js version in `.node-version` and pnpm.
 - `vp run e2e:test:chromium`: upstream's browser tests. They run without the
   storage widget and use the app's own Solid login.
 - `npm --prefix acceptance test`: connecting with the widget, syncing, data from
-  version 0.1 and the Atomic version. Needs a build in `dist`, and
+  version 0.1 and the Atomic version. `collection.spec.cjs` replaces rs.js with
+  [acceptance/rs-stub](acceptance/rs-stub/README.md), and the others use the real
+  one with a local Solid server. Needs a build in `dist`, and
   [data-modules](https://github.com/pondersource/data-modules) in
   `shared-data-modules` (see `.github/actions/acceptance/action.yml`).
