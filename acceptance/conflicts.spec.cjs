@@ -29,6 +29,18 @@ function changeElsewhere(storage, pathname, change) {
 
 const rename = name => triples => triples.map(triple => triple.includes('schema.org/name>') ? triple.replace(/".*"/, JSON.stringify(name)) : triple);
 
+/** Waits until this device has stored its edit of a movie. The page already shows an edit before that. */
+async function storedHere(page, storage, pathname, isEdited) {
+    const { path } = document(storage, pathname);
+    await expect.poll(async () => {
+        const copy = await page.evaluate(key => JSON.parse(localStorage.getItem(key)), `rs-stub:file:${path}`);
+        return isEdited(copy && copy.text);
+    }).toBe(true);
+}
+
+const watched = text => !!text && text.includes('WatchAction');
+const deleted = text => text === null;
+
 async function reconnect(storage) {
     storage.offline = false;
     await storage.notify();
@@ -60,6 +72,7 @@ test.beforeEach(async ({ page, storage }) => {
 test('a lost edit is replaced on the screen and can be put back', async ({ page, storage }) => {
     storage.offline = true;
     await markWatched(page, 'Jaws');
+    await storedHere(page, storage, jaws, watched);
     changeElsewhere(storage, jaws, rename('Jaws *restored*'));
     await reconnect(storage);
 
@@ -88,6 +101,7 @@ test('a lost edit is replaced on the screen and can be put back', async ({ page,
 test('an edit after a conflict builds on the version from the other device', async ({ page, storage }) => {
     storage.offline = true;
     await markWatched(page, 'Jaws');
+    await storedHere(page, storage, jaws, watched);
     changeElsewhere(storage, jaws, rename('Jaws restored'));
     await reconnect(storage);
     await markWatched(page, 'Jaws restored');
@@ -102,6 +116,7 @@ test('an edit after a conflict builds on the version from the other device', asy
 test('a movie that was deleted elsewhere disappears and can be put back', async ({ page, storage }) => {
     storage.offline = true;
     await markWatched(page, 'Jaws');
+    await storedHere(page, storage, jaws, watched);
     storage.set(document(storage, jaws).path, null);
     await reconnect(storage);
     await expect(page.getByText('Jaws was deleted on another device, so it is no longer in your collection.')).toBeVisible();
@@ -119,6 +134,7 @@ test('a movie that was deleted here and changed elsewhere comes back and can be 
     await link(page, 'Jaws (Watch later)').click();
     await confirmDeletion(page);
     await expect(link(page, 'Jaws (Watch later)')).toHaveCount(0);
+    await storedHere(page, storage, jaws, deleted);
     changeElsewhere(storage, jaws, rename('Jaws restored'));
     await reconnect(storage);
     await expect(link(page, 'Jaws restored (Watch later)')).toBeVisible();
@@ -132,8 +148,10 @@ test('a movie that was deleted here and changed elsewhere comes back and can be 
 test('several lost edits share one notice, which can be dismissed', async ({ page, storage }) => {
     storage.offline = true;
     await markWatched(page, 'Jaws');
+    await storedHere(page, storage, jaws, watched);
     await link(page, 'Symbol (Watched)').click();
     await confirmDeletion(page);
+    await storedHere(page, storage, symbol, deleted);
     changeElsewhere(storage, jaws, rename('Jaws restored'));
     changeElsewhere(storage, symbol, rename('Symbol restored'));
     await reconnect(storage);
@@ -152,6 +170,7 @@ test('other changes from another device show without a notice', async ({ page, s
     // Both devices marked it as watched, so no edit was lost.
     storage.offline = true;
     await markWatched(page, 'Jaws');
+    await storedHere(page, storage, jaws, watched);
     changeElsewhere(storage, jaws, triples => rename('Jaws restored')([
         ...triples,
         `<${document(storage, jaws).url}#elsewhere> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://schema.org/WatchAction> .`,
