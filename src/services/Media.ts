@@ -244,6 +244,16 @@ export default class Media extends Service<State, ComputedState> {
         container.movies!.splice(index, 0, ...movies);
     }
 
+    /** An edit is made to a movie that may have been replaced by the time it is saved, see refreshDocument. */
+    public async refreshReplacedMovie(movie: Movie): Promise<void> {
+        const url = movie.getDocumentUrl();
+
+        if (!url || !this.isMovieDocument(url) || this.movies.includes(movie))
+            return;
+
+        await this.refreshDocument(url);
+    }
+
     public cancelImport(): void {
         if (!this.importOperation)
             return;

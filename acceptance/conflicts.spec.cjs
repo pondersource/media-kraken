@@ -180,3 +180,60 @@ test('other changes from another device show without a notice', async ({ page, s
     await expect(link(page, 'Jaws restored (Watched)')).toBeVisible();
     await expect(dismiss(page)).toHaveCount(0);
 });
+
+test('a version that arrives while this device saves is kept, together with the edit', async ({ page, storage }) => {
+    const { path } = document(storage, jaws);
+    await page.evaluate(path => {
+        const storage = globalThis.__rsStub;
+        const put = storage.put;
+        storage.put = async function(target, ...rest) {
+            if (target === path && !globalThis.saveStarted) {
+                globalThis.saveStarted = true;
+                await new Promise(resolve => globalThis.continueSave = resolve);
+            }
+
+            return put.call(this, target, ...rest);
+        };
+    }, path);
+
+    await markWatched(page, 'Jaws');
+    await page.waitForFunction(() => globalThis.continueSave);
+    changeElsewhere(storage, jaws, rename('Jaws restored'));
+    await storage.notify();
+    await storedHere(page, storage, jaws, text => text.includes('Jaws restored'));
+    await page.evaluate(() => globalThis.continueSave());
+
+    await expect(link(page, 'Jaws restored (Watched)')).toBeVisible();
+    await expect.poll(() => triples(storage, jaws)).toContain('WatchAction');
+    expect(triples(storage, jaws)).toContain('"Jaws restored"');
+    await expect(dismiss(page)).toHaveCount(0);
+
+    await page.reload();
+    await expect(link(page, 'Jaws restored (Watched)')).toBeVisible();
+});
+
+test('an edit shows when another version arrives just before it is saved', async ({ page, storage }) => {
+    await page.evaluate(() => {
+        const api = globalThis.ponderStorage.api;
+        const fetch = api.fetch;
+        api.fetch = async function(input, init) {
+            if (init && init.method === 'PATCH' && !globalThis.saveStarted) {
+                globalThis.saveStarted = true;
+                await new Promise(resolve => globalThis.continueSave = resolve);
+            }
+
+            return fetch.call(this, input, init);
+        };
+    });
+
+    await markWatched(page, 'Jaws');
+    await page.waitForFunction(() => globalThis.continueSave);
+    changeElsewhere(storage, jaws, rename('Jaws restored'));
+    await storage.notify();
+    await expect(link(page, 'Jaws restored (Watch later)')).toBeVisible();
+    await page.evaluate(() => globalThis.continueSave());await page.waitForTimeout(1500);console.log('C',JSON.stringify(await page.evaluate(()=>globalThis.LG)), triples(storage,jaws).includes('WatchAction'));
+
+    await expect(link(page, 'Jaws restored (Watched)')).toBeVisible();
+    await expect.poll(() => triples(storage, jaws)).toContain('WatchAction');
+    expect(triples(storage, jaws)).toContain('"Jaws restored"');
+});
