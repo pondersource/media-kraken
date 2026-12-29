@@ -2,6 +2,7 @@ import { SolidModel } from 'soukai-solid';
 import { Component } from 'vue';
 
 import Service, { ComputedStateDefinitions } from '@/services/Service';
+import Services from '@/services';
 
 import Arr from '@/utils/Arr';
 import AsyncOperation from '@/utils/AsyncOperation';
@@ -10,6 +11,8 @@ import EventBus from '@/utils/EventBus';
 import Obj from '@/utils/Obj';
 import Storage from '@/utils/Storage';
 import UUID from '@/utils/UUID';
+
+import Movie from '@/models/soukai/Movie';
 
 import AlertModal from '@/components/modals/AlertModal.vue';
 import ConfirmModal from '@/components/modals/ConfirmModal.vue';
@@ -420,6 +423,9 @@ export default class UI extends Service<State, ComputedState> {
 
             await update(model);
             await model.save();
+
+            if (model instanceof Movie)
+                await Services.$media.refreshReplacedMovie(model);
 
             operation.complete();
         } catch (error) {
