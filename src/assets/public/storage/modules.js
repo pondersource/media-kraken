@@ -8,7 +8,7 @@ var PonderSourceModules = (() => {
   var __typeError = (msg) => {
     throw TypeError(msg);
   };
-  var __defNormalProp = (obj, key, value) => key in obj ? __defProp(obj, key, { enumerable: true, configurable: true, writable: true, value }) : obj[key] = value;
+  var __defNormalProp = (obj, key2, value) => key2 in obj ? __defProp(obj, key2, { enumerable: true, configurable: true, writable: true, value }) : obj[key2] = value;
   var __commonJS = (cb, mod) => function __require() {
     return mod || (0, cb[__getOwnPropNames(cb)[0]])((mod = { exports: {} }).exports, mod), mod.exports;
   };
@@ -18,9 +18,9 @@ var PonderSourceModules = (() => {
   };
   var __copyProps = (to, from, except, desc) => {
     if (from && typeof from === "object" || typeof from === "function") {
-      for (let key of __getOwnPropNames(from))
-        if (!__hasOwnProp.call(to, key) && key !== except)
-          __defProp(to, key, { get: () => from[key], enumerable: !(desc = __getOwnPropDesc(from, key)) || desc.enumerable });
+      for (let key2 of __getOwnPropNames(from))
+        if (!__hasOwnProp.call(to, key2) && key2 !== except)
+          __defProp(to, key2, { get: () => from[key2], enumerable: !(desc = __getOwnPropDesc(from, key2)) || desc.enumerable });
     }
     return to;
   };
@@ -33,7 +33,7 @@ var PonderSourceModules = (() => {
     mod
   ));
   var __toCommonJS = (mod) => __copyProps(__defProp({}, "__esModule", { value: true }), mod);
-  var __publicField = (obj, key, value) => __defNormalProp(obj, typeof key !== "symbol" ? key + "" : key, value);
+  var __publicField = (obj, key2, value) => __defNormalProp(obj, typeof key2 !== "symbol" ? key2 + "" : key2, value);
   var __accessCheck = (obj, member, msg) => member.has(obj) || __typeError("Cannot " + msg);
   var __privateGet = (obj, member, getter) => (__accessCheck(obj, member, "read from private field"), getter ? getter.call(obj) : member.get(obj));
   var __privateAdd = (obj, member, value) => member.has(obj) ? __typeError("Cannot add the same private member more than once") : member instanceof WeakSet ? member.add(obj) : member.set(obj, value);
@@ -2024,19 +2024,19 @@ var PonderSourceModules = (() => {
         }
         return `${val.slice(0, i)}${res}`;
       }
-      function getMessage(key, msg, args) {
+      function getMessage(key2, msg, args) {
         if (typeof msg === "function") {
           assert(
             msg.length <= args.length,
             // Default options do not count.
-            `Code: ${key}; The provided arguments length (${args.length}) does not match the required ones (${msg.length}).`
+            `Code: ${key2}; The provided arguments length (${args.length}) does not match the required ones (${msg.length}).`
           );
           return msg(...args);
         }
         const expectedLength = (msg.match(/%[dfijoOs]/g) || []).length;
         assert(
           expectedLength === args.length,
-          `Code: ${key}; The provided arguments length (${args.length}) does not match the required ones (${expectedLength}).`
+          `Code: ${key2}; The provided arguments length (${args.length}) does not match the required ones (${expectedLength}).`
         );
         if (args.length === 0) {
           return msg;
@@ -2564,11 +2564,11 @@ var PonderSourceModules = (() => {
         }
         if (arguments.length === 0) {
           var keys = Object.keys(events);
-          var key;
+          var key2;
           for (i = 0; i < keys.length; ++i) {
-            key = keys[i];
-            if (key === "removeListener") continue;
-            this.removeAllListeners(key);
+            key2 = keys[i];
+            if (key2 === "removeListener") continue;
+            this.removeAllListeners(key2);
           }
           this.removeAllListeners("removeListener");
           this._events = /* @__PURE__ */ Object.create(null);
@@ -2930,8 +2930,8 @@ var PonderSourceModules = (() => {
       function validateBoolean(value, name) {
         if (typeof value !== "boolean") throw new ERR_INVALID_ARG_TYPE(name, "boolean", value);
       }
-      function getOwnPropertyValueOrDefault(options, key, defaultValue) {
-        return options == null || !ObjectPrototypeHasOwnProperty(options, key) ? defaultValue : options[key];
+      function getOwnPropertyValueOrDefault(options, key2, defaultValue) {
+        return options == null || !ObjectPrototypeHasOwnProperty(options, key2) ? defaultValue : options[key2];
       }
       var validateObject = hideStackFrames((value, name, options = null) => {
         const allowArray = getOwnPropertyValueOrDefault(options, "allowArray", false);
@@ -3260,11 +3260,11 @@ var PonderSourceModules = (() => {
       var process = ((base, esmKey, keys, isValid) => {
         if (esmKey in base && base[esmKey] === true) {
           let candidate;
-          for (const key of keys) {
-            if (!(key in base)) {
+          for (const key2 of keys) {
+            if (!(key2 in base)) {
               continue;
             }
-            candidate = base[key];
+            candidate = base[key2];
             if (isValid(candidate)) {
               return candidate;
             }
@@ -4335,8 +4335,8 @@ var PonderSourceModules = (() => {
       var buffer = require_buffer();
       var Buffer3 = buffer.Buffer;
       function copyProps(src, dst) {
-        for (var key in src) {
-          dst[key] = src[key];
+        for (var key2 in src) {
+          dst[key2] = src[key2];
         }
       }
       if (Buffer3.from && Buffer3.alloc && Buffer3.allocUnsafe && Buffer3.allocUnsafeSlow) {
@@ -7987,14 +7987,14 @@ var PonderSourceModules = (() => {
       Stream.isReadable = utils.isReadable;
       Stream.isWritable = utils.isWritable;
       Stream.Readable = require_readable();
-      for (const key of ObjectKeys(streamReturningOperators)) {
+      for (const key2 of ObjectKeys(streamReturningOperators)) {
         let fn = function(...args) {
           if (new.target) {
             throw ERR_ILLEGAL_CONSTRUCTOR();
           }
           return Stream.Readable.from(ReflectApply(op, this, args));
         };
-        const op = streamReturningOperators[key];
+        const op = streamReturningOperators[key2];
         ObjectDefineProperty(fn, "name", {
           __proto__: null,
           value: op.name
@@ -8003,7 +8003,7 @@ var PonderSourceModules = (() => {
           __proto__: null,
           value: op.length
         });
-        ObjectDefineProperty(Stream.Readable.prototype, key, {
+        ObjectDefineProperty(Stream.Readable.prototype, key2, {
           __proto__: null,
           value: fn,
           enumerable: false,
@@ -8011,14 +8011,14 @@ var PonderSourceModules = (() => {
           writable: true
         });
       }
-      for (const key of ObjectKeys(promiseReturningOperators)) {
+      for (const key2 of ObjectKeys(promiseReturningOperators)) {
         let fn = function(...args) {
           if (new.target) {
             throw ERR_ILLEGAL_CONSTRUCTOR();
           }
           return ReflectApply(op, this, args);
         };
-        const op = promiseReturningOperators[key];
+        const op = promiseReturningOperators[key2];
         ObjectDefineProperty(fn, "name", {
           __proto__: null,
           value: op.name
@@ -8027,7 +8027,7 @@ var PonderSourceModules = (() => {
           __proto__: null,
           value: op.length
         });
-        ObjectDefineProperty(Stream.Readable.prototype, key, {
+        ObjectDefineProperty(Stream.Readable.prototype, key2, {
           __proto__: null,
           value: fn,
           enumerable: false,
@@ -8124,8 +8124,10 @@ var PonderSourceModules = (() => {
     Recipes: () => Recipes,
     connectApp: () => connectApp,
     dataModule: () => dataModule,
+    nativeSession: () => nativeSession,
     parseMovies: () => parseMovies,
-    parseRecipes: () => parseRecipes
+    parseRecipes: () => parseRecipes,
+    withNative: () => withNative
   });
 
   // node_modules/n3/src/index.js
@@ -8261,9 +8263,9 @@ var PonderSourceModules = (() => {
       this._isImpliedBy = options.isImpliedBy;
       if (this._lineMode = !!options.lineMode) {
         this._n3Mode = false;
-        for (const key in this) {
-          if (!(key in lineModeRegExps) && this[key] instanceof RegExp)
-            this[key] = invalidRegExp;
+        for (const key2 in this) {
+          if (!(key2 in lineModeRegExps) && this[key2] instanceof RegExp)
+            this[key2] = invalidRegExp;
         }
       } else {
         this._n3Mode = options.n3 !== false;
@@ -8848,8 +8850,8 @@ var PonderSourceModules = (() => {
       return !!other && this._subject.equals(other.subject) && this._predicate.equals(other.predicate) && this._object.equals(other.object) && this._graph.equals(other.graph);
     }
   };
-  function namedNode(iri) {
-    return new NamedNode(iri);
+  function namedNode(iri2) {
+    return new NamedNode(iri2);
   }
   function blankNode(name) {
     return new BlankNode(name || `n3-${_blankNodeCounter++}`);
@@ -8926,7 +8928,7 @@ var PonderSourceModules = (() => {
       this._isImpliedBy = options.isImpliedBy;
       this._supportsRDFStar = format === "" || /star|\*$/.test(format);
       if (isLineMode)
-        this._resolveRelativeIRI = (iri) => {
+        this._resolveRelativeIRI = (iri2) => {
           return null;
         };
       this._blankNodePrefix = typeof options.blankNodePrefix !== "string" ? "" : options.blankNodePrefix.replace(/^(?!_:)/, "_:");
@@ -9032,10 +9034,10 @@ var PonderSourceModules = (() => {
         // Read a relative or absolute IRI
         case "IRI":
         case "typeIRI":
-          const iri = this._resolveIRI(token.value);
-          if (iri === null)
+          const iri2 = this._resolveIRI(token.value);
+          if (iri2 === null)
             return this._error("Invalid IRI", token);
-          value = this._factory.namedNode(iri);
+          value = this._factory.namedNode(iri2);
           break;
         // Read a prefixed name
         case "type":
@@ -9501,10 +9503,10 @@ var PonderSourceModules = (() => {
     }
     // ### `_readBaseIRI` reads the IRI of a base declaration
     _readBaseIRI(token) {
-      const iri = token.type === "IRI" && this._resolveIRI(token.value);
-      if (!iri)
+      const iri2 = token.type === "IRI" && this._resolveIRI(token.value);
+      if (!iri2)
         return this._error("Expected valid IRI to follow base declaration", token);
-      this._setBase(iri);
+      this._setBase(iri2);
       return this._readDeclarationPunctuation;
     }
     // ### `_readNamedGraphLabel` reads the label of a named graph
@@ -9693,42 +9695,42 @@ var PonderSourceModules = (() => {
       this._callback = noop;
     }
     // ### `_resolveIRI` resolves an IRI against the base path
-    _resolveIRI(iri) {
-      return /^[a-z][a-z0-9+.-]*:/i.test(iri) ? iri : this._resolveRelativeIRI(iri);
+    _resolveIRI(iri2) {
+      return /^[a-z][a-z0-9+.-]*:/i.test(iri2) ? iri2 : this._resolveRelativeIRI(iri2);
     }
     // ### `_resolveRelativeIRI` resolves an IRI against the base path,
     // assuming that a base path has been set and that the IRI is indeed relative
-    _resolveRelativeIRI(iri) {
-      if (!iri.length)
+    _resolveRelativeIRI(iri2) {
+      if (!iri2.length)
         return this._base;
-      switch (iri[0]) {
+      switch (iri2[0]) {
         // Resolve relative fragment IRIs against the base IRI
         case "#":
-          return this._base + iri;
+          return this._base + iri2;
         // Resolve relative query string IRIs by replacing the query string
         case "?":
-          return this._base.replace(/(?:\?.*)?$/, iri);
+          return this._base.replace(/(?:\?.*)?$/, iri2);
         // Resolve root-relative IRIs at the root of the base IRI
         case "/":
-          return (iri[1] === "/" ? this._baseScheme : this._baseRoot) + this._removeDotSegments(iri);
+          return (iri2[1] === "/" ? this._baseScheme : this._baseRoot) + this._removeDotSegments(iri2);
         // Resolve all other IRIs at the base IRI's path
         default:
-          return /^[^/:]*:/.test(iri) ? null : this._removeDotSegments(this._basePath + iri);
+          return /^[^/:]*:/.test(iri2) ? null : this._removeDotSegments(this._basePath + iri2);
       }
     }
     // ### `_removeDotSegments` resolves './' and '../' path segments in an IRI as per RFC3986
-    _removeDotSegments(iri) {
-      if (!/(^|\/)\.\.?($|[/#?])/.test(iri))
-        return iri;
-      const length = iri.length;
+    _removeDotSegments(iri2) {
+      if (!/(^|\/)\.\.?($|[/#?])/.test(iri2))
+        return iri2;
+      const length = iri2.length;
       let result = "", i = -1, pathStart = -1, segmentStart = 0, next = "/";
       while (i < length) {
         switch (next) {
           // The path starts with the first slash after the authority
           case ":":
             if (pathStart < 0) {
-              if (iri[++i] === "/" && iri[++i] === "/")
-                while ((pathStart = i + 1) < length && iri[pathStart] !== "/")
+              if (iri2[++i] === "/" && iri2[++i] === "/")
+                while ((pathStart = i + 1) < length && iri2[pathStart] !== "/")
                   i = pathStart;
             }
             break;
@@ -9739,36 +9741,36 @@ var PonderSourceModules = (() => {
             break;
           // Handle '/.' or '/..' path segments
           case "/":
-            if (iri[i + 1] === ".") {
-              next = iri[++i + 1];
+            if (iri2[i + 1] === ".") {
+              next = iri2[++i + 1];
               switch (next) {
                 // Remove a '/.' segment
                 case "/":
-                  result += iri.substring(segmentStart, i - 1);
+                  result += iri2.substring(segmentStart, i - 1);
                   segmentStart = i + 1;
                   break;
                 // Remove a trailing '/.' segment
                 case void 0:
                 case "?":
                 case "#":
-                  return result + iri.substring(segmentStart, i) + iri.substr(i + 1);
+                  return result + iri2.substring(segmentStart, i) + iri2.substr(i + 1);
                 // Remove a '/..' segment
                 case ".":
-                  next = iri[++i + 1];
+                  next = iri2[++i + 1];
                   if (next === void 0 || next === "/" || next === "?" || next === "#") {
-                    result += iri.substring(segmentStart, i - 2);
+                    result += iri2.substring(segmentStart, i - 2);
                     if ((segmentStart = result.lastIndexOf("/")) >= pathStart)
                       result = result.substr(0, segmentStart);
                     if (next !== "/")
-                      return `${result}/${iri.substr(i + 1)}`;
+                      return `${result}/${iri2.substr(i + 1)}`;
                     segmentStart = i + 1;
                   }
               }
             }
         }
-        next = iri[++i];
+        next = iri2[++i];
       }
-      return result + iri.substring(segmentStart);
+      return result + iri2.substring(segmentStart);
     }
     // ## Public methods
     // ### `parse` parses the N3 input and emits each parsed quad through the onQuad callback.
@@ -9878,19 +9880,19 @@ var PonderSourceModules = (() => {
   function inDefaultGraph(quad4) {
     return isDefaultGraph(quad4.graph);
   }
-  function prefix(iri, factory) {
-    return prefixes({ "": iri.value || iri }, factory)("");
+  function prefix(iri2, factory) {
+    return prefixes({ "": iri2.value || iri2 }, factory)("");
   }
   function prefixes(defaultPrefixes, factory) {
     const prefixes2 = /* @__PURE__ */ Object.create(null);
     for (const prefix2 in defaultPrefixes)
       processPrefix(prefix2, defaultPrefixes[prefix2]);
     factory = factory || N3DataFactory_default;
-    function processPrefix(prefix2, iri) {
-      if (typeof iri === "string") {
+    function processPrefix(prefix2, iri2) {
+      if (typeof iri2 === "string") {
         const cache = /* @__PURE__ */ Object.create(null);
         prefixes2[prefix2] = (local) => {
-          return cache[local] || (cache[local] = factory.namedNode(iri + local));
+          return cache[local] || (cache[local] = factory.namedNode(iri2 + local));
         };
       } else if (!(prefix2 in prefixes2)) {
         throw new Error(`Unknown prefix: ${prefix2}`);
@@ -9957,23 +9959,23 @@ var PonderSourceModules = (() => {
       );
       return this._baseMatcher = new RegExp([...regexHead, ...regexTail].join(""));
     }
-    toRelative(iri) {
-      const match = this._getBaseMatcher().exec(iri);
+    toRelative(iri2) {
+      const match = this._getBaseMatcher().exec(iri2);
       if (!match)
-        return iri;
+        return iri2;
       const length = match[0].length;
-      if (length === this._baseLength && length === iri.length)
+      if (length === this._baseLength && length === iri2.length)
         return "";
       const parentPath = this._pathReplacements[length];
       if (parentPath) {
-        const suffix = iri.substring(length);
+        const suffix = iri2.substring(length);
         if (parentPath !== QUERY && !SUFFIX_SUPPORTED.test(suffix))
-          return iri;
+          return iri2;
         if (parentPath === CURRENT && /^[^?#]/.test(suffix))
           return suffix;
         return parentPath + suffix;
       }
-      return iri.substring(length - 1);
+      return iri2.substring(length - 1);
     }
   };
 
@@ -10093,14 +10095,14 @@ var PonderSourceModules = (() => {
           entity = this.list(this._lists[entity.value]);
         return "id" in entity ? entity.id : `_:${entity.value}`;
       }
-      let iri = entity.value;
+      let iri2 = entity.value;
       if (this._baseIri) {
-        iri = this._baseIri.toRelative(iri);
+        iri2 = this._baseIri.toRelative(iri2);
       }
-      if (escape.test(iri))
-        iri = iri.replace(escapeAll, characterReplacer);
-      const prefixMatch = this._prefixRegex.exec(iri);
-      return !prefixMatch ? `<${iri}>` : !prefixMatch[1] ? iri : this._prefixIRIs[prefixMatch[1]] + prefixMatch[2];
+      if (escape.test(iri2))
+        iri2 = iri2.replace(escapeAll, characterReplacer);
+      const prefixMatch = this._prefixRegex.exec(iri2);
+      return !prefixMatch ? `<${iri2}>` : !prefixMatch[1] ? iri2 : this._prefixIRIs[prefixMatch[1]] + prefixMatch[2];
     }
     // ### `_encodeLiteral` represents a literal
     _encodeLiteral(literal2) {
@@ -10174,9 +10176,9 @@ var PonderSourceModules = (() => {
         this.addQuad(quads[i]);
     }
     // ### `addPrefix` adds the prefix to the output stream
-    addPrefix(prefix2, iri, done) {
+    addPrefix(prefix2, iri2, done) {
       const prefixes2 = {};
-      prefixes2[prefix2] = iri;
+      prefixes2[prefix2] = iri2;
       this.addPrefixes(prefixes2, done);
     }
     // ### `addPrefixes` adds the prefixes to the output stream
@@ -10185,16 +10187,16 @@ var PonderSourceModules = (() => {
         return done && done();
       let hasPrefixes = false;
       for (let prefix2 in prefixes2) {
-        let iri = prefixes2[prefix2];
-        if (typeof iri !== "string")
-          iri = iri.value;
+        let iri2 = prefixes2[prefix2];
+        if (typeof iri2 !== "string")
+          iri2 = iri2.value;
         hasPrefixes = true;
         if (this._subject !== null) {
           this._write(this._inDefaultGraph ? ".\n" : "\n}\n");
           this._subject = null, this._graph = "";
         }
-        this._prefixIRIs[iri] = prefix2 += ":";
-        this._write(`@prefix ${prefix2} <${iri}>.
+        this._prefixIRIs[iri2] = prefix2 += ":";
+        this._write(`@prefix ${prefix2} <${iri2}>.
 `);
       }
       if (hasPrefixes) {
@@ -10288,18 +10290,18 @@ var PonderSourceModules = (() => {
   function merge(target, source, depth = 4) {
     if (depth === 0)
       return Object.assign(target, source);
-    for (const key in source)
-      target[key] = merge(target[key] || /* @__PURE__ */ Object.create(null), source[key], depth - 1);
+    for (const key2 in source)
+      target[key2] = merge(target[key2] || /* @__PURE__ */ Object.create(null), source[key2], depth - 1);
     return target;
   }
   function intersect(s1, s2, depth = 4) {
     let target = false;
-    for (const key in s1) {
-      if (key in s2) {
-        const intersection = depth === 0 ? null : intersect(s1[key], s2[key], depth - 1);
+    for (const key2 in s1) {
+      if (key2 in s2) {
+        const intersection = depth === 0 ? null : intersect(s1[key2], s2[key2], depth - 1);
         if (intersection !== false) {
           target = target || /* @__PURE__ */ Object.create(null);
-          target[key] = intersection;
+          target[key2] = intersection;
         } else if (depth === 3) {
           return false;
         }
@@ -10309,15 +10311,15 @@ var PonderSourceModules = (() => {
   }
   function difference(s1, s2, depth = 4) {
     let target = false;
-    for (const key in s1) {
-      if (!(key in s2)) {
+    for (const key2 in s1) {
+      if (!(key2 in s2)) {
         target = target || /* @__PURE__ */ Object.create(null);
-        target[key] = depth === 0 ? null : merge({}, s1[key], depth - 1);
+        target[key2] = depth === 0 ? null : merge({}, s1[key2], depth - 1);
       } else if (depth !== 0) {
-        const diff = difference(s1[key], s2[key], depth - 1);
+        const diff = difference(s1[key2], s2[key2], depth - 1);
         if (diff !== false) {
           target = target || /* @__PURE__ */ Object.create(null);
-          target[key] = diff;
+          target[key2] = diff;
         } else if (depth === 3) {
           return false;
         }
@@ -10423,9 +10425,9 @@ var PonderSourceModules = (() => {
     _removeFromIndex(index0, key0, key1, key2) {
       const index1 = index0[key0], index2 = index1[key1];
       delete index2[key2];
-      for (const key in index2) return;
+      for (const key3 in index2) return;
       delete index1[key1];
-      for (const key in index1) return;
+      for (const key3 in index1) return;
       delete index0[key0];
     }
     // ### `_findInIndex` finds a set of quads in a three-layered index.
@@ -11154,11 +11156,11 @@ var PonderSourceModules = (() => {
     if (ind && !(ind in index))
       return false;
     let target = false;
-    for (const key in ind ? { [ind]: index[ind] } : index) {
-      const result = depth === 2 ? null : indexMatch(index[key], ids, depth + 1);
+    for (const key2 in ind ? { [ind]: index[ind] } : index) {
+      const result = depth === 2 ? null : indexMatch(index[key2], ids, depth + 1);
       if (result !== false) {
         target = target || /* @__PURE__ */ Object.create(null);
-        target[key] = result;
+        target[key2] = result;
       }
     }
     return target;
@@ -11556,8 +11558,8 @@ var PonderSourceModules = (() => {
       stream.on("error", (error) => {
         this.emit("error", error);
       });
-      stream.on("prefix", (prefix2, iri) => {
-        this._writer.addPrefix(prefix2, iri);
+      stream.on("prefix", (prefix2, iri2) => {
+        this._writer.addPrefix(prefix2, iri2);
       });
       return this;
     }
@@ -11628,7 +11630,7 @@ var PonderSourceModules = (() => {
     privateClient.declareType("published-resource", { type: "object", required: ["url", "paths"], properties: { url: { type: "string" }, paths: { type: "array", items: { type: "string" } } } });
     let sync = async () => {
     };
-    const key = (url) => "_rs/published/" + encodeURIComponent(url.split("#")[0]);
+    const key2 = (url) => "_rs/published/" + encodeURIComponent(url.split("#")[0]);
     const path = (url) => "exports/" + url.slice(root.length);
     const own = (url) => {
       if (!url.startsWith(root) || url.endsWith("/")) throw Error("Choose a document in this module to share");
@@ -11651,7 +11653,7 @@ var PonderSourceModules = (() => {
         sync = callback;
       },
       async getPublicURL(url) {
-        return (await privateClient.getObject(key(url)))?.url;
+        return (await privateClient.getObject(key2(url)))?.url;
       },
       async publish(url, related = []) {
         url = url.split("#")[0];
@@ -11674,18 +11676,18 @@ var PonderSourceModules = (() => {
         for (let i = 0; i < sources.length; i++) await write(sources[i], resources[i], links2);
         await sync();
         const result = links2.get(url);
-        await privateClient.storeObject("published-resource", key(url), { url: result, paths: sources.map(path) });
+        await privateClient.storeObject("published-resource", key2(url), { url: result, paths: sources.map(path) });
         return result;
       },
       async unpublish(url) {
-        const record = await privateClient.getObject(key(url));
+        const record = await privateClient.getObject(key2(url));
         if (!record) return;
         for (const item of record.paths) {
           const response = await publicClient.remove(item);
           if (!response || !(response.statusCode >= 200 && response.statusCode < 300 || response.statusCode === 404)) throw Error("The provider refused to remove the public copy");
         }
         await sync();
-        await privateClient.remove(key(url));
+        await privateClient.remove(key2(url));
       }
     };
   }
@@ -11835,14 +11837,14 @@ var PonderSourceModules = (() => {
        * @private
        */
       _formattedDate: function(date) {
-        const pad = function(num) {
+        const pad3 = function(num) {
           num = String(num);
           if (num.length === 1) {
             num = "0" + num;
           }
           return num;
         };
-        const yrs = pad(date.getUTCFullYear().toString()), mon = pad(date.getUTCMonth() + 1), day = pad(date.getUTCDate()), hrs = pad(date.getUTCHours()), min = pad(date.getUTCMinutes()), sec = pad(date.getUTCSeconds());
+        const yrs = pad3(date.getUTCFullYear().toString()), mon = pad3(date.getUTCMonth() + 1), day = pad3(date.getUTCDate()), hrs = pad3(date.getUTCHours()), min = pad3(date.getUTCMinutes()), sec = pad3(date.getUTCSeconds());
         return yrs + mon + day + "-" + hrs + min + sec;
       }
     };
@@ -11890,7 +11892,7 @@ var PonderSourceModules = (() => {
       return new N3Store(new N3Parser({ baseIRI: url }).parse(await response.text()));
     };
     const profile = await readGraph(webId.split("#")[0]);
-    const indexes = ["privateTypeIndex", "publicTypeIndex"].flatMap((key) => profile.getObjects(namedNode3(webId), namedNode3(solid + key), null).map((t) => t.value));
+    const indexes = ["privateTypeIndex", "publicTypeIndex"].flatMap((key2) => profile.getObjects(namedNode3(webId), namedNode3(solid + key2), null).map((t) => t.value));
     for (const preferences of profile.getObjects(namedNode3(webId), namedNode3("http://www.w3.org/ns/pim/space#preferencesFile"), null)) {
       const graph = await readGraph(preferences.value);
       indexes.push(...graph.getObjects(namedNode3(webId), namedNode3(solid + "privateTypeIndex"), null).map((t) => t.value));
@@ -11970,14 +11972,61 @@ var PonderSourceModules = (() => {
       return "_rs/resources/url-" + [...new Uint8Array(digest)].map((byte) => byte.toString(16).padStart(2, "0")).join("");
     };
     const locate = async (url) => {
-      const compact = await compactPath(url);
-      const current = await client.getObject(compact);
+      const compact2 = await compactPath(url);
+      const current = await client.getObject(compact2);
       const legacy = legacyPath(url);
       const listing = await client.getListing("_rs/resources/") || {};
       const old = Object.prototype.hasOwnProperty.call(listing, legacy.slice("_rs/resources/".length)) ? await client.getObject(legacy) : void 0;
       for (const record of [current, old]) if (record && record.url !== url) throw Error("Resource identity does not match its storage key");
       if (current && old && JSON.stringify(current) !== JSON.stringify(old)) throw Error("Conflicting resource copies need attention");
-      return { path: old ? legacy : compact, record: old || current, duplicate: current && old ? compact : void 0 };
+      return { path: old ? legacy : compact2, record: old || current, duplicate: current && old ? compact2 : void 0 };
+    };
+    const announced = /* @__PURE__ */ new Map();
+    let writing = 0;
+    const etagOf = (value) => value?.resource?.etag ?? null;
+    client.on?.("change", ({ origin, relativePath, oldValue, newValue } = {}) => {
+      if (origin !== "remote" && origin !== "conflict" || !relativePath?.startsWith("_rs/resources/")) return;
+      const before = etagOf(oldValue), last = announced.get(relativePath);
+      announced.set(relativePath, {
+        etag: etagOf(newValue),
+        replaced: [...last?.etag === before ? last.replaced : [], before],
+        // Only a write needs the version itself, to put it back.
+        deleted: newValue === void 0,
+        record: writing ? newValue : void 0
+      });
+    });
+    const locateLatest = async (url) => {
+      for (let attempt = 0; ; attempt++) {
+        const found = await locate(url);
+        const news = announced.get(found.path);
+        if (!news) return found;
+        if (etagOf(found.record) === news.etag || !news.replaced.includes(etagOf(found.record)) || attempt === 100) {
+          if (announced.get(found.path) === news) announced.delete(found.path);
+          else continue;
+          return found;
+        }
+        await new Promise((resolve) => setTimeout(resolve, 10));
+      }
+    };
+    const isUnseen = (record, seen) => seen !== void 0 && etagOf(record) !== seen;
+    const writeOver = async (url, seen, write) => {
+      writing++;
+      try {
+        return await writeUnlessUnseen(url, seen, write);
+      } finally {
+        writing--;
+      }
+    };
+    const writeUnlessUnseen = async (url, seen, write) => {
+      const existing = await locateLatest(url), { path } = existing;
+      if (isUnseen(existing.record, seen)) return false;
+      await write(existing);
+      const news = announced.get(path);
+      announced.delete(path);
+      if (seen === void 0 || !news?.replaced.includes(seen)) return true;
+      if (news.deleted) await client.remove(path);
+      else await client.storeObject("rdf-resource", path, news.record);
+      return false;
     };
     let queue = Promise.resolve();
     return {
@@ -11992,7 +12041,7 @@ var PonderSourceModules = (() => {
         }
       },
       async get(url) {
-        const { record } = await locate(url);
+        const { record } = await locateLatest(url);
         if (!record) return void 0;
         const resource = { ...record.resource };
         if (!["container", "rdf", "file"].includes(resource.kind) || typeof resource.etag !== "string") throw Error("Invalid module resource record");
@@ -12004,7 +12053,10 @@ var PonderSourceModules = (() => {
         delete resource.base64;
         return resource;
       },
-      async set(url, value) {
+      /** `seen` is the etag of the version that this one is based on, or null when
+       * there was none. If the record is another version by now, it is kept and the
+       * answer is false. Without `seen`, any version is replaced. */
+      async set(url, value, seen) {
         const resource = { ...value };
         if (resource.kind === "file") {
           let text = "";
@@ -12012,14 +12064,17 @@ var PonderSourceModules = (() => {
           resource.base64 = btoa(text);
           delete resource.bytes;
         }
-        const existing = await locate(url);
-        if (existing.duplicate) throw Error("Duplicate resource copies must be reconciled before editing");
-        await client.storeObject("rdf-resource", existing.path, { ...existing.record, url, resource });
+        return writeOver(url, seen, async (existing) => {
+          if (existing.duplicate) throw Error("Duplicate resource copies must be reconciled before editing");
+          await client.storeObject("rdf-resource", existing.path, { ...existing.record, url, resource });
+        });
       },
-      async delete(url) {
-        const existing = await locate(url);
-        await client.remove(existing.path);
-        if (existing.duplicate) await client.remove(existing.duplicate);
+      /** `seen` and the answer are those of `set`. */
+      async delete(url, seen) {
+        return writeOver(url, seen, async (existing) => {
+          await client.remove(existing.path);
+          if (existing.duplicate) await client.remove(existing.duplicate);
+        });
       },
       async urls() {
         const urls = [];
@@ -12078,6 +12133,7 @@ var PonderSourceModules = (() => {
   var LDP = "http://www.w3.org/ns/ldp#";
   var PIM_STORAGE = "http://www.w3.org/ns/pim/space#Storage";
   var RDF_TYPE = "http://www.w3.org/1999/02/22-rdf-syntax-ns#type";
+  var ATTEMPTS = 5;
   function createLocalPod({ root, store, newEtag }) {
     return async (input, init) => {
       const url = withoutFragment(String(input instanceof Request ? input.url : input));
@@ -12101,7 +12157,7 @@ var PonderSourceModules = (() => {
         throw error;
       }
     };
-    async function handle(request) {
+    async function handle(request, attempt = 1) {
       const { url, method, headers } = request;
       const current = await store.get(url);
       if (method === "GET" || method === "HEAD") return read(url, method, headers, current);
@@ -12123,23 +12179,28 @@ var PonderSourceModules = (() => {
           if (!current || current.kind !== "container" || typeof request.body !== "string") return answer(url, 409);
           const triples2 = await patched(url, current.triples ?? [], request.body);
           if (!triples2) return answer(url, 400);
-          await store.set(url, { ...current, triples: triples2, etag: newEtag() });
+          if (await store.set(url, { ...current, triples: triples2, etag: newEtag() }, current.etag) === false)
+            return overtaken(request, current, attempt);
           return answer(url, 205);
         }
         if (method !== "PUT" || current !== void 0) return answer(url, 409);
         const triples = typeof request.body === "string" ? await parsed(url, request.body) : [];
         if (!triples) return answer(url, 400);
-        await create(url, { kind: "container", etag: newEtag(), triples: [...triples] });
-        return answer(url, 201);
+        const created = await create(url, { kind: "container", etag: newEtag(), triples: [...triples] });
+        return answer(url, created ? 201 : 412);
       }
       const next = await written(request, current);
       if (next instanceof Response) return next;
       if (current === void 0) {
-        await create(url, next);
+        if (!await create(url, next)) return overtaken(request, current, attempt);
         return answer(url, 201);
       }
-      await store.set(url, next);
+      if (await store.set(url, next, current.etag) === false) return overtaken(request, current, attempt);
       return answer(url, 205);
+    }
+    async function overtaken(request, current, attempt) {
+      const gone = current !== void 0 && await store.get(request.url) === void 0;
+      return request.method !== "PATCH" || gone || attempt === ATTEMPTS ? answer(request.url, 412) : handle(request, attempt + 1);
     }
     async function read(url, method, headers, current) {
       if (current === void 0) return answer(url, 404);
@@ -12163,7 +12224,7 @@ var PonderSourceModules = (() => {
       if (current === void 0) return answer(url, 404);
       if (url === root) return answer(url, 405);
       if (current.kind === "container" && (await childrenOf(url)).length > 0) return answer(url, 409);
-      await store.delete(url);
+      if (await store.delete(url, current.etag) === false) return answer(url, 412);
       await touch(parentOf(url));
       return answer(url, 205);
     }
@@ -12194,10 +12255,14 @@ var PonderSourceModules = (() => {
           await create(parent, { kind: "container", etag: newEtag() });
         else await touch(parent);
       }
-      await store.set(url, resource);
+      return await store.set(url, resource, null) !== false;
     }
     async function touch(container) {
-      await store.set(container, { ...await store.get(container), etag: newEtag() });
+      for (let attempt = 1; attempt <= ATTEMPTS; attempt++) {
+        const current = await store.get(container);
+        if (current === void 0) return;
+        if (await store.set(container, { ...current, etag: newEtag() }, current.etag) !== false) return;
+      }
     }
     async function childrenOf(container) {
       return (await store.urls()).filter((candidate) => parentOf(candidate) === container).sort();
@@ -12337,11 +12402,11 @@ var PonderSourceModules = (() => {
   var { namedNode: namedNode4 } = N3DataFactory_default;
   var schema = "https://schema.org/";
   var rdfType = namedNode4("http://www.w3.org/1999/02/22-rdf-syntax-ns#type");
-  function values(graph, subject, field) {
-    return graph.getObjects(subject, namedNode4(schema + field), null);
+  function values(graph, subject, field4) {
+    return graph.getObjects(subject, namedNode4(schema + field4), null);
   }
-  function literals(graph, subject, field) {
-    return values(graph, subject, field).filter((term) => term.termType === "Literal").map((term) => term.value);
+  function literals(graph, subject, field4) {
+    return values(graph, subject, field4).filter((term) => term.termType === "Literal").map((term) => term.value);
   }
   function parseRecipes(turtle2, documentUrl) {
     const graph = new N3Store(new N3Parser({ baseIRI: documentUrl }).parse(turtle2));
@@ -12364,13 +12429,13 @@ var PonderSourceModules = (() => {
         ingredients: literals(graph, subject, "recipeIngredient"),
         instructions
       };
-      for (const [property, field] of [
+      for (const [property, field4] of [
         ["yield", "recipeYield"],
         ["prepTime", "prepTime"],
         ["cookTime", "cookTime"],
         ["totalTime", "totalTime"]
       ]) {
-        const [value] = literals(graph, subject, field);
+        const [value] = literals(graph, subject, field4);
         if (value !== void 0) recipe[property] = value;
       }
       return { source: subject.termType === "NamedNode" ? subject.value : void 0, recipe };
@@ -13544,9 +13609,9 @@ var PonderSourceModules = (() => {
      */
     fromData(aData, aZone) {
       if (aData) {
-        for (let [key, value] of Object.entries(aData)) {
-          if (key === "icaltype") continue;
-          this[key] = value;
+        for (let [key2, value] of Object.entries(aData)) {
+          if (key2 === "icaltype") continue;
+          this[key2] = value;
         }
       }
       if (aZone) {
@@ -13834,8 +13899,8 @@ var PonderSourceModules = (() => {
           week1 = _Time.weekOneStarts(--isoyear, aWeekStart);
         }
       }
-      let daysBetween = dt.subtractDate(week1).toSeconds() / 86400;
-      let answer2 = trunc(daysBetween / 7) + 1;
+      let daysBetween2 = dt.subtractDate(week1).toSeconds() / 86400;
+      let answer2 = trunc(daysBetween2 / 7) + 1;
       _Time._wnCache[wnCacheKey] = answer2;
       return answer2;
     }
@@ -14950,10 +15015,10 @@ var PonderSourceModules = (() => {
     },
     reset: function() {
       zones = /* @__PURE__ */ Object.create(null);
-      let utc = Timezone.utcTimezone;
-      zones.Z = utc;
-      zones.UTC = utc;
-      zones.GMT = utc;
+      let utc2 = Timezone.utcTimezone;
+      zones.Z = utc2;
+      zones.UTC = utc2;
+      zones.GMT = utc2;
     },
     _hard_reset: function() {
       zones = null;
@@ -15183,10 +15248,10 @@ var PonderSourceModules = (() => {
     return number < 0 ? Math.ceil(number) : Math.floor(number);
   }
   function extend(source, target) {
-    for (let key in source) {
-      let descr = Object.getOwnPropertyDescriptor(source, key);
-      if (descr && !Object.getOwnPropertyDescriptor(target, key)) {
-        Object.defineProperty(target, key, descr);
+    for (let key2 in source) {
+      let descr = Object.getOwnPropertyDescriptor(source, key2);
+      if (descr && !Object.getOwnPropertyDescriptor(target, key2)) {
+        Object.defineProperty(target, key2, descr);
       }
     }
     return target;
@@ -15282,8 +15347,8 @@ var PonderSourceModules = (() => {
      */
     fromData(aData) {
       if (aData) {
-        for (let [key, value] of Object.entries(aData)) {
-          this[key] = value;
+        for (let [key2, value] of Object.entries(aData)) {
+          this[key2] = value;
         }
       }
       this._normalize();
@@ -16920,16 +16985,16 @@ var PonderSourceModules = (() => {
      * @param {Array.<Number>=} data.bysetpos             The positionals for the BYSETPOS part
      */
     fromData(data) {
-      for (let key in data) {
-        let uckey = key.toUpperCase();
+      for (let key2 in data) {
+        let uckey = key2.toUpperCase();
         if (uckey in partDesign) {
-          if (Array.isArray(data[key])) {
-            this.parts[uckey] = data[key];
+          if (Array.isArray(data[key2])) {
+            this.parts[uckey] = data[key2];
           } else {
-            this.parts[uckey] = [data[key]];
+            this.parts[uckey] = [data[key2]];
           }
         } else {
-          this[key] = data[key];
+          this[key2] = data[key2];
         }
       }
       if (this.interval && typeof this.interval != "number") {
@@ -19365,10 +19430,10 @@ var PonderSourceModules = (() => {
       if (!this.rangeExceptions.length) {
         return null;
       }
-      let utc = time.toUnixTime();
+      let utc2 = time.toUnixTime();
       let idx = binsearchInsert(
         this.rangeExceptions,
-        [utc],
+        [utc2],
         compareRangeException
       );
       idx -= 1;
@@ -19376,7 +19441,7 @@ var PonderSourceModules = (() => {
         return null;
       }
       let rangeItem = this.rangeExceptions[idx];
-      if (utc < rangeItem[0]) {
+      if (utc2 < rangeItem[0]) {
         return null;
       }
       return rangeItem[1];
@@ -19766,8 +19831,8 @@ var PonderSourceModules = (() => {
       if (typeof options === "undefined") {
         options = {};
       }
-      for (let [key, value] of Object.entries(options)) {
-        this[key] = value;
+      for (let [key2, value] of Object.entries(options)) {
+        this[key2] = value;
       }
     }
     /**
@@ -19899,7 +19964,7 @@ var PonderSourceModules = (() => {
     { field: "start", ical: "dtstart", rdf: ICAL + "dtstart", schema: SCHEMA + "startDate", atomic: CAL + "start" },
     { field: "end", ical: "dtend", rdf: ICAL + "dtend", schema: SCHEMA + "endDate", atomic: CAL + "end" },
     { field: "recurrenceId", ical: "recurrence-id", rdf: ICAL + "recurrenceId", schema: CAL + "recurrenceId", atomic: CAL + "recurrenceId" }
-  ].map((field) => ({ ...field, schemaHttp: field.schema.startsWith(SCHEMA) ? field.schema.replace(SCHEMA, "http://schema.org/") : field.schema }));
+  ].map((field4) => ({ ...field4, schemaHttp: field4.schema.startsWith(SCHEMA) ? field4.schema.replace(SCHEMA, "http://schema.org/") : field4.schema }));
   var prolog = `PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
 PREFIX ical: <${ICAL}>
 PREFIX s: <${SCHEMA}>
@@ -19912,7 +19977,7 @@ PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
     ["SchemaHttpEvent", "<http://schema.org/Event>", "schemaHttp"]
   ].map(([name, type, vocabulary]) => `<${CAL + name}> EXTRA a {
   a [${type}] ;
-${fieldMappings.map((field) => `  <${field[vocabulary]}> ${["start", "end", "recurrenceId"].includes(field.field) ? "(xsd:date OR xsd:dateTime)" : field.field === "uid" ? "xsd:string" : "(xsd:string OR rdf:langString)"}${field.field === "start" || field.field === "uid" && vocabulary === "rdf" ? "" : field.field === "uid" ? "?" : "*"} ;`).join("\n")}
+${fieldMappings.map((field4) => `  <${field4[vocabulary]}> ${["start", "end", "recurrenceId"].includes(field4.field) ? "(xsd:date OR xsd:dateTime)" : field4.field === "uid" ? "xsd:string" : "(xsd:string OR rdf:langString)"}${field4.field === "start" || field4.field === "uid" && vocabulary === "rdf" ? "" : field4.field === "uid" ? "?" : "*"} ;`).join("\n")}
   cal:startTimezone xsd:string? ; cal:endTimezone xsd:string? ; cal:recurrenceIdTimezone xsd:string? ;
   cal:recurrence xsd:string? ; cal:sources xsd:string?
 }`).join("\n") + "\n";
@@ -19931,7 +19996,7 @@ ${fieldMappings.map((field) => `  <${field[vocabulary]}> ${["start", "end", "rec
     [SOURCE_KEY]: "Lossless source-format snapshots used to preserve unknown fields and native representations."
   };
   var definitions = [
-    ...fieldMappings.filter((field) => !field.atomic.startsWith(prop)).map((field) => [field.atomic, "string"]),
+    ...fieldMappings.filter((field4) => !field4.atomic.startsWith(prop)).map((field4) => [field4.atomic, "string"]),
     ...["startTimezone", "endTimezone", "recurrenceIdTimezone"].map((name) => [CAL + name, "string"]),
     [CAL + "recurrence", "json"],
     [SOURCE_KEY, "json"]
@@ -19943,7 +20008,7 @@ ${fieldMappings.map((field) => `  <${field[vocabulary]}> ${["start", "end", "rec
       [prop + "shortname"]: "calendar-event",
       [prop + "description"]: "A calendar event with a stable UID and lexical start, preserving all-day, floating and timezone-aware values.",
       [prop + "requires"]: [CAL + "uid", CAL + "start"],
-      [prop + "recommends"]: fieldMappings.slice(1).map((field) => field.atomic)
+      [prop + "recommends"]: fieldMappings.slice(1).map((field4) => field4.atomic)
     },
     ...definitions.map(([id, type]) => ({
       "@id": id,
@@ -19957,11 +20022,12 @@ ${fieldMappings.map((field) => `  <${field[vocabulary]}> ${["start", "end", "rec
   // ../calendar/vanilla/src/codecs.js
   function createCalendarCodecs(ICALJS, { Parser, Writer, DataFactory: DataFactory2 }) {
     const { namedNode: namedNode5, literal: literal2, quad: quad4, defaultGraph: defaultGraph2, blankNode: blankNode2 } = DataFactory2;
-    const XSD2 = "http://www.w3.org/2001/XMLSchema#";
-    const TYPE = "http://www.w3.org/1999/02/22-rdf-syntax-ns#type";
+    const XSD4 = "http://www.w3.org/2001/XMLSchema#";
+    const TYPE2 = "http://www.w3.org/1999/02/22-rdf-syntax-ns#type";
     const META = "x-pondersource-calendar-sources";
     const timed = (name) => ["start", "end", "recurrenceId"].includes(name);
     const clone2 = (value) => structuredClone(value);
+    const lexicalTime = (value) => value.replace(/T(\d{2}:\d{2})(?=$|Z|[+-])/, "T$1:00").replace(/(T\d{2}:\d{2}:\d{2})\.\d+/, "$1");
     function originSources(sources) {
       const result = clone2(sources);
       if (result.rdf) delete result.rdf.envelopes;
@@ -19990,7 +20056,7 @@ ${fieldMappings.map((field) => `  <${field[vocabulary]}> ${["start", "end", "rec
     };
     function validateEvent(event) {
       if (!event || typeof event.uid !== "string" || !event.uid || !event.start) throw Error("A calendar event needs a UID and start");
-      for (const field of ["title", "description", "location"]) if (event[field] !== void 0 && typeof event[field] !== "string") throw Error("Invalid " + field);
+      for (const field4 of ["title", "description", "location"]) if (event[field4] !== void 0 && typeof event[field4] !== "string") throw Error("Invalid " + field4);
       for (const value of [event.start, event.end, event.recurrenceId, ...event.recurrence?.dates || [], ...event.recurrence?.excludedDates || []].filter(Boolean)) {
         if (typeof value.value !== "string" || !/^\d{4}-\d{2}-\d{2}(T\d{2}:\d{2}:\d{2}(Z|[+-]\d{2}:\d{2})?)?$/.test(value.value)) throw Error("Invalid calendar date");
         const [year, month, day] = value.value.slice(0, 10).split("-").map(Number);
@@ -20017,9 +20083,9 @@ ${fieldMappings.map((field) => `  <${field[vocabulary]}> ${["start", "end", "rec
     function toJSON(event) {
       validateEvent(event);
       const original = clone2(event.sources?.json || {});
-      for (const name of [...fieldMappings.map((field) => field.field), "recurrence"]) delete original[name];
+      for (const name of [...fieldMappings.map((field4) => field4.field), "recurrence"]) delete original[name];
       const result = { ...original, ...clone2(event) };
-      for (const field of ["start", "end", "recurrenceId"]) if (event[field] !== void 0) result[field] = preserveFields(event.sources?.json?.[field], event[field], ["value", "timezone"]);
+      for (const field4 of ["start", "end", "recurrenceId"]) if (event[field4] !== void 0) result[field4] = preserveFields(event.sources?.json?.[field4], event[field4], ["value", "timezone"]);
       if (event.recurrence !== void 0) result.recurrence = preserveRecurrence(event.sources?.json?.recurrence, event.recurrence);
       return result;
     }
@@ -20032,7 +20098,7 @@ ${fieldMappings.map((field) => `  <${field[vocabulary]}> ${["start", "end", "rec
       const property = new ICALJS.Property(name);
       const text = /[+-]\d{2}:\d{2}$/.test(value.value) ? new Date(value.value).toISOString().slice(0, 19) + "Z" : value.value;
       property.setValue(ICALJS.Time.fromString(text));
-      for (const [key, item] of Object.entries(parameters)) if (!["tzid", "value"].includes(key)) property.setParameter(key, item);
+      for (const [key2, item] of Object.entries(parameters)) if (!["tzid", "value"].includes(key2)) property.setParameter(key2, item);
       if (value.timezone) property.setParameter("tzid", value.timezone);
       component.addProperty(property);
     }
@@ -20049,9 +20115,9 @@ ${fieldMappings.map((field) => `  <${field[vocabulary]}> ${["start", "end", "rec
       const source = hadMetadata.some(Boolean) ? calendar.toString() : text;
       return events.map((component, index) => {
         const result = {};
-        for (const field of fieldMappings) {
-          const value = timed(field.field) ? timeFromProperty(component.getFirstProperty(field.ical)) : component.getFirstPropertyValue(field.ical);
-          if (value !== null && value !== void 0) result[field.field] = field.field === "duration" ? value.toString() : value;
+        for (const field4 of fieldMappings) {
+          const value = timed(field4.field) ? timeFromProperty(component.getFirstProperty(field4.ical)) : component.getFirstPropertyValue(field4.ical);
+          if (value !== null && value !== void 0) result[field4.field] = field4.field === "duration" ? value.toString() : value;
         }
         const rules = component.getAllProperties("rrule").map((property) => property.getFirstValue().toString());
         const dates = (name) => component.getAllProperties(name).flatMap((property) => property.getValues().map((time) => ({ value: time.toString(), ...property.getParameter("tzid") ? { timezone: property.getParameter("tzid") } : {} })));
@@ -20081,24 +20147,24 @@ ${fieldMappings.map((field) => `  <${field[vocabulary]}> ${["start", "end", "rec
         calendar.addSubcomponent(component);
         component.addPropertyWithValue("dtstamp", ICALJS.Time.fromJSDate(/* @__PURE__ */ new Date(), true));
       }
-      for (const field of fieldMappings) {
-        const parameters = clone2(component.getFirstProperty(field.ical)?.toJSON()[1] || {});
-        component.removeAllProperties(field.ical);
-        if (event[field.field] === void 0) continue;
-        if (timed(field.field)) writeTime(component, field.ical, event[field.field], parameters);
+      for (const field4 of fieldMappings) {
+        const parameters = clone2(component.getFirstProperty(field4.ical)?.toJSON()[1] || {});
+        component.removeAllProperties(field4.ical);
+        if (event[field4.field] === void 0) continue;
+        if (timed(field4.field)) writeTime(component, field4.ical, event[field4.field], parameters);
         else {
-          const property = new ICALJS.Property(field.ical);
-          property.setValue(field.field === "duration" ? ICALJS.Duration.fromString(event[field.field]) : event[field.field]);
-          for (const [key, item] of Object.entries(parameters)) property.setParameter(key, item);
+          const property = new ICALJS.Property(field4.ical);
+          property.setValue(field4.field === "duration" ? ICALJS.Duration.fromString(event[field4.field]) : event[field4.field]);
+          for (const [key2, item] of Object.entries(parameters)) property.setParameter(key2, item);
           component.addProperty(property);
         }
       }
       if (event.end) component.removeAllProperties("duration");
       const before = source ? fromICalendar(source.text)[source.index].recurrence : void 0;
       if (!source || JSON.stringify(before) !== JSON.stringify(event.recurrence)) {
-        for (const key of ["rrule", "rdate", "exdate"]) component.removeAllProperties(key);
+        for (const key2 of ["rrule", "rdate", "exdate"]) component.removeAllProperties(key2);
         for (const rule of event.recurrence?.rules || []) component.addPropertyWithValue("rrule", ICALJS.Recur.fromString(rule));
-        for (const [key, name] of [["dates", "rdate"], ["excludedDates", "exdate"]]) for (const time of event.recurrence?.[key] || []) writeTime(component, name, time);
+        for (const [key2, name] of [["dates", "rdate"], ["excludedDates", "exdate"]]) for (const time of event.recurrence?.[key2] || []) writeTime(component, name, time);
       }
       component.removeAllProperties(META);
       component.addPropertyWithValue(META, JSON.stringify(event.sources || {}));
@@ -20118,9 +20184,9 @@ ${fieldMappings.map((field) => `  <${field[vocabulary]}> ${["start", "end", "rec
         } catch {
         }
       }
-      for (const statement of quads) if (statement.predicate.value === TYPE && [ICAL + "Vevent", SCHEMA + "Event", "http://schema.org/Event"].includes(statement.object.value)) {
-        const key = termKey(statement.subject) + "|" + termKey(statement.graph);
-        if (!groups.has(key)) groups.set(key, { subject: statement.subject, graph: statement.graph, vocabulary: statement.object.value === ICAL + "Vevent" ? "rdf" : statement.object.value === SCHEMA + "Event" ? "schema" : "schemaHttp" });
+      for (const statement of quads) if (statement.predicate.value === TYPE2 && [ICAL + "Vevent", SCHEMA + "Event", "http://schema.org/Event"].includes(statement.object.value)) {
+        const key2 = termKey(statement.subject) + "|" + termKey(statement.graph);
+        if (!groups.has(key2)) groups.set(key2, { subject: statement.subject, graph: statement.graph, vocabulary: statement.object.value === ICAL + "Vevent" ? "rdf" : statement.object.value === SCHEMA + "Event" ? "schema" : "schemaHttp" });
       }
       return [...groups.values()].map(({ subject, graph, vocabulary }) => {
         const own = quads.filter((q) => q.subject.equals(subject) && q.graph.equals(graph));
@@ -20128,14 +20194,14 @@ ${fieldMappings.map((field) => `  <${field[vocabulary]}> ${["start", "end", "rec
         const sources = envelope ? sourcesOf(JSON.parse(envelope.object.value)) : {};
         const result = {};
         const selected = {};
-        for (const field of fieldMappings) {
-          const statement = own.find((q) => q.predicate.value === field[vocabulary] && q.object.termType === "Literal");
+        for (const field4 of fieldMappings) {
+          const statement = own.find((q) => q.predicate.value === field4[vocabulary] && q.object.termType === "Literal");
           if (!statement) continue;
-          selected[field.field] = own.filter((q) => q.predicate.value === field[vocabulary]).indexOf(statement);
-          if (timed(field.field)) {
-            const timezone = own.find((q) => q.predicate.value === CAL + field.field + "Timezone")?.object.value;
-            result[field.field] = { value: statement.object.value, ...timezone ? { timezone } : {} };
-          } else result[field.field] = statement.object.value;
+          selected[field4.field] = own.filter((q) => q.predicate.value === field4[vocabulary]).indexOf(statement);
+          if (timed(field4.field)) {
+            const timezone = own.find((q) => q.predicate.value === CAL + field4.field + "Timezone")?.object.value;
+            result[field4.field] = { value: lexicalTime(statement.object.value), ...timezone ? { timezone } : {} };
+          } else result[field4.field] = statement.object.value;
         }
         result.uid || (result.uid = subject.termType === "NamedNode" ? subject.value : void 0);
         const recurrence = own.find((q) => q.predicate.value === CAL + "recurrence");
@@ -20156,24 +20222,26 @@ ${fieldMappings.map((field) => `  <${field[vocabulary]}> ${["start", "end", "rec
       const subject = source ? restoreTerm(source.subject) : namedNode5(id || "urn:calendar:" + encodeURIComponent(event.uid) + (event.recurrenceId ? ":" + encodeURIComponent(event.recurrenceId.value) : ""));
       const graph = source ? restoreTerm(source.graph) : defaultGraph2();
       const vocabulary = source?.vocabulary || "rdf";
-      let quads = source ? parse2(source.text) : [quad4(subject, namedNode5(TYPE), namedNode5(ICAL + "Vevent"), graph)];
+      let quads = source ? parse2(source.text) : [quad4(subject, namedNode5(TYPE2), namedNode5(ICAL + "Vevent"), graph)];
       for (const sibling of source?.envelopes || []) quads.push(quad4(restoreTerm(sibling.subject), namedNode5(SOURCE_KEY), literal2(JSON.stringify(originSources(sibling.sources))), restoreTerm(sibling.graph)));
       const own = (q) => q.subject.equals(subject) && q.graph.equals(graph);
-      for (const field of fieldMappings) {
-        const predicate = field[vocabulary], existing = quads.filter((q) => own(q) && q.predicate.value === predicate);
-        const selected = existing[source?.selected?.[field.field] ?? 0];
-        if (selected?.object.termType === "Literal" && event[field.field] === void 0) quads = quads.filter((q) => q !== selected);
-        else if (selected?.object.termType !== "Literal" && existing.length && event[field.field] !== void 0) throw Error("Cannot replace a structured RDF " + field.field + " implicitly");
-        if (event[field.field] !== void 0) {
-          const value = event[field.field];
-          const object = timed(field.field) ? literal2(value.value, namedNode5(XSD2 + (value.value.length === 10 ? "date" : "dateTime"))) : literal2(value, selected?.object.language || selected?.object.datatype);
-          const statement = quad4(subject, namedNode5(predicate), object, graph);
+      for (const field4 of fieldMappings) {
+        const predicate = field4[vocabulary], existing = quads.filter((q) => own(q) && q.predicate.value === predicate);
+        const selected = existing[source?.selected?.[field4.field] ?? 0];
+        if (selected?.object.termType === "Literal" && event[field4.field] === void 0) quads = quads.filter((q) => q !== selected);
+        else if (selected?.object.termType !== "Literal" && existing.length && event[field4.field] !== void 0) throw Error("Cannot replace a structured RDF " + field4.field + " implicitly");
+        if (event[field4.field] !== void 0) {
+          const value = event[field4.field];
+          const object = timed(field4.field) ? literal2(value.value, namedNode5(XSD4 + (value.value.length === 10 ? "date" : "dateTime"))) : literal2(value, selected?.object.language || selected?.object.datatype);
+          const written = selected?.object.value;
+          const unchanged = timed(field4.field) && written !== void 0 && written !== value.value && lexicalTime(written) === value.value;
+          const statement = unchanged ? selected : quad4(subject, namedNode5(predicate), object, graph);
           if (selected?.object.termType === "Literal") quads[quads.indexOf(selected)] = statement;
           else quads.push(statement);
         }
-        if (timed(field.field)) {
-          quads = quads.filter((q) => !(own(q) && q.predicate.value === CAL + field.field + "Timezone"));
-          if (event[field.field]?.timezone) quads.push(quad4(subject, namedNode5(CAL + field.field + "Timezone"), literal2(event[field.field].timezone), graph));
+        if (timed(field4.field)) {
+          quads = quads.filter((q) => !(own(q) && q.predicate.value === CAL + field4.field + "Timezone"));
+          if (event[field4.field]?.timezone) quads.push(quad4(subject, namedNode5(CAL + field4.field + "Timezone"), literal2(event[field4.field].timezone), graph));
         }
       }
       const previousRecurrence = quads.find((q) => own(q) && q.predicate.value === CAL + "recurrence")?.object.value;
@@ -20190,8 +20258,8 @@ ${fieldMappings.map((field) => `  <${field[vocabulary]}> ${["start", "end", "rec
       const value = clone2(document2), sources = sourcesOf(value[SOURCE_KEY]);
       delete value[SOURCE_KEY];
       const result = {};
-      for (const field of fieldMappings) if (value[field.atomic] !== void 0) {
-        result[field.field] = timed(field.field) ? { value: value[field.atomic], ...value[CAL + field.field + "Timezone"] ? { timezone: value[CAL + field.field + "Timezone"] } : {} } : value[field.atomic];
+      for (const field4 of fieldMappings) if (value[field4.atomic] !== void 0) {
+        result[field4.field] = timed(field4.field) ? { value: value[field4.atomic], ...value[CAL + field4.field + "Timezone"] ? { timezone: value[CAL + field4.field + "Timezone"] } : {} } : value[field4.atomic];
       }
       if (value[CAL + "recurrence"]) result.recurrence = clone2(value[CAL + "recurrence"]);
       result.sources = { ...sources, atomic: value };
@@ -20204,11 +20272,11 @@ ${fieldMappings.map((field) => `  <${field[vocabulary]}> ${["start", "end", "rec
       if (!result["@id"] || !/^https?:\/\//.test(result["@id"])) throw Error("An Atomic resource URL is required");
       const isA = ATOMIC + "properties/isA";
       result[isA] = [.../* @__PURE__ */ new Set([...result[isA] || [], CAL + "Event"])];
-      for (const field of fieldMappings) {
-        delete result[field.atomic];
-        delete result[CAL + field.field + "Timezone"];
-        if (event[field.field] !== void 0) result[field.atomic] = timed(field.field) ? event[field.field].value : event[field.field];
-        if (timed(field.field) && event[field.field]?.timezone) result[CAL + field.field + "Timezone"] = event[field.field].timezone;
+      for (const field4 of fieldMappings) {
+        delete result[field4.atomic];
+        delete result[CAL + field4.field + "Timezone"];
+        if (event[field4.field] !== void 0) result[field4.atomic] = timed(field4.field) ? event[field4.field].value : event[field4.field];
+        if (timed(field4.field) && event[field4.field]?.timezone) result[CAL + field4.field + "Timezone"] = event[field4.field].timezone;
       }
       const previousRecurrence = result[CAL + "recurrence"];
       delete result[CAL + "recurrence"];
@@ -20238,7 +20306,7 @@ ${fieldMappings.map((field) => `  <${field[vocabulary]}> ${["start", "end", "rec
         },
         async getAll() {
           const all = await client.getAll("events/");
-          return Object.fromEntries(Object.entries(all || {}).map(([key, event]) => [decodeURIComponent(key.slice(0, -5)), fromJSON(event)]));
+          return Object.fromEntries(Object.entries(all || {}).map(([key2, event]) => [decodeURIComponent(key2.slice(0, -5)), fromJSON(event)]));
         },
         async create(event, id = crypto.randomUUID()) {
           if (await client.getObject(path(id))) throw Error("Calendar event already exists");
@@ -20326,18 +20394,18 @@ ${fieldMappings.map((field) => `  <${field[vocabulary]}> ${["start", "end", "rec
           const source = current.event.sources.rdf;
           if (source.envelopes?.length) throw Error("This document contains other resources; deleting the document is blocked");
           const statements = new Parser({ format: "N-Quads", blankNodePrefix: "" }).parse(source.text);
-          const key = (term) => term.termType + ":" + term.value;
+          const key2 = (term) => term.termType + ":" + term.value;
           const graphKey = source.graph.type + ":" + source.graph.value;
           const outgoing = /* @__PURE__ */ new Map();
           for (const statement of statements) {
-            if (key(statement.graph) !== graphKey) throw Error("This document contains other graphs; deleting the document is blocked");
-            const subject = key(statement.subject);
+            if (key2(statement.graph) !== graphKey) throw Error("This document contains other graphs; deleting the document is blocked");
+            const subject = key2(statement.subject);
             if (!outgoing.has(subject)) outgoing.set(subject, []);
             outgoing.get(subject).push(statement);
           }
           const pending = [source.subject.type + ":" + source.subject.value], owned2 = new Set(pending);
           for (let index = 0; index < pending.length; index++) for (const statement of outgoing.get(pending[index]) || []) {
-            const object = key(statement.object);
+            const object = key2(statement.object);
             if (statement.object.termType === "BlankNode" && !owned2.has(object)) {
               owned2.add(object);
               pending.push(object);
@@ -20350,10 +20418,1969 @@ ${fieldMappings.map((field) => `  <${field[vocabulary]}> ${["start", "end", "rec
     };
   }
 
+  // ../native/src/documents.js
+  var NativeConflict = class extends Error {
+  };
+  var RDF_TYPES = ["text/turtle", "application/n-triples", "application/n-quads"];
+  var ACCEPT = "text/turtle, application/n-triples;q=0.9, application/n-quads;q=0.8";
+  var JSON_DOCUMENT = /\.(?:json|jsonld)$/i;
+  var SOLID = "http://www.w3.org/ns/solid/terms#";
+  var LDP2 = "http://www.w3.org/ns/ldp#";
+  var PREFERENCES = "http://www.w3.org/ns/pim/space#preferencesFile";
+  function storageRoot(value, label) {
+    const url = new URL(value);
+    const loopback = url.protocol === "http:" && ["localhost", "127.0.0.1", "[::1]"].includes(url.hostname);
+    if (url.protocol !== "https:" && !loopback || url.username || url.password || url.search || url.hash) {
+      throw Error("Choose an HTTPS " + label + " (or loopback HTTP)");
+    }
+    return url;
+  }
+  function writtenType(text, Parser) {
+    const named = new Parser({ format: "N-Quads" }).parse(text).some((quad4) => quad4.graph.termType !== "DefaultGraph");
+    return named ? "application/n-quads" : "text/turtle";
+  }
+  function httpDocuments({ fetch, Parser, owned }) {
+    const request = async (address, init) => {
+      const response = await fetch(address, init.method ? init : { ...init, cache: "no-cache" });
+      if (response.status === 412) throw new NativeConflict("This document changed elsewhere. Reload it before saving.");
+      return response;
+    };
+    const condition = (document2) => {
+      if (!document2.version || document2.version.startsWith("W/")) {
+        throw Error("The storage gave no usable version for this document, so it can not be changed safely");
+      }
+      return { "If-Match": document2.version };
+    };
+    return {
+      request,
+      async read(address) {
+        const url = owned(address);
+        const response = await request(url, { headers: { Accept: ACCEPT } });
+        if (!response.ok) throw Object.assign(Error("Could not read the document: " + response.status), { status: response.status });
+        return { address: url, text: await response.text(), version: response.headers.get("ETag") };
+      },
+      async replace(document2, text) {
+        if (JSON_DOCUMENT.test(new URL(document2.address).pathname)) {
+          throw Error("Another app keeps this document as JSON. Saving it as RDF could break that app.");
+        }
+        const response = await request(owned(document2.address), {
+          method: "PUT",
+          body: text,
+          headers: { "Content-Type": writtenType(text, Parser), ...condition(document2) }
+        });
+        if (!response.ok) throw Error("Could not save the document: " + response.status);
+      },
+      async remove(document2) {
+        const response = await request(owned(document2.address), { method: "DELETE", headers: condition(document2) });
+        if (!response.ok) throw Error("Could not delete the document: " + response.status);
+      }
+    };
+  }
+  function solidDocuments({ fetch, root, webId, container }, { Parser }) {
+    const pod = storageRoot(root, "Solid Pod");
+    if (!pod.pathname.endsWith("/")) throw Error("A Solid Pod address must end with a slash");
+    const owned = (value) => {
+      const url = new URL(value, pod);
+      url.hash = "";
+      if (!url.href.startsWith(pod.href) || url.username || url.password || url.search || /%(?:2f|5c)/i.test(url.pathname)) {
+        throw Error("This document is outside the selected Pod");
+      }
+      return url.href;
+    };
+    const folder = owned(container);
+    if (!folder.endsWith("/")) throw Error("Choose a container for new documents");
+    const http = httpDocuments({ fetch, Parser, owned });
+    async function graph(address) {
+      const response = await http.request(address, { headers: { Accept: "text/turtle" } });
+      if ([401, 403, 404].includes(response.status)) return void 0;
+      if (!response.ok) throw Error("Could not read " + address + ": " + response.status);
+      const quads = new Parser({ baseIRI: address }).parse(await response.text());
+      const objects = (subject, predicate) => quads.filter((quad4) => (!subject || quad4.subject.value === subject) && quad4.predicate.value === predicate).map((quad4) => quad4.object.value);
+      return { address, quads, objects, version: response.headers.get("ETag") };
+    }
+    async function typeIndexes() {
+      if (!webId) return [];
+      const profile = await graph(webId.split("#")[0]);
+      if (!profile) return [];
+      const preferencesFile = profile.objects(webId, PREFERENCES)[0];
+      const preferences = preferencesFile?.startsWith(pod.href) ? await graph(preferencesFile) : void 0;
+      const find = (name) => [profile, preferences].flatMap((source) => source?.objects(webId, SOLID + name) || []);
+      const addresses = [
+        ...find("privateTypeIndex").map((address) => ({ address, isPrivate: true })),
+        ...find("publicTypeIndex").map((address) => ({ address, isPrivate: false }))
+      ].filter(({ address }) => address.startsWith(pod.href));
+      const indexes = await Promise.all(addresses.map(async (item) => ({ ...item, graph: await graph(item.address) })));
+      return indexes.filter((index) => index.graph);
+    }
+    function registrations(index, types) {
+      const { quads } = index.graph;
+      return [...new Set(quads.filter((quad4) => quad4.predicate.value === SOLID + "forClass" && types.includes(quad4.object.value)).map((quad4) => quad4.subject.value))].map((subject) => ({
+        instances: index.graph.objects(subject, SOLID + "instance"),
+        containers: index.graph.objects(subject, SOLID + "instanceContainer")
+      }));
+    }
+    async function children(address) {
+      const listing = await graph(address);
+      return (listing?.objects(void 0, LDP2 + "contains") || []).filter((child) => !child.endsWith("/"));
+    }
+    async function register(type, predicate = "instanceContainer", target = folder) {
+      const index = (await typeIndexes()).find((item) => item.isPrivate);
+      if (!index) return;
+      const { address, version } = index.graph;
+      if (!version || version.startsWith("W/")) return;
+      const text = await (await http.request(address, { headers: { Accept: "text/turtle" } })).text();
+      const added = `
+<#${crypto.randomUUID()}> a <${SOLID}TypeRegistration> ; <${SOLID}forClass> <${type}> ; <${SOLID}${predicate}> <${target}> .
+`;
+      const response = await http.request(address, {
+        method: "PUT",
+        body: text + added,
+        headers: { "Content-Type": "text/turtle", "If-Match": version }
+      });
+      if (!response.ok) throw Error("Could not register the data in the type index: " + response.status);
+    }
+    return {
+      kind: "solid",
+      folder,
+      read: http.read,
+      replace: http.replace,
+      remove: http.remove,
+      /** Resources of a class that are registered by themselves, such as an address book. */
+      async instances(type, { containers = false } = {}) {
+        const found = (await typeIndexes()).flatMap((index) => registrations(index, [type]).flatMap((item) => [...item.instances, ...containers ? item.containers : []].map((id) => ({ id, isPrivate: index.isPrivate }))));
+        return found.filter(({ id }) => id.startsWith(pod.href));
+      },
+      registerInstance: (type, id) => register(type, id.endsWith("/") ? "instanceContainer" : "instance", id),
+      /** Makes a document at this address, which must be free. */
+      async add(address, text) {
+        const response = await http.request(owned(address), {
+          method: "PUT",
+          body: text,
+          headers: { "Content-Type": writtenType(text, Parser), "If-None-Match": "*" }
+        });
+        if (!response.ok) throw Error("Could not create the document: " + response.status);
+      },
+      async list(types) {
+        const found = (await typeIndexes()).flatMap((index) => registrations(index, types));
+        const containers = /* @__PURE__ */ new Set([folder, ...found.flatMap((item) => item.containers)]);
+        const inside = await Promise.all([...containers].filter((item) => item.startsWith(pod.href)).map(children));
+        const all = [...found.flatMap((item) => item.instances), ...inside.flat()].filter((item) => item.startsWith(pod.href));
+        return [...new Set(all.map((item) => item.split("#")[0]))];
+      },
+      async create(write, type) {
+        const registered = (await typeIndexes()).filter((index) => index.isPrivate).flatMap((index) => registrations(index, [type]).flatMap((item) => item.containers)).find((item) => item.startsWith(pod.href) && item.endsWith("/"));
+        const address = owned(new URL(crypto.randomUUID() + ".ttl", registered || folder));
+        const text = write(address);
+        const response = await http.request(address, {
+          method: "PUT",
+          body: text,
+          headers: { "Content-Type": writtenType(text, Parser), "If-None-Match": "*" }
+        });
+        if (!response.ok) throw Error("Could not create the document: " + response.status);
+        if (!registered) {
+          await register(type).catch((error) => console.warn("Saved, but not registered for other apps: " + error.message));
+        }
+        return address;
+      }
+    };
+  }
+  function lwsDocuments({ fetch, root }, { Parser }) {
+    const container = storageRoot(root, "LWS container").href;
+    const owned = (value) => {
+      const url = new URL(value, container);
+      url.hash = "";
+      if (url.origin !== new URL(container).origin || url.username || url.password) {
+        throw Error("This document is outside the selected storage");
+      }
+      return url.href;
+    };
+    const http = httpDocuments({ fetch, Parser, owned });
+    function nextPage(response, address) {
+      const next = /<([^>]+)>\s*;[^,]*\brel="?next"?/i.exec(response.headers.get("Link") || "");
+      return next ? owned(new URL(next[1], address)) : void 0;
+    }
+    return {
+      kind: "lws",
+      read: http.read,
+      replace: http.replace,
+      remove: http.remove,
+      async list() {
+        const found = [], visited = /* @__PURE__ */ new Set();
+        for (let address = container; address; ) {
+          if (visited.has(address)) throw Error("The storage returned a repeating list");
+          visited.add(address);
+          const response = await http.request(address, { headers: { Accept: "application/lws+json" } });
+          if (!response.ok) throw Error("Could not list the storage: " + response.status);
+          const page = await response.json();
+          for (const item of page.items || []) {
+            const format = String(item.format || item.mediaType || "").split(";")[0].trim().toLowerCase();
+            if (RDF_TYPES.includes(format)) found.push(owned(new URL(item.id, address)));
+          }
+          address = nextPage(response, address);
+        }
+        return found;
+      },
+      async create(write) {
+        const placeholder = "urn:uuid:" + crypto.randomUUID();
+        const text = write(placeholder).replaceAll("<" + placeholder, "<");
+        const response = await http.request(container, {
+          method: "POST",
+          body: text,
+          headers: { "Content-Type": "text/turtle", Slug: crypto.randomUUID() + ".ttl" }
+        });
+        const location = response.headers.get("Location");
+        if (response.status !== 201 || !location) throw Error("Could not create the document: " + response.status);
+        return owned(new URL(location, container));
+      }
+    };
+  }
+  function nextgraphDocuments({ ng, session }, { Parser, Writer }) {
+    const store = "did:ng:" + session.private_store_id;
+    const document2 = (value) => {
+      const address = String(value).split("#")[0];
+      if (!/^did:ng:[A-Za-z0-9:_-]+$/.test(address)) throw Error("Invalid NextGraph document address");
+      return address;
+    };
+    const lines = (text) => {
+      const quads = new Parser({ blankNodePrefix: "" }).parse(text);
+      if (quads.some((quad4) => quad4.graph.termType !== "DefaultGraph")) throw Error("A NextGraph document holds one graph");
+      if (quads.some((quad4) => [quad4.subject, quad4.predicate, quad4.object, quad4.object.datatype].some((term) => term?.termType === "NamedNode" && /[\s<>"{}|^`\\]/.test(term.value)))) throw Error("Invalid address in RDF");
+      return new Map(quads.map((quad4) => [new Writer({ format: "N-Triples" }).quadsToString([quad4]).trim(), quad4]));
+    };
+    const block = (address, statements) => `{ GRAPH <${address}> { ${statements.join("\n")} } }`;
+    async function change(address, before, after) {
+      const old = lines(before), next = lines(after);
+      const removed = [...old].filter(([line]) => !next.has(line));
+      const added = [...next].filter(([line]) => !old.has(line)).map(([line]) => line);
+      if (removed.some(([, quad4]) => quad4.subject.termType === "BlankNode" || quad4.object.termType === "BlankNode")) {
+        throw Error("An unnamed part of this document can not be changed");
+      }
+      const steps = [];
+      if (removed.length) steps.push("DELETE DATA " + block(address, removed.map(([line]) => line)));
+      if (added.length) steps.push("INSERT DATA " + block(address, added));
+      if (steps.length) await ng.sparql_update(session.session_id, steps.join(" ;\n"), address);
+    }
+    return {
+      kind: "nextgraph",
+      async list(types) {
+        const values3 = types.map((type) => "<" + new URL(type).href + ">").join(" ");
+        const found = await ng.sparql_query(
+          session.session_id,
+          `SELECT DISTINCT ?g WHERE { GRAPH ?g { ?s a ?type } VALUES ?type { ${values3} } }`,
+          void 0,
+          store
+        );
+        return found.results.bindings.map((row) => document2(row.g.value));
+      },
+      async read(value) {
+        const address = document2(value);
+        const triples = await ng.sparql_query(
+          session.session_id,
+          `CONSTRUCT { ?s ?p ?o } WHERE { GRAPH <${address}> { ?s ?p ?o } }`,
+          void 0,
+          address
+        );
+        if (!triples.length) throw Object.assign(Error("This NextGraph document is empty or was deleted"), { gone: true });
+        return { address, text: triples.map((triple) => triple + " .").join("\n"), ownedPrefix: address.split(":v:")[0] + ":u:" };
+      },
+      async create(write) {
+        const address = document2(await ng.doc_create(session.session_id, "Graph", "data:graph", "store", void 0));
+        await change(address, "", write(address));
+        return address;
+      },
+      replace: (current, text) => change(current.address, current.text, text),
+      // NextGraph has no call to delete a document, so an empty one stays behind.
+      remove: (current) => change(current.address, current.text, "")
+    };
+  }
+
+  // ../native/src/records.js
+  function isGone(error) {
+    return error?.gone === true || error?.status === 404 || error?.status === 410 || error?.type === "NotFound";
+  }
+  var apply = (record, changes) => ({ ...record, ...structuredClone(typeof changes === "function" ? changes(structuredClone(record)) : changes) });
+  var OWN_RECORD = "#it";
+  var RDF_TYPE2 = "http://www.w3.org/1999/02/22-rdf-syntax-ns#type";
+  var key = (term) => term.termType + ":" + term.value;
+  function separate(subject, document2, Parser, { partOf = [], hasPart = [], partItems = [], describesDocument = false }) {
+    const quads = new Parser({ baseIRI: document2.address, blankNodePrefix: "" }).parse(document2.text);
+    const part = (term) => term.termType === "BlankNode" || document2.ownedPrefix && term.termType === "NamedNode" && term.value.startsWith(document2.ownedPrefix);
+    const owned = /* @__PURE__ */ new Set(["NamedNode:" + subject]);
+    const isItem = (quad4) => partItems.some(({ type, of }) => quad4.predicate.value === of && quads.some((other) => other.subject.equals(quad4.subject) && other.predicate.value === RDF_TYPE2 && other.object.value === type));
+    const linked = (quad4) => hasPart.includes(quad4.predicate.value) && quad4.object.value.startsWith(document2.address + "#");
+    for (const current of owned) {
+      for (const quad4 of quads) {
+        if (key(quad4.subject) === current && (part(quad4.object) || linked(quad4))) owned.add(key(quad4.object));
+        if (key(quad4.object) === current && (partOf.includes(quad4.predicate.value) || isItem(quad4))) owned.add(key(quad4.subject));
+      }
+    }
+    if (describesDocument) owned.add("NamedNode:" + document2.address);
+    const others = quads.filter((quad4) => quad4.graph.termType !== "DefaultGraph" || !owned.has(key(quad4.subject)));
+    return { others, entangled: others.some((quad4) => quad4.object.termType !== "Literal" && key(quad4.object) !== "NamedNode:" + subject && owned.has(key(quad4.object))) };
+  }
+  function rdfRecords({ documents, codec, Parser, Writer, onUnreadable = (address, error) => console.warn("Skipped " + address + ": " + error.message) }) {
+    const ownRecord = codec.fragment || OWN_RECORD;
+    async function open(id) {
+      const document2 = await documents.read(id);
+      const entries = codec.read(document2.text, { baseIRI: document2.address });
+      const entry = entries.find((item) => item.id === id) || (!id.includes("#") && entries.length === 1 ? entries[0] : void 0);
+      if (!entry) throw Object.assign(Error("This document does not hold the requested record"), { gone: true });
+      if (entry.error) throw entry.error;
+      return { document: document2, ...entry };
+    }
+    return {
+      backend: documents.kind,
+      async get(id) {
+        return (await open(id)).record;
+      },
+      /** One broken or foreign document must not hide the others. */
+      async getAll() {
+        const result = {};
+        for (const address of await documents.list(codec.types)) {
+          try {
+            const { text } = await documents.read(address);
+            for (const { id, record, error } of codec.read(text, { baseIRI: address })) {
+              if (error) onUnreadable(id, error);
+              else result[id] = record;
+            }
+          } catch (error) {
+            onUnreadable(address, error);
+          }
+        }
+        return result;
+      },
+      async create(record) {
+        const address = await documents.create((id) => codec.write(record, { id: id + ownRecord }), codec.types[0]);
+        return address + ownRecord;
+      },
+      async update(id, changes) {
+        const current = await open(id);
+        const next = apply(current.record, changes);
+        const text = codec.write(next, { id: current.id, text: current.document.text });
+        await documents.replace(current.document, text);
+        return codec.read(text, { baseIRI: current.document.address }).find((item) => item.id === current.id).record;
+      },
+      async delete(id) {
+        const current = await open(id);
+        const { others, entangled } = separate(current.id, current.document, Parser, codec);
+        if (others.length && (!codec.shared || entangled)) {
+          throw Error("This document also contains other data, so it is not deleted");
+        }
+        if (others.length || codec.shared && !current.id.endsWith(ownRecord)) {
+          await documents.replace(current.document, new Writer({ format: "N-Quads" }).quadsToString(others));
+        } else await documents.remove(current.document);
+      }
+    };
+  }
+  var PROPERTIES = "https://atomicdata.dev/properties/";
+  var IS_A = PROPERTIES + "isA";
+  var PARENT2 = PROPERTIES + "parent";
+  var CLASSTYPE = PROPERTIES + "classtype";
+  var NAME = PROPERTIES + "name";
+  var TABLE = "https://atomicdata.dev/classes/Table";
+  function atomicRecords({ store, table, parent, codec, onUnreadable = (address, error) => console.warn("Skipped " + address + ": " + error.message) }) {
+    const classesOf = (resource) => resource.get(IS_A) || [];
+    const labels = codec.labels || {};
+    async function labelOf(subject, { read }) {
+      try {
+        const resource = await store.getResource(subject);
+        if (!resource.error) return { subject, text: read((property) => resource.get(property)) };
+      } catch {
+      }
+      return { subject };
+    }
+    async function load(id, known = /* @__PURE__ */ new Map()) {
+      const resource = await open(id), linked = {};
+      for (const [property, label] of Object.entries(labels)) {
+        linked[property] = await Promise.all((resource.get(property) || []).map((subject) => {
+          if (!known.has(subject)) known.set(subject, labelOf(subject, label));
+          return known.get(subject);
+        }));
+      }
+      return { resource, linked };
+    }
+    const texts = (entries) => [...new Set(entries.map(({ text }) => text).filter(Boolean))];
+    const record = ({ resource, linked }) => codec.read(
+      (property) => linked[property] ? texts(linked[property]) : resource.get(property),
+      { id: resource.subject }
+    );
+    async function subjectsFor(property, wanted, current, table2) {
+      const label = labels[property], left = new Set(wanted);
+      const kept = current.filter(({ text }) => !text || wanted.includes(text));
+      for (const { text } of kept) left.delete(text);
+      const subjects = kept.map(({ subject }) => subject);
+      if (!left.size) return subjects;
+      for (const subject of await query(IS_A, label.class)) {
+        if (!left.size) break;
+        const found = await store.getResource(subject).catch(() => void 0);
+        if (!found || found.error || ![table2, parent].filter(Boolean).includes(found.get(PARENT2))) continue;
+        const text = label.read((name) => found.get(name));
+        if (left.delete(text)) subjects.push(subject);
+      }
+      for (const text of left) {
+        const made = await store.newResource({ parent: table2, isA: [label.class], propVals: label.write(text) });
+        check(made)(await made.save());
+        subjects.push(made.subject);
+      }
+      return subjects;
+    }
+    const check = (resource) => (outcome) => {
+      if (outcome === "queued" || outcome === "failed") throw Error("Atomic did not save " + resource.subject);
+    };
+    async function query(property, value) {
+      const found = /* @__PURE__ */ new Set(), pageSize = 100;
+      for (let page = 0; ; page++) {
+        const subjects = await store.query({ property, value, page, pageSize }), before = found.size;
+        for (const subject of subjects) found.add(subject);
+        if (subjects.length !== pageSize || found.size === before) return found;
+      }
+    }
+    async function open(id) {
+      const resource = await store.getResource(id);
+      if (resource.error) throw resource.error;
+      if (!classesOf(resource).includes(codec.class)) throw Error("This Atomic resource is not a " + codec.title + " row");
+      return resource;
+    }
+    async function target() {
+      if (table) return table;
+      for (const subject of await query(CLASSTYPE, codec.class)) {
+        const found = await store.getResource(subject);
+        if (!found.error && classesOf(found).includes(TABLE) && (!parent || found.get(PARENT2) === parent)) return table = subject;
+      }
+      const made = await store.newResource({ ...parent ? { parent } : {}, isA: [TABLE], propVals: { [NAME]: codec.title, [CLASSTYPE]: codec.class } });
+      check(made)(await made.save());
+      return table = made.subject;
+    }
+    let finding;
+    const findTable = () => finding || (finding = target().finally(() => {
+      finding = void 0;
+    }));
+    return {
+      backend: "atomic",
+      async get(id) {
+        return record(await load(id));
+      },
+      async getAll() {
+        const result = {}, known = /* @__PURE__ */ new Map();
+        for (const subject of await query(IS_A, codec.class)) {
+          try {
+            result[subject] = record(await load(subject, known));
+          } catch (error) {
+            onUnreadable(subject, error);
+          }
+        }
+        return result;
+      },
+      async create(value) {
+        const propVals = codec.write(value), table2 = await findTable();
+        for (const property of Object.keys(labels)) {
+          if (propVals[property]) propVals[property] = await subjectsFor(property, propVals[property], [], table2);
+        }
+        const made = await store.newResource({ parent: table2, isA: [codec.class], propVals });
+        check(made)(await made.save());
+        return made.subject;
+      },
+      async update(id, changes) {
+        const current = await load(id), { resource } = current, before = record(current);
+        const old = codec.write(before), next = codec.write(apply(before, changes));
+        let changed = false;
+        for (const property of codec.properties) {
+          if (JSON.stringify(old[property]) === JSON.stringify(next[property])) continue;
+          codec.checkChange?.(property, (name) => resource.get(name));
+          changed = true;
+          const value = labels[property] ? await subjectsFor(property, next[property] || [], current.linked[property], resource.get(PARENT2)) : next[property];
+          if (value === void 0 || labels[property] && !value.length) await resource.remove(property);
+          else await resource.set(property, value);
+        }
+        if (changed) check(resource)(await resource.save());
+        return record(await load(id));
+      },
+      async delete(id) {
+        await (await open(id)).destroy();
+      }
+    };
+  }
+
+  // ../native/src/fields.js
+  var RDF_TYPE3 = "http://www.w3.org/1999/02/22-rdf-syntax-ns#type";
+  var XSD2 = "http://www.w3.org/2001/XMLSchema#";
+  var isEmpty = (value) => value === void 0 || value === null || value === false || (typeof value === "object" ? !Object.keys(value).length : value === "");
+  var same = (left, right) => JSON.stringify(left) === JSON.stringify(right);
+  var isWebAddress = (value) => /^https?:\/\/\S+$/i.test(value) && URL.canParse(value);
+  var iri = (value) => value.replace(/[\s<>"{}|^`\\]/g, (character) => encodeURIComponent(character));
+  var CRDT = ["https://vocab.noeldemartin.com/crdt/", "http://soukai-solid.com/crdt/"];
+  var soukai = {
+    partOf: CRDT.map((terms) => terms + "resource"),
+    createdAt: CRDT.map((terms) => terms + "createdAt"),
+    updatedAt: CRDT.map((terms) => terms + "updatedAt"),
+    /** Such an app builds the record again from its edits, so a change that is not one of them would get lost. */
+    checkChange(parts) {
+      if (parts.some(({ predicate, object }) => predicate.value === RDF_TYPE3 && CRDT.some((terms) => object.value.startsWith(terms) && object.value !== terms + "Metadata"))) {
+        throw Error("Another app keeps the edit history of this record. Change it there.");
+      }
+    }
+  };
+  function fieldsCodec({
+    types,
+    fields,
+    partOf = [],
+    check = (record) => record,
+    skip = () => false,
+    checkChange = () => {
+    },
+    shared = false
+  }, { Parser, Writer, DataFactory: DataFactory2 }) {
+    const { namedNode: namedNode5, literal: literal2, quad: statement } = DataFactory2;
+    const parse2 = (text, baseIRI) => new Parser({ baseIRI, blankNodePrefix: "" }).parse(text);
+    function partsOf(id, quads) {
+      return new Set(quads.filter((quad4) => partOf.includes(quad4.predicate.value) && quad4.object.value === id).map((quad4) => quad4.subject.value));
+    }
+    function statementsOf(id, { predicates }, quads) {
+      const subjects = [id, ...partsOf(id, quads)];
+      const rank = ({ subject, predicate, object }) => [subjects.indexOf(subject.value), predicates.indexOf(predicate.value), object.language || "", object.value];
+      return quads.filter((quad4) => subjects.includes(quad4.subject.value) && predicates.includes(quad4.predicate.value) && quad4.object.termType !== "BlankNode").map((quad4) => ({ quad: quad4, rank: rank(quad4) })).sort((left, right) => {
+        const at = left.rank.findIndex((value, index) => value !== right.rank[index]);
+        return at < 0 ? 0 : left.rank[at] < right.rank[at] ? -1 : 1;
+      }).map((item) => item.quad);
+    }
+    const isLiteral2 = (term2) => term2.termType === "Literal";
+    function stepsOf(id, { predicates, steps }, quads) {
+      const of = (node, predicate) => quads.find((quad4) => quad4.subject.equals(node) && quad4.predicate.value === predicate && isLiteral2(quad4.object));
+      return quads.filter((quad4) => quad4.subject.value === id && predicates.includes(quad4.predicate.value)).map((link) => {
+        if (isLiteral2(link.object)) return { link, text: link.object.value, at: Infinity };
+        const position = of(link.object, steps.position), at = Number(position?.object.value ?? NaN);
+        return { link, text: of(link.object, steps.text)?.object.value, position, at: Number.isNaN(at) ? Infinity : at };
+      }).sort((left, right) => left.at === right.at ? 0 : left.at - right.at);
+    }
+    function changeSteps(quads, id, field4, value = [], graph) {
+      const { steps, predicates } = field4, left = stepsOf(id, field4, quads);
+      if (left.length === 1 && isLiteral2(left[0].link.object) && value.length === 1) {
+        return quads.map((quad4) => quad4 === left[0].link ? statement(quad4.subject, quad4.predicate, literal2(value[0]), quad4.graph) : quad4);
+      }
+      const added = [], dropped = /* @__PURE__ */ new Set();
+      value.forEach((text, index) => {
+        const position = (node2) => statement(node2, namedNode5(steps.position), literal2(String(index + 1), namedNode5(XSD2 + "integer")), graph);
+        const at = left.findIndex((step) => step.text === text && !isLiteral2(step.link.object));
+        if (at >= 0) {
+          const [kept] = left.splice(at, 1);
+          if (kept.at === index + 1) return;
+          if (kept.position) dropped.add(kept.position);
+          added.push(position(kept.link.object));
+          return;
+        }
+        const node = namedNode5(id.split("#")[0] + "#" + crypto.randomUUID());
+        added.push(
+          statement(namedNode5(id), namedNode5(predicates[0]), node, graph),
+          statement(node, namedNode5(RDF_TYPE3), namedNode5(steps.type), graph),
+          statement(node, namedNode5(steps.text), literal2(text), graph),
+          position(node)
+        );
+      });
+      const removed = left.filter((step) => step.text !== void 0);
+      const nodes2 = new Set(removed.filter((step) => !isLiteral2(step.link.object)).map((step) => step.link.object.value));
+      for (const node of [...nodes2]) for (const part of partsOf(node, quads)) nodes2.add(part);
+      for (const { link } of removed) dropped.add(link);
+      return [...quads.filter((quad4) => !dropped.has(quad4) && !nodes2.has(quad4.subject.value)), ...added];
+    }
+    const isType = (node, type, quads) => quads.some((quad4) => quad4.subject.equals(node) && quad4.predicate.value === RDF_TYPE3 && quad4.object.value === type);
+    function itemsOf(id, { items, predicates }, quads) {
+      const compare = (left, right) => left < right ? -1 : left > right ? 1 : 0;
+      const rank = (item) => JSON.stringify([...Object.keys(items.fields).map((name) => item[name] ?? ""), item.id]);
+      const found = items.of ? quads.filter((quad4) => quad4.predicate.value === items.of && quad4.object.value === id && quad4.subject.termType === "NamedNode" && isType(quad4.subject, items.type, quads)).map((link) => ({ link, node: link.subject, item: { id: link.subject.value, ...recordOf(link.subject.value, quads, items.fields) } })) : quads.filter((quad4) => quad4.subject.value === id && predicates.includes(quad4.predicate.value)).flatMap((link) => {
+        const node = link.object, { value } = items.fields;
+        if (items.type && ![].concat(items.type).some((type) => isType(node, type, quads))) return [];
+        if (isLiteral2(node) || value?.scheme && node.value.startsWith(value.scheme)) return [{ link, item: { value: textOf(node, value) } }];
+        const item = recordOf(node.value, quads, items.fields);
+        return Object.keys(item).length ? [{ link, node, item: node.termType === "BlankNode" ? item : { id: node.value, ...item } }] : [];
+      });
+      return found.sort((left, right) => compare(rank(left.item), rank(right.item)));
+    }
+    function changeItems(quads, id, field4, value = [], graph) {
+      const { items } = field4, left = itemsOf(id, field4, quads);
+      for (const wanted of value) {
+        const { id: known, ...item } = wanted;
+        const unknown = Object.keys(item).find((name) => !Object.hasOwn(items.fields, name) && item[name] !== void 0);
+        if (unknown) throw Error('This format has no place for "' + unknown + '"');
+        const at = left.findIndex((entry) => known ? entry.item.id === known : !entry.item.id && same(entry.item, item));
+        const [found] = at < 0 ? [] : left.splice(at, 1);
+        if (found && !known) continue;
+        const before = found?.item || {}, node = found ? known : id.split("#")[0] + "#" + crypto.randomUUID();
+        if (!found) {
+          quads = [
+            ...quads,
+            ...items.type ? [statement(namedNode5(node), namedNode5(RDF_TYPE3), namedNode5([].concat(items.type)[0]), graph)] : [],
+            items.of ? statement(namedNode5(node), namedNode5(items.of), namedNode5(id), graph) : statement(namedNode5(id), namedNode5(field4.predicates[0]), namedNode5(node), graph)
+          ];
+        }
+        for (const [name, part] of Object.entries(items.fields)) {
+          if (!same(before[name], item[name] || void 0)) quads = change(quads, node, part, item[name] || void 0, graph);
+        }
+      }
+      const links2 = new Set(left.map(({ link }) => link));
+      const removed = new Set(left.flatMap(({ node }) => node ? [node.value, ...partsOf(node.value, quads)] : []));
+      return quads.filter((quad4) => !links2.has(quad4) && !removed.has(quad4.subject.value));
+    }
+    function textOf({ value }, field4) {
+      if (!field4?.scheme || !value.startsWith(field4.scheme)) return value;
+      const text = value.slice(field4.scheme.length);
+      try {
+        return decodeURIComponent(text);
+      } catch {
+        return text;
+      }
+    }
+    const readers = {
+      day: (value) => value.slice(0, 10),
+      boolean: (value) => value === "true" || value === "1",
+      integer: Number,
+      choice: (value, { choices }) => Object.keys(choices).find((name) => choices[name] === value)
+    };
+    function valueOf(id, field4, quads) {
+      var _a;
+      if (field4.items) {
+        const items = itemsOf(id, field4, quads).map(({ item }) => item);
+        return items.length ? items : void 0;
+      }
+      if (field4.steps) {
+        const texts = stepsOf(id, field4, quads).map((step) => step.text).filter((text) => text !== void 0);
+        return texts.length ? texts : void 0;
+      }
+      if (field4.as === "texts") {
+        const found = {};
+        for (const { object } of statementsOf(id, field4, quads)) if (isLiteral2(object)) found[_a = object.language || "und"] ?? (found[_a] = object.value);
+        return isEmpty(found) ? void 0 : found;
+      }
+      const values3 = [...new Set(statementsOf(id, field4, quads).map((quad4) => textOf(quad4.object, field4)))];
+      if (field4.many) return values3.length ? values3 : void 0;
+      return values3.length && readers[field4.as] ? readers[field4.as](values3[0], field4) : values3[0];
+    }
+    function recordOf(id, quads, of = fields) {
+      return Object.fromEntries(Object.entries(of).map(([name, field4]) => [name, valueOf(id, field4, quads)]).filter(([, value]) => value !== void 0));
+    }
+    function term(value, { as = "text", scheme, choices }, before) {
+      if (as === "choice") {
+        if (!Object.hasOwn(choices, value)) throw Error("Choose one of " + Object.keys(choices).join(", "));
+        return namedNode5(choices[value]);
+      }
+      if (as === "boolean" || as === "integer") return literal2(String(value), namedNode5(XSD2 + as));
+      if (scheme) return namedNode5(iri(scheme + value.replaceAll("%", "%25")));
+      if (as === "link" && before?.termType === "Literal") return literal2(value, before.datatype);
+      if (as === "link" || as === "topic" && isWebAddress(value)) return namedNode5(iri(value));
+      if (as === "day" && before?.datatype?.value !== XSD2 + "date") return literal2(value + "T00:00:00.000Z", namedNode5(XSD2 + "dateTime"));
+      if (before?.termType === "Literal") return literal2(value, before.language || before.datatype);
+      return as === "date" ? literal2(value, namedNode5(XSD2 + "dateTime")) : literal2(value);
+    }
+    function changeTexts(quads, id, field4, value = {}, graph) {
+      const wanted = new Map(Object.entries(value).map(([language, text]) => [language === "und" ? "" : language.toLowerCase(), text]));
+      const current = new Set(statementsOf(id, field4, quads).filter((quad4) => isLiteral2(quad4.object)));
+      const kept = quads.flatMap((quad4) => {
+        if (!current.has(quad4)) return [quad4];
+        const language = quad4.object.language.toLowerCase(), text = wanted.get(language);
+        if (!wanted.delete(language)) return [];
+        return [text === quad4.object.value ? quad4 : statement(quad4.subject, quad4.predicate, literal2(text, language || void 0), quad4.graph)];
+      });
+      return [...kept, ...[...wanted].map(([language, text]) => statement(namedNode5(id), namedNode5(field4.predicates[0]), literal2(text, language || void 0), graph))];
+    }
+    function change(quads, id, field4, value, graph) {
+      if (field4.as === "texts") return changeTexts(quads, id, field4, value, graph);
+      if (field4.steps) return changeSteps(quads, id, field4, value, graph);
+      if (field4.items) return changeItems(quads, id, field4, value, graph);
+      const current = statementsOf(id, field4, quads);
+      const add = (text, predicate = field4.predicates[0]) => statement(namedNode5(id), namedNode5(predicate), term(text, field4), graph);
+      if (field4.many) {
+        const wanted = new Set(value || []), had = new Set(current.map((quad4) => quad4.object.value));
+        const removed = new Set(current.filter((quad4) => !wanted.has(quad4.object.value)));
+        return [
+          ...quads.filter((quad4) => !removed.has(quad4)),
+          ...[...wanted].filter((text) => !had.has(text)).map((text) => add(text, current[0]?.predicate.value))
+        ];
+      }
+      if (value === void 0) return quads.filter((quad4) => !current.includes(quad4));
+      if (!current.length) return [...quads, add(value)];
+      const [{ object: old }] = current;
+      return quads.map((quad4) => current.includes(quad4) && quad4.object.value === old.value ? statement(quad4.subject, quad4.predicate, term(value, field4, quad4.object), quad4.graph) : quad4);
+    }
+    return {
+      types,
+      fields,
+      partOf,
+      shared,
+      partItems: Object.values(fields).flatMap((field4) => field4.items?.of ? [field4.items] : []),
+      hasPart: Object.values(fields).flatMap((field4) => field4.steps || field4.items && !field4.items.of ? field4.predicates : []),
+      read(text, { baseIRI }) {
+        const quads = parse2(text, baseIRI);
+        const subjects = new Set(quads.filter((quad4) => quad4.predicate.value === RDF_TYPE3 && types.includes(quad4.object.value) && quad4.subject.termType === "NamedNode").map((quad4) => quad4.subject.value));
+        return [...subjects].flatMap((id) => {
+          const record = recordOf(id, quads);
+          if (skip(record)) return [];
+          try {
+            return [{ id, record: check(record) }];
+          } catch (error) {
+            return [{ id, error }];
+          }
+        });
+      },
+      /** `added`: the record is new in a document that exists. */
+      write(record, { id, text, added = false }) {
+        const unknown = Object.keys(record).find((name) => !Object.hasOwn(fields, name) && record[name] !== void 0);
+        if (unknown) throw Error('This format has no place for "' + unknown + '"');
+        check(record);
+        let quads = text === void 0 ? [statement(namedNode5(id), namedNode5(RDF_TYPE3), namedNode5(types[0]))] : parse2(text, id.split("#")[0]);
+        if (added) quads.push(statement(namedNode5(id), namedNode5(RDF_TYPE3), namedNode5(types[0])));
+        const type = quads.find((quad4) => quad4.subject.value === id && quad4.predicate.value === RDF_TYPE3 && types.includes(quad4.object.value));
+        if (!type) throw Error("This document does not hold the record");
+        const inside = Object.values(fields).flatMap((field4) => field4.steps ? stepsOf(id, field4, quads).map((step) => step.link.object.value) : field4.items ? itemsOf(id, field4, quads).flatMap(({ node }) => node ? [node.value] : []) : []);
+        const parts = new Set([id, ...inside].flatMap((item) => [...partsOf(item, quads)]));
+        checkChange(quads.filter((quad4) => parts.has(quad4.subject.value)));
+        const before = recordOf(id, quads);
+        for (const [name, field4] of Object.entries(fields)) {
+          const value = isEmpty(record[name]) ? void 0 : record[name];
+          if (!same(before[name], value)) quads = change(quads, id, field4, value, type.graph);
+        }
+        return new Writer({ format: "N-Quads" }).quadsToString(quads);
+      }
+    };
+  }
+
+  // ../native/src/offline.js
+  var DATE = /^\d{4}-\d\d-\d\dT[\d:.]+(?:Z|[+-]\d\d:\d\d)$/;
+  var ordered = (value) => Array.isArray(value) ? value.map(ordered) : value && typeof value === "object" ? Object.fromEntries(Object.keys(value).filter((key2) => value[key2] !== void 0).sort().map((key2) => [key2, ordered(value[key2])])) : (
+    // A server may write the same time in another way.
+    typeof value === "string" && DATE.test(value) ? new Date(value).toISOString() : value
+  );
+  var same2 = (one, other) => JSON.stringify(ordered(one)) === JSON.stringify(ordered(other));
+  var merge2 = (record, changes) => Object.fromEntries(Object.entries({ ...record, ...changes }).filter(([, value]) => value !== void 0));
+  var ChangedTwice = class extends Error {
+  };
+  function offlineRecords({
+    records,
+    keep,
+    identity,
+    keepBoth = identity,
+    unordered = [],
+    asCopy = (record) => record,
+    onChange = () => {
+    },
+    unreadable = () => [],
+    exclusive = inOrder()
+  }) {
+    const visible = (entry) => !entry || entry.deleted ? void 0 : entry.local || entry.base;
+    const unsent = (entry) => Boolean(entry.local || entry.deleted);
+    const sorted = (name, value) => unordered.includes(name) && Array.isArray(value) ? [...value].sort() : value;
+    const equal = (one, other, name) => same2(sorted(name, one[name]), sorted(name, other[name]));
+    const isSame = (one, other) => identity.every((name) => equal(one, other, name));
+    const difference2 = (before, after) => Object.fromEntries([.../* @__PURE__ */ new Set([...Object.keys(before), ...Object.keys(after)])].filter((name) => !equal(before, after, name)).map((name) => [name, after[name]]));
+    const newId = () => "new:" + crypto.randomUUID();
+    async function change(id, update, origin) {
+      let before;
+      const entry = await keep.change(id, (current) => {
+        before = visible(current);
+        return update(current);
+      });
+      if (!same2(before ?? null, visible(entry) ?? null)) onChange({ id, record: visible(entry), origin });
+      return entry;
+    }
+    const settle = (id, nativeId, sent, stored) => change(id, (entry) => {
+      if (!entry) return void 0;
+      const later = entry.local ? difference2(sent, entry.local) : {};
+      return {
+        id,
+        nativeId,
+        base: stored,
+        ...entry.deleted && { deleted: true },
+        ...Object.keys(later).length && { local: merge2(stored, later) }
+      };
+    }, "storage");
+    const recognise = (id, nativeId, stored) => change(id, (entry) => entry && {
+      id,
+      nativeId,
+      base: stored,
+      local: entry.local,
+      ...entry.deleted && { deleted: true }
+    }, "storage");
+    async function sendNew(entry) {
+      const { id, local, tried } = entry;
+      if (!local) return;
+      let nativeId;
+      if (tried) {
+        const known = new Set((await keep.all()).map((item) => item.nativeId));
+        nativeId = Object.entries(await records.getAll()).find(([key2, record]) => !known.has(key2) && isSame(record, local))?.[0];
+      }
+      if (nativeId) {
+        await recognise(id, nativeId, await records.get(nativeId));
+        await sendChanges(await keep.get(id));
+        return;
+      }
+      await keep.change(id, (current) => current && { ...current, tried: true });
+      nativeId = await records.create(local);
+      await keep.change(id, (current) => current && { ...current, nativeId, base: local });
+      await settle(id, nativeId, local, await records.get(nativeId));
+    }
+    async function sendChanges({ id, nativeId, base, local }) {
+      const mine = difference2(base, local);
+      try {
+        const stored = await records.update(nativeId, (current) => {
+          const theirs = difference2(base, current);
+          if (keepBoth.some((name) => name in mine && name in theirs && !equal(mine, theirs, name))) throw new ChangedTwice();
+          return mine;
+        });
+        await settle(id, nativeId, local, stored);
+      } catch (error) {
+        if (error instanceof ChangedTwice) {
+          const theirs = await records.get(nativeId), other = "other:" + nativeId;
+          await change(other, () => ({ id: other, nativeId, base: theirs }), "storage");
+          await change(id, (entry) => entry && { id, local: asCopy(entry.local || local), copyOf: nativeId }, "storage");
+          await sendNew({ id, local: (await keep.get(id)).local });
+        } else if (isGone(error)) {
+          await change(id, (entry) => entry && { id, local: entry.local || local }, "storage");
+          await sendNew({ id, local: (await keep.get(id)).local });
+        } else throw error;
+      }
+    }
+    async function sendDelete({ id, nativeId, base }) {
+      try {
+        if (!Object.keys(difference2(base, await records.get(nativeId))).length) await records.delete(nativeId);
+        else {
+          await change(id, () => ({ id, nativeId, base }), "storage");
+          return;
+        }
+      } catch (error) {
+        if (!isGone(error)) throw error;
+      }
+      await change(id, () => void 0, "storage");
+    }
+    async function receive() {
+      const stored = await records.getAll();
+      const skipped = unreadable();
+      const known = /* @__PURE__ */ new Set();
+      for (const entry of await keep.all()) {
+        const { id, nativeId } = entry;
+        if (!nativeId) continue;
+        known.add(nativeId);
+        if (nativeId in stored) {
+          await change(id, (current) => current && !unsent(current) ? { id, nativeId, base: stored[nativeId] } : current, "storage");
+        } else if (!unsent(entry) && !skipped.some((address) => nativeId.split("#")[0] === address.split("#")[0])) {
+          try {
+            await records.get(nativeId);
+          } catch (error) {
+            if (isGone(error)) await change(id, (current) => current && unsent(current) ? current : void 0, "storage");
+          }
+        }
+      }
+      for (const [nativeId, base] of Object.entries(stored)) {
+        if (known.has(nativeId)) continue;
+        const mine = (await keep.all()).find((entry) => entry.tried && !entry.nativeId && entry.local && isSame(base, entry.local));
+        if (mine) await recognise(mine.id, nativeId, base);
+        else await change(nativeId, (current) => current || { id: nativeId, nativeId, base }, "storage");
+      }
+    }
+    async function run(all) {
+      const failed = /* @__PURE__ */ new Map();
+      for (const entry of (await keep.all()).filter(unsent)) {
+        try {
+          if (entry.deleted && !entry.nativeId) all = true;
+          else if (entry.deleted) await sendDelete(entry);
+          else await (entry.nativeId ? sendChanges(entry) : sendNew(entry));
+        } catch (error) {
+          failed.set(entry.id, error.message);
+        }
+      }
+      if (!all && !failed.size) return;
+      await receive();
+      for (const entry of (await keep.all()).filter((item) => item.deleted && !failed.has(item.id))) {
+        await (entry.nativeId ? sendDelete(entry) : change(entry.id, () => void 0, "storage"));
+      }
+      for (const [id, error] of failed) {
+        await change(id, (current) => {
+          if (!current) return void 0;
+          const { deleted, ...rest } = current;
+          return { ...rest, error };
+        }, "storage");
+      }
+    }
+    const list = async () => (await keep.all()).filter(visible).map((entry) => ({
+      id: entry.id,
+      nativeId: entry.nativeId,
+      record: visible(entry),
+      unsent: unsent(entry),
+      ...entry.copyOf && { copyOf: entry.copyOf },
+      ...entry.error && { error: entry.error }
+    }));
+    return {
+      /** [{id, nativeId, record, unsent, error?, copyOf?}]. `id` stays the same on this device; other devices know `nativeId`. */
+      list,
+      async get(id) {
+        return visible(await keep.get(id));
+      },
+      async create(record) {
+        const id = newId();
+        await change(id, () => ({ id, local: structuredClone(record) }), "device");
+        return id;
+      },
+      async update(id, changes) {
+        return visible(await change(id, (entry) => {
+          if (!visible(entry)) throw Error("This record no longer exists");
+          const { error, ...rest } = entry;
+          return { ...rest, local: merge2(visible(entry), structuredClone(changes)) };
+        }, "device"));
+      },
+      async delete(id) {
+        await change(id, (entry) => entry && (entry.nativeId || entry.tried) ? { ...entry, deleted: true } : void 0, "device");
+      },
+      /** Gives up a change that was not sent, such as one that the storage refuses. One that was never saved is then gone. */
+      async revert(id) {
+        await change(id, ({ nativeId, base } = {}) => nativeId && { id, nativeId, base }, "device");
+      },
+      /** How many changes are waiting, deleted records included. */
+      async unsent() {
+        return (await keep.all()).filter(unsent).length;
+      },
+      /** Sends what is waiting. Rejects without a connection. */
+      send: () => exclusive(() => run(false)),
+      /** Sends what is waiting and then reads what is new. Rejects without a connection. */
+      sync: () => exclusive(() => run(true)),
+      /**
+       * Stores a record from elsewhere, and resolves with its id once it was read
+       * back complete. The caller may only then delete the original. It rejects,
+       * and leaves no copy, if the storage can not hold a field. `except` names the
+       * fields that the caller keeps in another way.
+       */
+      async adopt(record, { except = [] } = {}) {
+        const wanted = merge2(record, Object.fromEntries(except.map((name) => [name, void 0])));
+        const holds = (found) => found && Object.keys(wanted).every((name) => equal(found, wanted, name));
+        const saved = (await keep.all()).find((entry) => entry.nativeId && !unsent(entry) && holds(entry.base));
+        if (saved) return saved.id;
+        const id = newId();
+        await exclusive(async () => {
+          await keep.change(id, () => ({ id, local: structuredClone(wanted) }));
+          const drop = async () => {
+            const { nativeId } = await keep.get(id) || {};
+            if (nativeId) await records.delete(nativeId);
+            await keep.change(id, () => void 0);
+          };
+          try {
+            await sendNew({ id, local: wanted });
+            const { base } = await keep.get(id);
+            const lost = Object.keys(wanted).filter((name) => !equal(base, wanted, name));
+            if (lost.length) throw Object.assign(Error("This storage can not hold: " + lost.join(", ")), { lost });
+          } catch (error) {
+            await drop();
+            throw error;
+          }
+        });
+        onChange({ id, record: visible(await keep.get(id)), origin: "device" });
+        return id;
+      },
+      /** Forgets what is safely stored elsewhere, for when a person disconnects. Unsent changes stay for the next time. */
+      async clear() {
+        for (const entry of await keep.all()) await keep.change(entry.id, (current) => current && unsent(current) ? current : void 0);
+      }
+    };
+  }
+  function inOrder() {
+    let last = Promise.resolve();
+    return (task) => {
+      const result = last.then(task);
+      last = result.catch(() => {
+      });
+      return result;
+    };
+  }
+  function indexedDBKeep(account, { name = "native-records", indexedDB = globalThis.indexedDB } = {}) {
+    let opening;
+    const open = () => opening || (opening = new Promise((resolve, reject) => {
+      const request = indexedDB.open(name, 1);
+      request.onupgradeneeded = () => request.result.createObjectStore("entries");
+      request.onsuccess = () => {
+        request.result.onversionchange = () => {
+          request.result.close();
+          opening = void 0;
+        };
+        request.result.onclose = () => {
+          opening = void 0;
+        };
+        resolve(request.result);
+      };
+      request.onerror = () => {
+        opening = void 0;
+        reject(request.error);
+      };
+    }));
+    async function transaction(mode, work) {
+      const database = await open();
+      return new Promise((resolve, reject) => {
+        const running = database.transaction("entries", mode);
+        let result, failure;
+        running.oncomplete = () => resolve(result);
+        running.onabort = () => reject(failure || running.error);
+        work(running.objectStore("entries"), (value) => {
+          result = value;
+        }, (error) => {
+          failure = error;
+          running.abort();
+        });
+      });
+    }
+    return {
+      all: () => transaction("readonly", (entries, done) => {
+        const range = globalThis.IDBKeyRange.bound([account], [account, []]);
+        entries.getAll(range).onsuccess = (event) => done(event.target.result);
+      }),
+      get: (id) => transaction("readonly", (entries, done) => {
+        entries.get([account, id]).onsuccess = (event) => done(event.target.result);
+      }),
+      change: (id, update) => transaction("readwrite", (entries, done, fail) => {
+        entries.get([account, id]).onsuccess = (event) => {
+          try {
+            const next = update(event.target.result);
+            if (next) entries.put(next, [account, id]);
+            else entries.delete([account, id]);
+            done(next || void 0);
+          } catch (error) {
+            fail(error);
+          }
+        };
+      })
+    };
+  }
+
+  // ../native/src/session.js
+  async function nativeConnection(remoteStorage) {
+    const { backend } = remoteStorage;
+    if (backend === "solid") {
+      const session = remoteStorage.solid.getSession(), root = remoteStorage.solid.getPodURL();
+      if (!session?.info.isLoggedIn || !root) return void 0;
+      const { webId } = session.info;
+      return { account: JSON.stringify([backend, webId, root]), connection: { backend, webId, root, async fetch(...request) {
+        const response = await session.fetch(...request);
+        if (response.status === 401) throw Error("Your Solid login has ended. Connect again.");
+        return response;
+      } } };
+    }
+    if (!["lws", "nextgraph", "atomic"].includes(backend)) return void 0;
+    const connection = await remoteStorage[backend].getNativeConnection();
+    const place = { lws: () => connection.root, nextgraph: () => connection.session.private_store_id, atomic: () => connection.parent };
+    return { account: JSON.stringify([backend, place[backend]()]), connection };
+  }
+  function nativeSession(remoteStorage, {
+    name,
+    open,
+    identity,
+    keepBoth,
+    unordered,
+    asCopy,
+    onChange,
+    onStatus = () => {
+    },
+    every = 3e5,
+    keepFor = indexedDBKeep,
+    storage = globalThis.localStorage
+  }) {
+    const remembered = "native-records:" + name;
+    let current, generation = 0, timer, soon;
+    async function report() {
+      const mine = current;
+      const entries = mine ? await mine.records.list() : [];
+      if (mine !== current) return;
+      onStatus({
+        connected: Boolean(mine?.live),
+        syncing: Boolean(mine?.running),
+        unsent: await mine?.records.unsent() ?? 0,
+        errors: entries.filter((entry) => entry.error).map(({ id, error }) => ({ id, error })),
+        error: mine?.error
+      });
+    }
+    function select(backend, account) {
+      const mine = { backend, account, live: void 0, skipped: [] };
+      const remote = (method) => async (...parameters) => {
+        if (!mine.live) throw Error("Not connected");
+        if (method === "getAll") mine.skipped = [];
+        return mine.live[method](...parameters);
+      };
+      const locks = globalThis.navigator?.locks;
+      mine.records = offlineRecords({
+        records: Object.fromEntries(["get", "getAll", "create", "update", "delete"].map((method) => [method, remote(method)])),
+        keep: keepFor(account),
+        identity,
+        keepBoth,
+        unordered,
+        asCopy,
+        unreadable: () => mine.skipped,
+        ...locks && { exclusive: (task) => locks.request("native " + account, task) },
+        onChange(event) {
+          if (mine !== current) return;
+          if (event.origin === "device") sendSoon();
+          tabs?.postMessage({ account, event: { ...event, origin: "storage" } });
+          onChange?.(event);
+        }
+      });
+      return mine;
+    }
+    function sync(all = true) {
+      const mine = current;
+      if (!mine?.live) return Promise.resolve();
+      if (mine.running) {
+        mine.again = true;
+        mine.all || (mine.all = all);
+        return mine.running;
+      }
+      mine.all = all;
+      mine.running = (async () => {
+        do {
+          const complete = mine.all;
+          mine.again = mine.all = false;
+          try {
+            await (complete ? mine.records.sync() : mine.records.send());
+            mine.error = void 0;
+          } catch (error) {
+            mine.error = error.message;
+          }
+        } while (mine.again && !mine.error && mine === current);
+      })().finally(() => {
+        mine.running = void 0;
+        return report();
+      });
+      report();
+      return mine.running;
+    }
+    const sendSoon = () => {
+      clearTimeout(soon);
+      soon = setTimeout(() => sync(false), 1e3);
+    };
+    async function leave() {
+      const mine = current;
+      current = void 0;
+      storage?.removeItem(remembered);
+      if (mine) {
+        mine.live = void 0;
+        await mine.running;
+        await mine.records.clear();
+      }
+    }
+    async function connected() {
+      const turn = ++generation;
+      let found, failure;
+      try {
+        found = await nativeConnection(remoteStorage);
+      } catch (error) {
+        failure = error.message;
+      }
+      if (turn !== generation) return;
+      if (failure) {
+        onStatus({ connected: false, syncing: false, unsent: 0, errors: [], error: failure });
+        return;
+      }
+      const account = found && name + " " + found.account;
+      if (current && current.account !== account) await leave();
+      if (turn !== generation) return;
+      if (!found) {
+        await report();
+        return;
+      }
+      const { backend } = found.connection;
+      const mine = current || (current = select(backend, account));
+      mine.live = open({ ...found.connection, onUnreadable(address, error) {
+        mine.skipped.push(address);
+        console.warn("Skipped " + address + ": " + error.message);
+      } });
+      storage?.setItem(remembered, JSON.stringify({ backend, account }));
+      clearInterval(timer);
+      timer = setInterval(returned, every);
+      await sync();
+    }
+    async function disconnected() {
+      generation++;
+      clearInterval(timer);
+      clearTimeout(soon);
+      await leave();
+      await report();
+    }
+    const returned = () => {
+      if (!globalThis.document?.hidden) sync();
+    };
+    const listeners = [["connected", connected], ["disconnected", disconnected]];
+    for (const [event, listener] of listeners) remoteStorage.on(event, listener);
+    globalThis.addEventListener?.("online", returned);
+    const tabs = globalThis.BroadcastChannel && globalThis.document ? new BroadcastChannel(remembered) : void 0;
+    if (tabs) tabs.onmessage = ({ data }) => {
+      if (current?.account === data.account) onChange?.(data.event);
+    };
+    globalThis.document?.addEventListener("visibilitychange", returned);
+    const last = JSON.parse(storage?.getItem(remembered) || "null");
+    if (last && last.backend === remoteStorage.backend) current = select(last.backend, last.account);
+    const ready = remoteStorage.connected ? connected() : report();
+    return {
+      /** The records of the account: list, get, create, update, delete and adopt. Undefined for other storages. */
+      get current() {
+        return current?.records;
+      },
+      get backend() {
+        return current?.backend;
+      },
+      ready,
+      sync: () => sync(),
+      close() {
+        generation++;
+        clearInterval(timer);
+        clearTimeout(soon);
+        current = void 0;
+        for (const [event, listener] of listeners) remoteStorage.removeEventListener(event, listener);
+        globalThis.removeEventListener?.("online", returned);
+        tabs?.close();
+        globalThis.document?.removeEventListener("visibilitychange", returned);
+      }
+    };
+  }
+
+  // ../native/src/index.js
+  var READS = ["get", "getAll"];
+  function openDocuments(connection, folder, N3) {
+    const backends = {
+      solid: () => solidDocuments({ container: new URL(folder, connection.root).href, ...connection }, N3),
+      lws: () => lwsDocuments(connection, N3),
+      nextgraph: () => nextgraphDocuments(connection, N3)
+    };
+    if (connection.backend === "atomic") throw Error("Atomic has no published type for this data yet");
+    if (!Object.hasOwn(backends, connection.backend)) throw Error("This storage has no data format of its own");
+    return backends[connection.backend]();
+  }
+  function withPermission(records, permission) {
+    return Object.fromEntries(Object.entries(records).map(([name, value]) => [name, typeof value !== "function" ? value : async (...parameters) => {
+      if (!permission(READS.includes(name) ? "r" : "rw")) throw Error("This app has no permission for this data");
+      return value(...parameters);
+    }]));
+  }
+  function openNative(connection, type, { N3, permission = () => true }) {
+    const { onUnreadable } = connection;
+    if (connection.backend === "atomic" && type.atomic) {
+      return withPermission(atomicRecords({ ...connection, codec: type.atomic, onUnreadable }), permission);
+    }
+    const documents = openDocuments(connection, type.folder, N3);
+    return withPermission(rdfRecords({
+      documents: type.solid && documents.kind === "solid" ? type.solid(documents, N3) : documents,
+      codec: type.rdf,
+      Parser: N3.Parser,
+      Writer: N3.Writer,
+      onUnreadable
+    }), permission);
+  }
+
+  // ../calendar/vanilla/src/native.js
+  var HTTP_SCHEMA = "http://schema.org/";
+  function withoutRdf(sources) {
+    const { rdf: rdf3, ...rest } = sources || {};
+    return rest;
+  }
+  function calendarRdfCodec({ fromRDF, toRDF }, { Parser, Writer, DataFactory: DataFactory2 }) {
+    return {
+      types: [ICAL + "Vevent", SCHEMA + "Event", HTTP_SCHEMA + "Event"],
+      read(text, options) {
+        return fromRDF(text, options).map((event) => ({
+          id: event.sources.rdf.subject.value,
+          record: { ...event, sources: withoutRdf(event.sources) }
+        }));
+      },
+      write(event, { id, text }) {
+        const current = text === void 0 ? void 0 : fromRDF(text, { baseIRI: id.split("#")[0] }).find((item) => item.sources.rdf.subject.value === id);
+        if (text !== void 0 && !current) throw Error("This document does not hold the event");
+        const sources = current ? current.sources : withoutRdf(event.sources);
+        const quads = new Parser({ format: "N-Quads", blankNodePrefix: "" }).parse(toRDF({ ...event, sources }, { id }));
+        const graph = current ? sources.rdf.graph.value : "";
+        const kept = withoutRdf(sources);
+        return new Writer({ format: "N-Quads" }).quadsToString(quads.flatMap((quad4) => {
+          const own = quad4.predicate.value === SOURCE_KEY && quad4.subject.value === id && quad4.graph.value === graph;
+          if (!own) return [quad4];
+          if (!Object.keys(kept).length) return [];
+          return [DataFactory2.quad(quad4.subject, quad4.predicate, DataFactory2.literal(JSON.stringify(kept)), quad4.graph)];
+        }));
+      }
+    };
+  }
+  var ONTOLOGY = "https://ontola.github.io/atomic-plugins/ontology/";
+  var calendarProperty = (name) => ONTOLOGY + "properties/atomic-calendar-" + name;
+  var NAME2 = "https://atomicdata.dev/properties/name";
+  var DAY = calendarProperty("day");
+  var END_DAY = calendarProperty("end-day");
+  var ALL_DAY = calendarProperty("all-day");
+  var START = calendarProperty("start");
+  var END = calendarProperty("end");
+  var LOCATION = calendarProperty("location");
+  var NOTES = calendarProperty("notes");
+  var RECURRENCE = calendarProperty("recurrence");
+  var SOURCE_ID = "https://atomicdata.dev/work/v1/source-id";
+  var NATIVE_SERIES = "atomic";
+  var UNTITLED = "Untitled event";
+  var DAY_MS = 864e5;
+  var pad = (number, length = 2) => String(number).padStart(length, "0");
+  var isDate = (value) => value.length === 10;
+  var hasOffset = (value) => /(?:Z|[+-]\d{2}:\d{2})$/.test(value);
+  var addDays = (date, days) => new Date(Date.parse(date + "T00:00:00Z") + days * DAY_MS).toISOString().slice(0, 10);
+  var daysBetween = (from, to) => Math.round((Date.parse(to + "T00:00:00Z") - Date.parse(from + "T00:00:00Z")) / DAY_MS);
+  var compact = (value) => value.replace(/[-:]/g, "");
+  function wallClock(ms, zone) {
+    const parts = Object.fromEntries(new Intl.DateTimeFormat("en-US", {
+      timeZone: zone,
+      hourCycle: "h23",
+      year: "numeric",
+      month: "numeric",
+      day: "numeric",
+      hour: "numeric",
+      minute: "numeric",
+      second: "numeric"
+    }).formatToParts(ms).map((part) => [part.type, Number(part.value)]));
+    return Date.UTC(parts.year, parts.month - 1, parts.day, parts.hour, parts.minute, parts.second);
+  }
+  function zonedInstant(local, zone) {
+    const wall = Date.parse(local + "Z");
+    const offsets = [wall - DAY_MS, wall + DAY_MS].map((ms) => wallClock(ms, zone) - ms);
+    const exact = offsets.map((offset) => wall - offset).filter((ms) => wallClock(ms, zone) === wall);
+    return exact.length ? Math.min(...exact) : wall - offsets[0];
+  }
+  function withOffset(ms, zone) {
+    const wall = wallClock(ms, zone), offset = Math.round((wall - ms) / 6e4);
+    return new Date(wall).toISOString().slice(0, 19) + (offset < 0 ? "-" : "+") + pad(Math.floor(Math.abs(offset) / 60)) + ":" + pad(Math.abs(offset) % 60);
+  }
+  var localTime = (value, zone) => new Date(wallClock(Date.parse(value), zone)).toISOString().slice(0, 19);
+  var utc = (ms) => new Date(ms).toISOString().slice(0, 19) + "Z";
+  function calendarAtomicCodec({ validateEvent }, ICALJS, { timeZone = Intl.DateTimeFormat().resolvedOptions().timeZone } = {}) {
+    const zoneOf = (time) => time.timezone || timeZone;
+    const instant = (time) => hasOffset(time.value) ? Date.parse(time.value) : zonedInstant(time.value, zoneOf(time));
+    const exact = (time) => hasOffset(time.value) ? time.value : withOffset(instant(time), zoneOf(time));
+    function endOf(event) {
+      if (event.end || !event.duration) return event.end;
+      const duration = ICALJS.Duration.fromString(event.duration), { start } = event;
+      const sign = duration.isNegative ? -1 : 1;
+      const days = sign * (duration.weeks * 7 + duration.days);
+      const seconds = sign * (duration.hours * 3600 + duration.minutes * 60 + duration.seconds);
+      const moved = addDays(start.value.slice(0, 10), days) + start.value.slice(10);
+      if (isDate(start.value)) {
+        if (seconds) throw Error("The duration of an all-day event must be in whole days");
+        return { value: moved };
+      }
+      const ms = instant({ ...start, value: moved }) + seconds * 1e3;
+      if (!hasOffset(start.value)) return { value: withOffset(ms, zoneOf(start)) };
+      const offset = start.value.slice(19);
+      if (offset === "Z") return { value: utc(ms) };
+      const minutes = (offset[0] === "-" ? -1 : 1) * (Number(offset.slice(1, 3)) * 60 + Number(offset.slice(4)));
+      return { value: new Date(ms + minutes * 6e4).toISOString().slice(0, 19) + offset };
+    }
+    function recurrenceLines({ rules = [], dates = [], excludedDates = [] }, allDay, zone) {
+      const rule = (text) => "RRULE:" + text.replace(/UNTIL=([^;]+)/, (part, until) => {
+        const date = until.slice(0, 4) + "-" + until.slice(4, 6) + "-" + until.slice(6, 8);
+        if (allDay) return "UNTIL=" + compact(date);
+        if (until.endsWith("Z")) return part;
+        const time = until.length > 8 ? until.slice(9, 11) + ":" + until.slice(11, 13) + ":" + until.slice(13, 15) : "23:59:59";
+        return "UNTIL=" + compact(utc(zonedInstant(date + "T" + time, zone)));
+      });
+      const line = (name) => (time) => {
+        if (isDate(time.value) !== allDay) throw Error("Dates in a series must be of the same kind as its start");
+        if (allDay) return name + ";VALUE=DATE:" + compact(time.value);
+        return hasOffset(time.value) ? name + ":" + compact(utc(Date.parse(time.value))) : name + ";TZID=" + (time.timezone || zone) + ":" + compact(time.value);
+      };
+      return [...rules.map(rule), ...dates.map(line("RDATE")), ...excludedDates.map(line("EXDATE"))];
+    }
+    function readLines(lines) {
+      const recurrence = { rules: [], dates: [], excludedDates: [] };
+      for (const line of lines) {
+        if (line.startsWith("RRULE:")) {
+          recurrence.rules.push(line.slice(6));
+          continue;
+        }
+        const match = /^(EXDATE|RDATE)((?:;[^:]*)?):(.+)$/.exec(line);
+        if (!match) throw Error("Unsupported recurrence: " + line);
+        const timezone = /;TZID=([^;:]+)/.exec(match[2])?.[1];
+        recurrence[match[1] === "RDATE" ? "dates" : "excludedDates"].push(...match[3].split(",").map((text) => ({
+          value: text.replace(/^(\d{4})(\d{2})(\d{2})/, "$1-$2-$3").replace(/T(\d{2})(\d{2})(\d{2})/, "T$1:$2:$3"),
+          ...timezone ? { timezone } : {}
+        })));
+      }
+      return recurrence;
+    }
+    function payloadOf(get) {
+      const value = get(RECURRENCE);
+      const payload = typeof value === "string" ? JSON.parse(value) : value;
+      return payload?.event ? payload : void 0;
+    }
+    return {
+      class: ONTOLOGY + "classes/event-v1",
+      title: "Events",
+      properties: [NAME2, DAY, END_DAY, ALL_DAY, START, END, LOCATION, NOTES, RECURRENCE, SOURCE_ID],
+      /** A synchronized event with a payload belongs to its provider, so do not turn it into one of Atomic's own. */
+      checkChange(property, get) {
+        const payload = property === RECURRENCE ? payloadOf(get) : void 0;
+        if (payload && payload.calendarId !== NATIVE_SERIES) {
+          throw Error("This event comes from another calendar. Change it there.");
+        }
+      },
+      read(get, { id }) {
+        const day = get(DAY);
+        if (typeof day !== "string") throw Error("This event has no day");
+        const series = payloadOf(get)?.event;
+        if (series?.status === "cancelled") throw Error("This occurrence was cancelled");
+        const start = get(START), end = get(END);
+        const event = { uid: get(SOURCE_ID) || id, title: get(NAME2) };
+        if (get(ALL_DAY) === true || typeof start !== "string") {
+          event.start = { value: day };
+          const endDay = get(ALL_DAY) === true ? get(END_DAY) : void 0;
+          if (typeof endDay === "string" && endDay > day) event.end = { value: endDay };
+        } else {
+          const shift = daysBetween(start.slice(0, 10), day);
+          const zone = series?.start?.timeZone;
+          const time = (text, zone2) => {
+            const value = zone2 ? localTime(text, zone2) : text.replace(/\.\d+/, "");
+            return { value: addDays(value.slice(0, 10), shift) + value.slice(10), ...zone2 ? { timezone: zone2 } : {} };
+          };
+          event.start = time(start, zone);
+          if (typeof end === "string") event.end = time(end, series?.end?.timeZone || zone);
+        }
+        if (typeof get(LOCATION) === "string") event.location = get(LOCATION);
+        if (typeof get(NOTES) === "string") event.description = get(NOTES);
+        if (series?.recurrence?.length) event.recurrence = readLines(series.recurrence);
+        if (series?.originalStartTime) {
+          const { date, dateTime } = series.originalStartTime;
+          event.recurrenceId = { value: date || dateTime.replace(/\.\d+/, "") };
+        }
+        return validateEvent(event);
+      },
+      write(event) {
+        validateEvent(event);
+        if (event.recurrenceId) throw Error("Atomic can not store a changed occurrence of a series yet");
+        const allDay = isDate(event.start.value), end = endOf(event);
+        const row = { [NAME2]: event.title || UNTITLED, [DAY]: event.start.value.slice(0, 10), [SOURCE_ID]: event.uid };
+        if (allDay) {
+          row[ALL_DAY] = true;
+          if (end) row[END_DAY] = end.value;
+        } else {
+          row[START] = exact(event.start);
+          if (end) {
+            row[END] = exact(end);
+            const lastDay = row[END].slice(0, 10);
+            if (lastDay > row[DAY]) row[END_DAY] = lastDay;
+          }
+        }
+        if (event.location) row[LOCATION] = event.location;
+        if (event.description) row[NOTES] = event.description;
+        const { rules, dates, excludedDates } = event.recurrence || {};
+        const repeats = Boolean(rules?.length || dates?.length || excludedDates?.length);
+        const named = (time) => time?.timezone && !hasOffset(time.value) ? time.timezone : void 0;
+        const keepsZone = !allDay && named(event.start) && !(end && Date.parse(row[END]) <= Date.parse(row[START]));
+        if (repeats || keepsZone) {
+          const { value } = event.start;
+          if (!allDay && hasOffset(value) && !value.endsWith("Z")) throw Error("A series needs a named time zone");
+          const zone = value.endsWith("Z") ? "UTC" : zoneOf(event.start);
+          const until = allDay ? { date: row[END_DAY] || addDays(value, 1) } : {
+            dateTime: row[END] || withOffset(Date.parse(row[START]) + 36e5, zone),
+            ...named(end) && named(end) !== zone && { timeZone: named(end) }
+          };
+          row[RECURRENCE] = { calendarId: NATIVE_SERIES, event: {
+            id: event.uid,
+            start: allDay ? { date: value } : { dateTime: row[START], timeZone: zone },
+            end: until,
+            ...repeats && { recurrence: recurrenceLines(event.recurrence, allDay, zone) }
+          } };
+        }
+        return row;
+      }
+    };
+  }
+
+  // ../calendar/vanilla/src/native-calendar.js
+  function createNativeCalendar(codecs2, ICALJS, N3) {
+    return (connection, { permission, timeZone } = {}) => openNative(connection, {
+      rdf: calendarRdfCodec(codecs2, N3),
+      atomic: calendarAtomicCodec(codecs2, ICALJS, { timeZone }),
+      folder: "calendar/"
+    }, { N3, permission });
+  }
+
   // src/calendar.js
   var codecs = createCalendarCodecs(ICALmodule, src_exports);
   var { calendarModule } = codecs;
   var calendarRDF = createCalendarRDF(codecs, N3Parser);
+  var nativeCalendar = createNativeCalendar(codecs, ICALmodule, src_exports);
+
+  // ../recipes/native.js
+  var SCHEMA2 = "https://schema.org/";
+  var DCTERMS = "http://purl.org/dc/terms/";
+  var field = (name, options) => ({ predicates: [SCHEMA2 + name], ...options });
+  function checkRecipe(recipe) {
+    if (typeof recipe.title !== "string" || !recipe.title.trim()) throw Error("A recipe needs a title");
+    for (const name of ["ingredients", "instructions"]) {
+      const list = recipe[name] ?? [];
+      if (!Array.isArray(list) || list.some((item) => typeof item !== "string" || !item.trim())) throw Error("The " + name + " must be a list of texts");
+    }
+    return recipe;
+  }
+  function recipeRdfCodec(N3) {
+    const codec = fieldsCodec({
+      types: [SCHEMA2 + "Recipe"],
+      fields: {
+        title: field("name"),
+        description: field("description"),
+        ingredients: field("recipeIngredient", { many: true }),
+        instructions: field("recipeInstructions", {
+          steps: { type: SCHEMA2 + "HowToStep", text: SCHEMA2 + "text", position: SCHEMA2 + "position" }
+        }),
+        yield: field("recipeYield"),
+        prepTime: field("prepTime"),
+        cookTime: field("cookTime"),
+        totalTime: field("totalTime"),
+        image: field("image", { as: "link" }),
+        createdAt: { predicates: [DCTERMS + "created", ...soukai.createdAt], as: "date" },
+        updatedAt: { predicates: [DCTERMS + "modified", ...soukai.updatedAt], as: "date" }
+      },
+      partOf: soukai.partOf,
+      checkChange: soukai.checkChange,
+      check: checkRecipe
+    }, N3);
+    return {
+      ...codec,
+      read: (text, options) => codec.read(text, options).map(({ id, record, error }) => error ? { id, error } : { id, record: { ...record, ingredients: record.ingredients || [], instructions: record.instructions || [] } }),
+      write(recipe, options) {
+        const now = (/* @__PURE__ */ new Date()).toISOString();
+        const createdAt2 = recipe.createdAt || (options.text === void 0 ? now : void 0);
+        return codec.write({ ...recipe, createdAt: createdAt2, updatedAt: now }, options);
+      }
+    };
+  }
+  function createNativeRecipes(N3) {
+    const type = { rdf: recipeRdfCodec(N3), folder: "cookbook/" };
+    return (connection, { permission } = {}) => openNative(connection, type, { N3, permission });
+  }
+
+  // ../movies/native.js
+  var SCHEMA3 = "https://schema.org/";
+  var DCTERMS2 = "http://purl.org/dc/terms/";
+  var field2 = (name, options) => ({ predicates: [SCHEMA3 + name], ...options });
+  var createdAt = { predicates: [DCTERMS2 + "created", ...soukai.createdAt], as: "date" };
+  var isMoment = (value) => typeof value === "string" && /^\d{4}-\d\d-\d\dT/.test(value) && !Number.isNaN(Date.parse(value));
+  function checkMovie(movie) {
+    if (typeof movie.name !== "string" || !movie.name.trim()) throw Error("A movie needs a name");
+    if (movie.sameAs !== void 0 && !(Array.isArray(movie.sameAs) && movie.sameAs.every((item) => typeof item === "string"))) {
+      throw Error("The other pages about a movie must be a list of addresses");
+    }
+    if (movie.watched !== void 0 && !Array.isArray(movie.watched)) throw Error("The times that a movie was watched must be a list");
+    return movie;
+  }
+  function checkDates(movie) {
+    if (movie.published && !(/^\d{4}-\d\d-\d\d$/.test(movie.published) && !Number.isNaN(Date.parse(movie.published)))) {
+      throw Error("The release date must be a day, such as 2001-12-18");
+    }
+    for (const item of movie.watched || []) {
+      for (const name of ["startTime", "endTime", "createdAt"]) {
+        if (item[name] && !isMoment(item[name])) throw Error("The " + name + " must be a date with a time");
+      }
+    }
+  }
+  function movieRdfCodec(N3) {
+    const codec = fieldsCodec({
+      types: [SCHEMA3 + "Movie"],
+      fields: {
+        name: field2("name"),
+        description: field2("description"),
+        published: field2("datePublished", { as: "day" }),
+        image: field2("image", { as: "link" }),
+        sameAs: field2("sameAs", { as: "link", many: true }),
+        watched: { items: { type: SCHEMA3 + "WatchAction", of: SCHEMA3 + "object", fields: {
+          endTime: field2("endTime", { as: "date" }),
+          startTime: field2("startTime", { as: "date" }),
+          createdAt
+        } } },
+        createdAt,
+        updatedAt: { predicates: [DCTERMS2 + "modified", ...soukai.updatedAt], as: "date" }
+      },
+      partOf: soukai.partOf,
+      checkChange: soukai.checkChange,
+      check: checkMovie
+    }, N3);
+    return {
+      ...codec,
+      read: (text, options) => codec.read(text, options).map(({ id, record, error }) => error ? { id, error } : { id, record: { ...record, sameAs: record.sameAs || [], watched: record.watched || [] } }),
+      write(movie, options) {
+        checkMovie(movie);
+        checkDates(movie);
+        const now = (/* @__PURE__ */ new Date()).toISOString();
+        return codec.write({
+          ...movie,
+          // Media Kraken shows this date as the day on which the movie was watched.
+          watched: movie.watched?.map((item) => item.id ? item : { ...item, createdAt: item.createdAt || item.endTime || item.startTime || now }),
+          createdAt: movie.createdAt || (options.text === void 0 ? now : void 0),
+          updatedAt: now
+        }, options);
+      }
+    };
+  }
+  function createNativeMovies(N3) {
+    const type = { rdf: movieRdfCodec(N3), folder: "movies/" };
+    return (connection, { permission } = {}) => openNative(connection, type, { N3, permission });
+  }
+
+  // ../flashcards/native/src/codecs.js
+  var SM = "https://solid-memo.com/ns/vocab/v1.ttl#";
+  var DCTERMS3 = "http://purl.org/dc/terms/";
+  var DECK_VERSION = 6;
+  var CARD_VERSION = 7;
+  var field3 = (name, as) => ({ predicates: [SM + name], as });
+  var dcterms = (name, as) => ({ predicates: [DCTERMS3 + name], as });
+  var MAX_TEXT = 16383;
+  function checkTexts(what, texts, { required = false, untagged = false } = {}) {
+    if (texts !== void 0 && (typeof texts !== "object" || texts === null || Array.isArray(texts))) {
+      throw Error("The " + what + ' must have a text for each language, such as {en: "Hello"}');
+    }
+    const entries = Object.entries(texts || {});
+    if (required && !entries.length) throw Error("The " + what + " needs a text");
+    for (const [language, text] of entries) {
+      if (typeof text !== "string" || !text.trim()) throw Error("The " + what + " has an empty text");
+      if (text.length > MAX_TEXT) throw Error("The " + what + " is too long");
+      if (!/^[a-z]{1,8}(-[a-z0-9]{1,8})*$/i.test(language)) throw Error("Unknown language: " + language);
+    }
+    if (Object.hasOwn(texts || {}, "und") && (!untagged || entries.length > 1)) {
+      throw Error("The " + what + " needs a language for " + (untagged ? "every text, or one text without any" : "its text"));
+    }
+  }
+  function checkDeck(deck) {
+    checkTexts("title of a deck", deck.title, { required: true });
+    checkTexts("description of a deck", deck.description);
+    return deck;
+  }
+  function checkCard(card) {
+    for (const side of ["front", "back"]) {
+      checkTexts(side + " of a card", card[side], { required: !card[side + "Image"], untagged: true });
+      for (const part of ["Note", "Label"]) checkTexts(side + part + " of a card", card[side + part]);
+    }
+    return card;
+  }
+  function deckCodec(N3) {
+    return fieldsCodec({
+      types: [SM + "Deck"],
+      fields: {
+        title: dcterms("title", "texts"),
+        description: dcterms("description", "texts"),
+        studyDirection: {
+          ...field3("studyDirection", "choice"),
+          choices: { "front-to-back": SM + "frontToBack", "back-to-front": SM + "backToFront", bidirectional: SM + "bidirectional" }
+        },
+        createdAt: dcterms("created", "date"),
+        updatedAt: dcterms("modified", "date"),
+        formatVersion: field3("formatVersion", "integer")
+      },
+      check: checkDeck
+    }, N3);
+  }
+  function cardCodec(N3) {
+    return {
+      ...fieldsCodec({
+        types: [SM + "Card"],
+        fields: {
+          front: field3("front", "texts"),
+          back: field3("back", "texts"),
+          frontImage: field3("frontImage", "link"),
+          backImage: field3("backImage", "link"),
+          frontNote: field3("frontNote", "texts"),
+          backNote: field3("backNote", "texts"),
+          frontLabel: field3("frontLabel", "texts"),
+          backLabel: field3("backLabel", "texts"),
+          textFormat: { ...field3("textFormat", "choice"), choices: { plain: SM + "plainText", markdown: SM + "markdown" } },
+          retired: { predicates: ["http://www.w3.org/2002/07/owl#deprecated"], as: "boolean" },
+          createdAt: dcterms("created", "date"),
+          formatVersion: field3("formatVersion", "integer")
+        },
+        check: checkCard
+      }, N3),
+      // The wrong answers of a card go with it.
+      hasPart: [SM + "distractor", "https://schema.org/suggestedAnswer"]
+    };
+  }
+
+  // ../flashcards/native/src/index.js
+  var TYPE = "http://www.w3.org/1999/02/22-rdf-syntax-ns#type";
+  var XSD3 = "http://www.w3.org/2001/XMLSchema#";
+  var DCAT = "http://www.w3.org/ns/dcat#";
+  var FOAF = "http://xmlns.com/foaf/0.1/";
+  var PART_OF = DCTERMS3 + "isPartOf";
+  var FOLDER = "solid-memo/main/";
+  var NAME3 = "Flashcards";
+  function createNativeFlashcards(N3) {
+    const { Parser, Writer, DataFactory: DataFactory2 } = N3, { namedNode: namedNode5, literal: literal2, quad: statement } = DataFactory2;
+    const decksOf = deckCodec(N3), cardsOf = cardCodec(N3);
+    const parse2 = (text2, baseIRI) => new Parser({ baseIRI, blankNodePrefix: "" }).parse(text2);
+    const print = (quads) => new Writer({ format: "N-Quads" }).quadsToString(quads);
+    const values3 = (quads, subject, predicate) => quads.filter((quad4) => quad4.subject.value === subject && quad4.predicate.value === predicate).map((quad4) => quad4.object.value);
+    const documentOf = (id) => id.split("#")[0];
+    const folderOf = (address) => address.slice(0, address.lastIndexOf("/") + 1);
+    const link = (subject, predicate, object) => statement(namedNode5(subject), namedNode5(predicate), namedNode5(object));
+    const text = (subject, predicate, value, datatype) => statement(namedNode5(subject), namedNode5(predicate), literal2(value, datatype && namedNode5(XSD3 + datatype)));
+    const now = () => (/* @__PURE__ */ new Date()).toISOString();
+    const visible = ({ formatVersion, ...record }) => record;
+    function checkVersion({ formatVersion = 1 }, latest, what) {
+      if (formatVersion > latest) throw Error("A newer version of Solid Memo made this " + what + ", so it can not be changed here");
+      if (formatVersion < latest) throw Error("This " + what + " has an older format. Open it in Solid Memo first, which updates it.");
+    }
+    function find(codec, content, id, what) {
+      const entry = codec.read(content, { baseIRI: documentOf(id) }).find((item) => item.id === id);
+      if (!entry) throw Error("This " + what + " does not exist");
+      if (entry.error) throw entry.error;
+      return entry.record;
+    }
+    function open(connection) {
+      const documents = openDocuments(connection, FOLDER, N3), isSolid = documents.kind === "solid";
+      const { onUnreadable = (address, error) => console.warn("Skipped " + address + ": " + error.message) } = connection;
+      const readIfThere = (address) => documents.read(address).catch((error) => {
+        if (error.status === 404 || error.status === 410) return void 0;
+        throw error;
+      });
+      const waiting = /* @__PURE__ */ new Map();
+      function edit(address, change) {
+        async function run() {
+          for (let attempt = 1; ; attempt++) {
+            const document2 = await readIfThere(address), next = await change(document2?.text);
+            if (next === void 0 || next === document2?.text) return;
+            try {
+              return await (document2 ? documents.replace(document2, next) : documents.add(address, next));
+            } catch (error) {
+              if (!(error instanceof NativeConflict) || attempt === 4) throw error;
+            }
+          }
+        }
+        const result = (waiting.get(address) || Promise.resolve()).then(run);
+        waiting.set(address, result.catch(() => {
+        }));
+        return result;
+      }
+      async function collections() {
+        const registered = await documents.instances(SM + "Instance", { containers: true });
+        const found = new Map(registered.map(({ id, isPrivate }) => [id.endsWith("/") ? id : id + "/", isPrivate]));
+        return { found, own: documents.folder };
+      }
+      async function deckDocuments() {
+        if (!isSolid) return documents.list([SM + "Deck"]);
+        const { found, own } = await collections();
+        return [.../* @__PURE__ */ new Set([...found.keys(), own])].map((folder) => folder + "catalog.ttl");
+      }
+      async function catalogForNew() {
+        const { found, own } = await collections();
+        const existing = [...found].find(([, isPrivate]) => isPrivate)?.[0];
+        if (existing) return existing + "catalog.ttl";
+        if (found.has(own)) throw Error("The collection " + own + " is a public one. Choose another container for new decks.");
+        const meta = own + "meta.ttl", instance = meta + "#it", catalog = own + "catalog.ttl", { webId } = connection;
+        await edit(meta, (content) => {
+          if (content === void 0) {
+            return print([
+              link(instance, TYPE, SM + "Instance"),
+              text(instance, SM + "formatVersion", "2", "integer"),
+              text(instance, DCTERMS3 + "title", NAME3),
+              text(instance, DCTERMS3 + "created", now(), "dateTime")
+            ]);
+          }
+          if (!values3(parse2(content, meta), instance, TYPE).includes(SM + "Instance")) {
+            throw Error("The Pod has other data where the flashcards belong: " + meta);
+          }
+        });
+        if (webId) {
+          await edit(catalog, (content) => content === void 0 ? print([
+            link(catalog + "#catalog", TYPE, DCAT + "Catalog"),
+            text(catalog + "#catalog", SM + "formatVersion", "1", "integer"),
+            text(catalog + "#catalog", DCTERMS3 + "title", NAME3),
+            text(catalog + "#catalog", DCTERMS3 + "description", "Flashcard decks of the Solid Memo instance " + NAME3 + "."),
+            link(catalog + "#catalog", DCTERMS3 + "publisher", webId),
+            link(webId, TYPE, FOAF + "Agent"),
+            text(webId, FOAF + "name", webId),
+            text(webId, SM + "formatVersion", "1", "integer")
+          ]) : void 0);
+        }
+        await documents.registerInstance(SM + "Instance", own).catch((error) => console.warn("Saved, but not registered for other apps: " + error.message));
+        return catalog;
+      }
+      async function openDeck(id) {
+        const catalog = documentOf(id), content = (await documents.read(catalog)).text, quads = parse2(content, catalog);
+        const record = find(decksOf, content, id, "deck");
+        const [cards2] = values3(quads, id, SM + "cardsDocument"), [reviews] = values3(quads, id, SM + "reviewsDocument");
+        if (!cards2 || !reviews) throw Error("This deck does not say where its cards are");
+        return { id, catalog, record, cards: documentOf(cards2), reviews: documentOf(reviews) };
+      }
+      function claimed(quads, address, deck) {
+        if (address === deck.catalog) return quads;
+        const owners = values3(quads, address, PART_OF);
+        if (owners.includes(deck.id)) return quads;
+        if (owners.length || !address.startsWith(folderOf(deck.catalog))) {
+          throw Error("The document " + address + " does not say that it belongs to this deck, so it is not changed");
+        }
+        return [...quads, link(address, PART_OF, deck.id)];
+      }
+      function checkOnlyDeck(quads, address, deck) {
+        const kinds = ["Card", "Distractor", "ReviewState"].map((name) => SM + name);
+        const types = /* @__PURE__ */ new Map();
+        for (const { subject, predicate, object } of quads) {
+          if (!types.has(subject.value)) types.set(subject.value, []);
+          if (predicate.value === TYPE) types.get(subject.value).push(object.value);
+        }
+        types.delete(deck.id);
+        const ownStatements = quads.filter((quad4) => quad4.subject.value === address);
+        if (ownStatements.every((quad4) => quad4.predicate.value === PART_OF && quad4.object.value === deck.id)) types.delete(address);
+        if ([...types.values()].some((found) => !found.some((type) => kinds.includes(type)))) {
+          throw Error("The document " + address + " also contains other data, so the deck is not deleted");
+        }
+      }
+      const decks = {
+        async getAll() {
+          const result = {};
+          for (const address of await deckDocuments()) {
+            try {
+              const document2 = await (isSolid ? readIfThere(address) : documents.read(address));
+              for (const { id, record, error } of document2 ? decksOf.read(document2.text, { baseIRI: address }) : []) {
+                if (documentOf(id) !== address) continue;
+                if (error) onUnreadable(id, error);
+                else result[id] = visible(record);
+              }
+            } catch (error) {
+              onUnreadable(address, error);
+            }
+          }
+          return result;
+        },
+        async get(id) {
+          return visible((await openDeck(id)).record);
+        },
+        async create(deck) {
+          const [name] = Object.values(deck.title || {});
+          const complete = {
+            studyDirection: "front-to-back",
+            ...deck,
+            createdAt: deck.createdAt || now(),
+            formatVersion: DECK_VERSION,
+            description: Object.keys(deck.description || {}).length ? deck.description : { en: "Flashcards: " + String(name).slice(0, 1e3) + "." }
+          };
+          const entry = (id2, cards2, reviews, content) => {
+            const quads = parse2(decksOf.write(complete, { id: id2, text: content ?? "", added: true }), documentOf(id2));
+            return [...quads, link(id2, TYPE, DCAT + "Dataset"), link(id2, SM + "cardsDocument", cards2), link(id2, SM + "reviewsDocument", reviews)];
+          };
+          entry("urn:uuid:0#it", "urn:uuid:0", "urn:uuid:0");
+          if (!isSolid) return await documents.create((address) => print(entry(address + "#it", address, address)), SM + "Deck") + "#it";
+          const catalog = await catalogForNew(), slug = "deck-" + crypto.randomUUID(), id = catalog + "#" + slug;
+          const at = (kind) => folderOf(catalog) + kind + "/" + slug + ".ttl", file = id + "-cards";
+          await edit(catalog, (content) => {
+            const quads = entry(id, at("decks"), at("reviews"), content);
+            if (values3(quads, catalog + "#catalog", TYPE).includes(DCAT + "Catalog")) quads.push(link(catalog + "#catalog", DCAT + "dataset", id));
+            return print([
+              ...quads,
+              link(id, DCAT + "distribution", file),
+              link(file, TYPE, DCAT + "Distribution"),
+              text(file, SM + "formatVersion", "1", "integer"),
+              link(file, DCAT + "accessURL", at("decks")),
+              link(file, DCAT + "mediaType", "https://www.iana.org/assignments/media-types/text/turtle")
+            ]);
+          });
+          return id;
+        },
+        async update(id, changes) {
+          let after;
+          await edit(documentOf(id), (content) => {
+            const record = find(decksOf, content ?? "", id, "deck");
+            checkVersion(record, DECK_VERSION, "deck");
+            const next = decksOf.write({ ...record, ...structuredClone(changes), formatVersion: DECK_VERSION, updatedAt: now() }, { id, text: content });
+            after = find(decksOf, next, id, "deck");
+            return next;
+          });
+          return visible(after);
+        },
+        /** Deletes the cards and the study progress too. */
+        async delete(id) {
+          const deck = await openDeck(id), found = [];
+          if ((deck.record.formatVersion ?? 1) > DECK_VERSION) checkVersion(deck.record, DECK_VERSION, "deck");
+          for (const address of /* @__PURE__ */ new Set([deck.cards, deck.reviews])) {
+            const document2 = await readIfThere(address);
+            if (!document2) continue;
+            const quads = parse2(document2.text, address);
+            claimed(quads, address, deck);
+            checkOnlyDeck(quads, address, deck);
+            found.push(document2);
+          }
+          for (const document2 of found) await documents.remove(document2);
+          if (deck.cards === deck.catalog) return;
+          await edit(deck.catalog, (content) => {
+            const quads = parse2(content ?? "", deck.catalog);
+            const parts = (predicate) => values3(quads, id, predicate).filter((item) => documentOf(item) === deck.catalog);
+            const authors = parts(DCTERMS3 + "creator").filter((author) => values3(quads, author, TYPE).includes(FOAF + "Agent") && !quads.some((quad4) => quad4.object.value === author && quad4.subject.value !== id));
+            const gone = /* @__PURE__ */ new Set([id, ...parts(DCAT + "distribution"), ...authors]);
+            return print(quads.filter((quad4) => !gone.has(quad4.subject.value) && quad4.object.value !== id));
+          });
+        }
+      };
+      function cards(deckId) {
+        let opening;
+        const deckOf = () => opening || (opening = openDeck(deckId).catch((error) => {
+          opening = void 0;
+          throw error;
+        }));
+        const inDeck = (id, deck) => {
+          if (documentOf(id) !== deck.cards) throw Error("This card is not in the deck");
+        };
+        return withPermission({
+          async getAll() {
+            const deck = await deckOf(), document2 = await readIfThere(deck.cards), result = {};
+            for (const { id, record, error } of document2 ? cardsOf.read(document2.text, { baseIRI: deck.cards }) : []) {
+              if (error) onUnreadable(id, error);
+              else result[id] = visible(record);
+            }
+            return result;
+          },
+          async get(id) {
+            const deck = await deckOf();
+            inDeck(id, deck);
+            return visible(find(cardsOf, (await documents.read(deck.cards)).text, id, "card"));
+          },
+          async create(card) {
+            const deck = await deckOf(), id = deck.cards + "#card-" + crypto.randomUUID();
+            await edit(deck.cards, (content) => {
+              const quads = claimed(parse2(content ?? "", deck.cards), deck.cards, deck);
+              return cardsOf.write({ ...card, createdAt: card.createdAt || now(), formatVersion: CARD_VERSION }, { id, text: print(quads), added: true });
+            });
+            return id;
+          },
+          async update(id, changes) {
+            const deck = await deckOf();
+            let after;
+            inDeck(id, deck);
+            await edit(deck.cards, (content) => {
+              const record = find(cardsOf, content ?? "", id, "card");
+              checkVersion(record, CARD_VERSION, "card");
+              const quads = claimed(parse2(content, deck.cards), deck.cards, deck);
+              const next = cardsOf.write({ ...record, ...structuredClone(changes), formatVersion: CARD_VERSION }, { id, text: print(quads) });
+              after = find(cardsOf, next, id, "card");
+              return next;
+            });
+            return visible(after);
+          },
+          /** Deletes the study progress of the card too. */
+          async delete(id) {
+            const deck = await deckOf();
+            inDeck(id, deck);
+            await edit(deck.cards, (content) => {
+              const record = find(cardsOf, content ?? "", id, "card");
+              if ((record.formatVersion ?? 1) > CARD_VERSION) checkVersion(record, CARD_VERSION, "card");
+              const quads = claimed(parse2(content, deck.cards), deck.cards, deck);
+              return print(separate(id, { address: deck.cards, text: print(quads) }, Parser, cardsOf).others);
+            });
+            await edit(deck.reviews, (content) => {
+              if (content === void 0) return void 0;
+              const quads = parse2(content, deck.reviews), [, name] = id.split("#");
+              const gone = new Set(quads.filter(({ subject, predicate, object }) => {
+                if (predicate.value !== TYPE || object.value !== SM + "ReviewState") return false;
+                if (values3(quads, subject.value, SM + "scheduler").some((item) => item !== SM + "sm2" && item !== SM + "fsrs6")) return false;
+                const [card] = values3(quads, subject.value, SM + "reviewOf");
+                return card ? card === id : subject.value.split("#")[1]?.split("@")[0] === name;
+              }).map((quad4) => quad4.subject.value));
+              if (!gone.size) return void 0;
+              return print(claimed(quads, deck.reviews, deck).filter((quad4) => !gone.has(quad4.subject.value)));
+            });
+          }
+        }, permission);
+      }
+      const { permission } = connection;
+      return { backend: documents.kind, decks: withPermission(decks, permission), cards };
+    }
+    return (connection, { permission = () => true } = {}) => open({ ...connection, permission });
+  }
 
   // src/oauth-home.js
   function useOAuthHome(rs, browser = window) {
@@ -20473,7 +22500,9 @@ ${fieldMappings.map((field) => `  <${field[vocabulary]}> ${["start", "end", "rec
   // src/index.js
   var Calendar = { name: "calendar", builder(client) {
     const api = calendarModule(client);
-    api.nativeSolid = (context) => nativeSolidView(context, api, calendarRDF, (mode) => client.storage?.access ? client.storage.access.checkPermission("calendar", mode) : true);
+    const permission = (mode) => client.storage?.access ? client.storage.access.checkPermission("calendar", mode) : true;
+    api.nativeSolid = (context) => nativeSolidView(context, api, calendarRDF, permission);
+    api.native = (connection, options) => nativeCalendar(connection, { ...options, permission });
     return { exports: api };
   } };
   var FOR_CLASS = "http://www.w3.org/ns/solid/terms#forClass";
@@ -20524,16 +22553,25 @@ ${fieldMappings.map((field) => `  <${field[vocabulary]}> ${["start", "end", "rec
       return { exports: Object.assign(api, domain(api)) };
     } };
   }
-  var Recipes = dataModule("recipes", ["https://schema.org/Recipe"], { parseRecipes });
-  var Movies = dataModule("movies", ["https://schema.org/Movie", "https://schema.org/WatchAction"], { parseMovies });
-  var FlashcardsRdf = dataModule("flashcards", ["https://solid-memo.com/ns/vocab/v1.ttl#Instance"], {}, flashcardsDomain);
+  var RecipesRdf = dataModule("recipes", ["https://schema.org/Recipe"], { parseRecipes });
+  var withNative = ({ name, builder }, open) => ({ name, builder(client, publicClient) {
+    const { exports } = builder(client, publicClient);
+    const permission = (mode) => client.storage?.access ? client.storage.access.checkPermission(name, mode) : true;
+    exports.native = (connection) => open(connection, { permission });
+    const { nativeSolid } = exports;
+    exports.nativeSolid = (context) => Object.assign(nativeSolid(context), { native: exports.native });
+    return { exports };
+  } });
+  var Recipes = withNative(RecipesRdf, createNativeRecipes(src_exports));
+  var Movies = withNative(dataModule("movies", ["https://schema.org/Movie", "https://schema.org/WatchAction"], { parseMovies }), createNativeMovies(src_exports));
+  var FlashcardsRdf = withNative(dataModule("flashcards", ["https://solid-memo.com/ns/vocab/v1.ttl#Instance"], {}, flashcardsDomain), createNativeFlashcards(src_exports));
   var Flashcards2 = { name: "flashcards", builder(client, publicClient) {
     const legacy = flashcards_legacy_default.builder(client).exports;
     const api = FlashcardsRdf.builder(client, publicClient).exports;
-    for (const [key, value] of Object.entries(legacy)) if (!(key in api)) api[key] = value;
+    for (const [key2, value] of Object.entries(legacy)) if (!(key2 in api)) api[key2] = value;
     api.listGroups = async () => {
       const groups = await client.getListing();
-      return Object.fromEntries(Object.entries(groups || {}).filter(([key]) => key.endsWith("/") && key !== "_rs/"));
+      return Object.fromEntries(Object.entries(groups || {}).filter(([key2]) => key2.endsWith("/") && key2 !== "_rs/"));
     };
     return { exports: api };
   } };

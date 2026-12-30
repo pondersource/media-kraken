@@ -1,8 +1,9 @@
 import { LocalFirst } from '@aerogel/plugin-local-first';
 import { Solid } from '@aerogel/plugin-solid';
+import { debounce } from '@noeldemartin/utils';
 
 import type StorageAuthenticator from './StorageAuthenticator';
-import type { PonderStorage, PonderStorageUser } from './types';
+import type { PonderStorage, PonderStorageChange, PonderStorageUser } from './types';
 
 /**
  * Aerogel only restores sessions while it boots or for accounts it already knows, but the widget can
@@ -41,6 +42,39 @@ async function onStorageDisconnected(authenticator: StorageAuthenticator): Promi
     }
 
     await Solid.logout(true);
+}
+
+/** Other devices often change several documents at once. */
+const CHANGES_DELAY = 500;
+
+/**
+ * Reads what other devices changed. When a change replaced an edit of this device in the storage, this also
+ * puts the edit back, because the app keeps the history of its own edits and combines both.
+ */
+export function watchChanges(storage: PonderStorage): () => void {
+    const synchronize = debounce(() => {
+        if (LocalFirst.syncing) {
+            // The synchronization in progress may have read the document before it changed.
+            synchronize();
+
+            return;
+        }
+
+        if (!LocalFirst.autoPush || LocalFirst.syncPaused || LocalFirst.setupOngoing) {
+            return;
+        }
+
+        void LocalFirst.sync();
+    }, CHANGES_DELAY);
+
+    // A Pod may already be open here, so listen to the module: it stays the same when another storage is connected.
+    const { onChange } = storage.api.adapter ?? storage.api;
+
+    return (
+        onChange?.(({ origin }: PonderStorageChange) => {
+            (origin === 'remote' || origin === 'conflict') && synchronize();
+        }) ?? (() => undefined)
+    );
 }
 
 /** Starts and ends sessions when the storage is connected or disconnected using the widget. */

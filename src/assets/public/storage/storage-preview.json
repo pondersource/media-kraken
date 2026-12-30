@@ -1,19 +1,18 @@
 {
   "status": "experimental fork preview; source and artifact provenance",
   "artifacts": {
-    "rs.js": "88de6672376fc2d5a38cdd2ba0320c095e0d7987e35ad5d7e6fbb996a68b3065",
-    "remotestorage-all.js.map": "476c932656f5ba278302f8dc54fd855dc396a2662401c92490f98ef70d9ad010",
+    "rs.js": "433fd697a8339d3407259fc0261d57a280f52af2eaf79f38338a8a0b1d961479",
+    "remotestorage-all.js.map": "17fa197b6d223d1dd105a1f5224eb65112d87dc5ef749b07826a039c1d030c30",
     "widget.js": "40f02559d3be61d1efca9672e28bac906cf7045396e7058b163ac30cd9ad8717",
     "widget.js.map": "97faa031e39030396e32b9e3ec0cae68a58a3dbddbdc01dc0c701c05878ccac0",
-    "modules.js": "c4dad641278685fd71f5aab3b3d2aabed6cf2acf233025fdef185c8597365960"
+    "modules.js": "9e568e5207e5e969baaa3a33fe888e12faec76756fccebc738ef69765b514cbb"
   },
   "sourceBases": {
-    "remotestorage.js": "47cf02b312902298efcbfc8c7c6cd1bfb637e11c",
+    "remotestorage.js": "e1544b19610031fef3cda26774d9b55e0be090d8",
     "remotestorage-widget": "bce15da652105ddfcface5463b31468559b7c356",
-    "data-modules": "6ecbc1babcfda86236b486312dd23ab615602406"
+    "data-modules": "8c7d0f9734ac99bd80be6b9946e3a367dc4ef462"
   },
   "sourceSha256": {
-    "remotestorage.js": "0bbb41e92a042947ba9935083efdf68681b44e18341e0a180b065587d7a8ac10",
     "remotestorage-widget": "11d8a22991ef563e989f4161b1679b176349258d397769bb54dfb5835647da0d"
   }
 }
