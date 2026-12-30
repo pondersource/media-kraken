@@ -67,9 +67,14 @@ export function watchChanges(storage: PonderStorage): () => void {
         void LocalFirst.sync();
     }, CHANGES_DELAY);
 
-    return storage.api.onChange(({ origin }: PonderStorageChange) => {
-        (origin === 'remote' || origin === 'conflict') && synchronize();
-    });
+    // A Pod may already be open here, so listen to the module: it stays the same when another storage is connected.
+    const { onChange } = storage.api.adapter ?? storage.api;
+
+    return (
+        onChange?.(({ origin }: PonderStorageChange) => {
+            (origin === 'remote' || origin === 'conflict') && synchronize();
+        }) ?? (() => undefined)
+    );
 }
 
 /** Starts and ends sessions when the storage is connected or disconnected using the widget. */

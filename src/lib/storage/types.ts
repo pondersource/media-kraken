@@ -10,15 +10,27 @@ export interface PonderStorageChange {
     origin: 'window' | 'local' | 'remote' | 'conflict';
 }
 
+type PonderStorageOnChange = (listener: (change: PonderStorageChange) => unknown) => () => void;
+
 /**
  * The connection that `storage/app-connection.js` creates before the app starts. The scripts it uses are built
  * in the data-modules and remotestorage.js repositories, see `SOURCES.txt` in the same folder.
  */
 export interface PonderStorage {
     rs: { connected: boolean; backend?: string };
+    api: {
+        /** Everything the connection can write is under this URL. */
+        root: string;
+        webId: string;
+        /** Whether these are the original documents of a Solid Pod, instead of the module's own copy. */
+        nativeSolidDocuments?: boolean;
+        /** Missing for original documents, which rs.js doesn't store. */
+        onChange?: PonderStorageOnChange;
+        /** The module itself, when these are original documents. */
+        adapter?: { onChange: PonderStorageOnChange };
+    };
     ready: Promise<void>;
     fetch: Fetch;
-    api: { onChange(listener: (change: PonderStorageChange) => unknown): () => void };
     open(): void;
     disconnect(): void;
     restore(): Promise<PonderStorageUser | null>;

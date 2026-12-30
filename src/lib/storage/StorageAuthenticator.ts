@@ -9,6 +9,9 @@ import type { PonderStorage, PonderStorageUser } from './types';
 
 const PERSONAL_PROFILE = 'http://xmlns.com/foaf/0.1/PersonalProfileDocument';
 
+/** The movies data module uses addresses under this domain for its own copies. */
+const COPY_DOMAIN = '.storage.pondersource.invalid';
+
 /**
  * How long to wait for a connection that the storage library is still restoring, for example while
  * a Solid session is being renewed.
@@ -17,7 +20,7 @@ const RESTORE_TIMEOUT = 10000;
 
 /**
  * Connects the app to the storage widget. The movies data module presents every kind of storage as
- * a Pod, so the rest of the app doesn't need to know which one was chosen.
+ * a Pod, and an actual Solid Pod as itself, so the rest of the app doesn't need to know which one was chosen.
  */
 export default class StorageAuthenticator extends Authenticator {
     public readonly capabilities: AuthenticatorCapabilities = {
@@ -74,6 +77,8 @@ export default class StorageAuthenticator extends Authenticator {
             return null;
         }
 
+        this.storage.api.nativeSolidDocuments && this.forgetEmptyCopy();
+
         const fetch = this.createFetch(user.webId);
 
         await this.initAuthenticatedFetch(fetch);
@@ -96,7 +101,7 @@ export default class StorageAuthenticator extends Authenticator {
 
     /**
      * Aerogel only accepts profiles that say what they are, or that name an identity provider. The one
-     * from the movies data module has neither.
+     * from the movies data module has neither. The profile of an actual Pod is left as it is.
      */
     private createFetch(webId: string): Fetch {
         const profileUrl = urlClean(webId, { fragment: false });
@@ -106,7 +111,11 @@ export default class StorageAuthenticator extends Authenticator {
             const response = await this.storage.fetch(input, init);
             const isProfile = urlClean(url, { fragment: false }) === profileUrl && response.status === 200;
 
-            if (!isProfile || !response.headers.get('Content-Type')?.startsWith('text/turtle')) {
+            if (
+                this.storage.api.nativeSolidDocuments ||
+                !isProfile ||
+                !response.headers.get('Content-Type')?.startsWith('text/turtle')
+            ) {
                 return response;
             }
 
@@ -117,6 +126,18 @@ export default class StorageAuthenticator extends Authenticator {
 
             return Object.defineProperty(profile, 'url', { value: response.url });
         };
+    }
+
+    /**
+     * Someone who connected this Pod before, but never stored anything in it, was known by the identity of the
+     * copy. Aerogel would refuse the WebID as a different account.
+     */
+    private forgetEmptyCopy(): void {
+        const previousWebId = Solid.previousSession?.profile.webId;
+
+        if (previousWebId && new URL(previousWebId).hostname.endsWith(COPY_DOMAIN)) {
+            Solid.setState({ previousSession: null });
+        }
     }
 
     private isReconnecting(): boolean {
