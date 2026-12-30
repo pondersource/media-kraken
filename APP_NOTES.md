@@ -42,4 +42,13 @@ The app needs the Node.js version in `.node-version` and pnpm.
 - `npm --prefix acceptance test`: connecting with the widget, syncing, data from
   version 0.1 and the Atomic version. Needs a build in `dist`, and
   [data-modules](https://github.com/pondersource/data-modules) in
-  `shared-data-modules` (see `.github/actions/acceptance/action.yml`).
+  `shared-data-modules` (see `.github/actions/acceptance/action.yml`). It includes
+  `conflicts.spec.cjs`, which replaces rs.js with
+  [acceptance/rs-stub](acceptance/rs-stub/README.md) and needs no storage server.
+
+## Changes from other devices
+
+`watchChanges` in `src/lib/storage/session.ts` follows the change events of rs.js
+and synchronizes when another device changed something. rs.js keeps one version of
+a document. The app keeps the history of its own edits, so it puts an edit that
+lost back into the version that won.

@@ -1,10 +1,9 @@
 Ponder Source storage runtime sources
 
 rs.js fork source: https://github.com/pondersource/remotestorage.js
-commit: 2517fe04cd66f27c430ec451167efd6b0c73393d
+commit: e1544b19610031fef3cda26774d9b55e0be090d8
 upstream project: https://github.com/remotestorage/remotestorage.js
 build from this source revision: npm ci && npm run build:all
-source SHA-256: 67bf44adbf3eec91ade3be0a47b30f5dc620433437d04ea8c9df8d7cd00a96ae
 
 widget.js fork source: https://github.com/pondersource/remotestorage-widget
 commit: 18a22cf75e54bef68620c7e6968b38fc3e4c20bf
@@ -16,7 +15,7 @@ The added LWS, OneDrive, AtomicServer and Nextgraph controls belong to the
 Ponder Source fork; they are not supplied by upstream proposal #136.
 
 modules.js fork source: https://github.com/pondersource/data-modules
-commit: 76405c535234bb62e77debe85ea7ec2a83b6ab1f
+commit: cf9d72eba624e63353db39a0fa018cf28621de19
 upstream project: https://github.com/solid-contrib/data-modules
 build in remotestorage/: npm ci && npm run build
 
@@ -36,9 +35,9 @@ remotestorage-all.js.LICENSE.txt), widget.js.LICENSE.txt and
 modules.js.LICENSE.txt. Original source and third-party notices are retained.
 
 SHA-256:
-88de6672376fc2d5a38cdd2ba0320c095e0d7987e35ad5d7e6fbb996a68b3065  rs.js
+433fd697a8339d3407259fc0261d57a280f52af2eaf79f38338a8a0b1d961479  rs.js
 75eff3c1342f85ca178d3ff34bcd55c1b10d93826f32ed6f1c2d81fc34726c45  widget.js
-5e85dc095d2c81adb1bb11ee168f04a7fddcc234d7b5fa3ce7c4134b64c22b63  modules.js
+119d20f24e021fdc148c2dded314e8439bf18e503d5b79ef33b45a29b53d453c  modules.js
 
 Preview 7 retains NextGraph recovery records in a local IndexedDB journal.
 The native SDK owns encrypted replication; local recovery is not broker receipt.
