@@ -60,13 +60,6 @@ const openMovies = page => page.getByRole('link', { name: 'My Movies' }).click()
 const theMatrix = '/movies/the-matrix-1999';
 const watchActions = storage => values(storage, theMatrix, rdfType).filter(type => type === schema + 'WatchAction');
 
-/** The app looks for changes in the storage when it starts, and when somebody asks for it. */
-async function synchronize(page) {
-    await page.getByRole('button', { name: 'Open account' }).click();
-    await page.getByRole('button', { name: 'Synchronize', exact: true }).click();
-    await page.keyboard.press('Escape');
-}
-
 test('a movie is saved in the storage and opens on another device', async ({ page, storage, newDevice }) => {
     await start(page);
     await addTheMatrix(page);
@@ -95,8 +88,6 @@ test('a movie watched on one device becomes watched on the other', async ({ page
     await expect.poll(() => watchActions(storage)).toHaveLength(1);
 
     await openMovies(page);
-    await expect(movie(page, 'Pending')).toBeVisible();
-    await synchronize(page);
     await expect(movie(page, 'Watched')).toBeVisible();
 });
 
@@ -117,7 +108,6 @@ test('a deleted movie leaves the storage and the other device', async ({ page, s
     await expect.poll(() => values(storage, theMatrix, schema + 'name')).toEqual([]);
     expect(values(storage, theMatrix, rdfType)).toContain('https://vocab.noeldemartin.com/crdt/Tombstone');
 
-    await synchronize(other);
     await expect(other.getByText('Your movie collection is empty')).toBeVisible();
 });
 
@@ -164,7 +154,6 @@ test('a list is saved with its movies and can be renamed on another device', asy
     await other.getByLabel('Name').fill('Classics');
     await other.getByRole('button', { name: 'Save' }).click();
     await expect.poll(() => values(storage, favorites, schema + 'name')).toContain('Classics');
-    await synchronize(page);
     await expect(page.getByRole('heading', { name: 'Classics (1)' })).toBeVisible();
 });
 

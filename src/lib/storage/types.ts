@@ -5,6 +5,11 @@ export interface PonderStorageUser {
     name: string;
 }
 
+export interface PonderStorageChange {
+    /** Another device made the change when this is `remote`, or `conflict` when it replaced an edit of this one. */
+    origin: 'window' | 'local' | 'remote' | 'conflict';
+}
+
 /**
  * The connection that `storage/app-connection.js` creates before the app starts. The scripts it uses are built
  * in the data-modules and remotestorage.js repositories, see `SOURCES.txt` in the same folder.
@@ -13,6 +18,7 @@ export interface PonderStorage {
     rs: { connected: boolean; backend?: string };
     ready: Promise<void>;
     fetch: Fetch;
+    api: { onChange(listener: (change: PonderStorageChange) => unknown): () => void };
     open(): void;
     disconnect(): void;
     restore(): Promise<PonderStorageUser | null>;
