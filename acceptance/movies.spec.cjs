@@ -140,6 +140,7 @@ test('movies that version 0.1 kept in the browser move to an empty Pod, as priva
         await freshPage.goto('/movies');
         // Restoring the session can take the page to the Pod and back.
         await expect(async () => expect(await freshPage.evaluate(() => window.ponderStorage.rs.connected)).toBe(true)).toPass({ timeout: 30_000 });
+        await expect(movie(freshPage, 'Jaws (Watched)')).toBeVisible();
         await freshPage.reload();
         await expect(movie(freshPage, 'Jaws (Watched)')).toBeVisible();
         await expect(freshPage).toHaveURL(url => url.pathname === '/movies');
