@@ -1,0 +1,14 @@
+@prefix solid: <http://www.w3.org/ns/solid/terms#> .
+@prefix schema: <https://schema.org/> .
+
+<> a solid:TypeIndex .
+
+<#movies>
+    a solid:TypeRegistration ;
+    solid:forClass schema:Movie ;
+    solid:instanceContainer <../movies/> .
+
+<#lists>
+    a solid:TypeRegistration ;
+    solid:forClass schema:ItemList ;
+    solid:instanceContainer <../lists/> .

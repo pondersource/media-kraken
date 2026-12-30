@@ -1,0 +1,24 @@
+allowBuilds:
+    core-js: true
+    esbuild: true
+    vue-demi: true
+catalog:
+    '@noeldemartin/solid-utils': next
+    '@noeldemartin/utils': next
+    'soukai-bis': next
+    vite: npm:@voidzero-dev/vite-plus-core@8.4.4001
+    vite-plus: 1.11.1
+    vitest: 5.1.2
+overrides:
+    '@noeldemartin/solid-utils': 'catalog:'
+    '@noeldemartin/utils': 'catalog:'
+    soukai-bis: 'catalog:'
+    vite@*: 'catalog:'
+    vitest@*: 'catalog:'
+minimumReleaseAgeExclude:
+    - '@aerogel/*'
+    - '@noeldemartin/*'
+    - playwright-solid
+    - soukai-bis
+    - vite-plugin-multi-root-workspace
+    - reka-ui@2.12.0
